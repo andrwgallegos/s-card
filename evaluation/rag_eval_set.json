@@ -1,0 +1,18 @@
+{
+  "_about": "Sprint 3 RAG test set. 'expected' is a list of required facts; each fact is a list of accepted spellings (any one matches). Matching ignores case and thousands separators. 'answerable': false questions are not covered by any indexed document, so the correct behaviour is to abstain (insufficient_context = true).",
+  "questions": [
+    {"id": "q01", "question": "How many messages remain after cleaning the dataset?", "expected": [["5159"]], "answerable": true},
+    {"id": "q02", "question": "How many duplicate rows were removed during cleaning?", "expected": [["415"]], "answerable": true},
+    {"id": "q03", "question": "How many spam messages are in the cleaned dataset?", "expected": [["642"]], "answerable": true},
+    {"id": "q04", "question": "How many messages are in the test split?", "expected": [["1032"]], "answerable": true},
+    {"id": "q05", "question": "What recall does the 'Protect important messages' profile reach on the test split?", "expected": [["86.7", "0.867"]], "answerable": true},
+    {"id": "q06", "question": "What false-positive rate limit does the 'Catch more spam' profile target?", "expected": [["2%", "2.0%", "0.02", "two percent"]], "answerable": true},
+    {"id": "q07", "question": "Which machine learning algorithm does S-Card use to score messages?", "expected": [["logistic regression"]], "answerable": true},
+    {"id": "q08", "question": "Where does the S-Card training data come from?", "expected": [["uci", "sms spam collection"]], "answerable": true},
+    {"id": "q09", "question": "Where are a user's corrections and quarantined messages stored?", "expected": [["browser", "indexeddb"]], "answerable": true},
+    {"id": "q10", "question": "What random seed was used to split the data?", "expected": [["42"]], "answerable": true},
+    {"id": "q11", "question": "How accurate is S-Card on WhatsApp messages?", "expected": [], "answerable": false},
+    {"id": "q12", "question": "How many people used S-Card last month?", "expected": [], "answerable": false},
+    {"id": "q13", "question": "What is S-Card's accuracy on Spanish-language SMS?", "expected": [], "answerable": false}
+  ]
+}

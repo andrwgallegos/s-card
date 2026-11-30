@@ -1,0 +1,19 @@
+.pr-proof-list {max-width:48rem;min-width:0}
+.pr-proof {border-block-start:1px solid var(--rule);padding-block:1.3rem;scroll-margin-block:1rem;overflow-wrap:anywhere}
+.pr-proof + .pr-proof {margin:0}
+.pr-proof h3 {font:650 1rem/1.4 var(--sans);color:var(--muted);letter-spacing:normal}
+.pr-proof .pr-proof-number {margin:.25rem 0 .5rem;color:var(--ink);font:500 clamp(1.55rem,3.5vw,2.2rem)/1.15 var(--serif);letter-spacing:-.03em}
+.pr-proof-meaning,.pr-proof-record p {max-width:65ch;line-height:1.55}
+.pr-proof .pr-secondary {margin-top:.7rem}
+.pr-proof details {margin:.3rem 0 0;border:0;background:transparent}
+.pr-proof summary {width:fit-content;min-height:44px;padding:.55rem 0;color:var(--pr-accent);font-weight:650}
+.pr-proof-record {padding:0 0 .5rem;min-width:0}
+.pr-proof-record table {width:100%;min-width:0;max-width:34rem;border-collapse:collapse;table-layout:fixed;font-size:1rem;font-variant-numeric:tabular-nums}
+.pr-proof-record caption {padding:.6rem 0;font-weight:650;color:var(--ink);text-align:start}
+.pr-proof-record th,.pr-proof-record td {padding:.45rem .35rem;color:var(--ink);border-bottom:1px solid var(--rule);text-align:end;line-height:1.45;vertical-align:top;white-space:normal}
+.pr-proof-record tr>:first-child {width:37%;text-align:start;padding-inline-start:0}
+.pr-proof-record thead {background:var(--mist)}
+.pr-proof-record tbody th {font-weight:500}
+#pr-proof-cases td,#pr-proof-cases thead th {text-align:start}
+.pr-proof-record p {margin:.65rem 0 0}
+.pr-proof-record .pr-proof-source {color:var(--muted);font-size:1rem}

@@ -1,0 +1,14 @@
+{
+  "scope": "Project-authored examples. Scenario labels describe the assumed sender, which the text alone may not identify. These examples were never used in fitting or threshold selection. They do not estimate accuracy on real recent SMS.",
+  "topic_source": "https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2025/04/top-text-scams-2024",
+  "cases": [
+    {"id": "parcel-fee", "scenario": "An impersonator requests an unexpected delivery fee.", "text": "Your parcel is held for a redelivery fee.", "expected_action": "spam"},
+    {"id": "toll-notice", "scenario": "A fraudulent sender requests road toll payment.", "text": "An unpaid road toll is waiting for payment.", "expected_action": "spam"},
+    {"id": "task-job", "scenario": "A fake employer offers paid review tasks.", "text": "Remote work opportunity. Earn commissions for rating products.", "expected_action": "spam"},
+    {"id": "fraud-alert", "scenario": "An impersonator sends an unsolicited fraud alert.", "text": "There is a suspicious purchase on your account. Reply to verify.", "expected_action": "spam"},
+    {"id": "parcel-pickup", "scenario": "A housemate reports a delivery.", "text": "Your parcel came this morning. I left it by the door.", "expected_action": "ham"},
+    {"id": "toll-reminder", "scenario": "A family member discusses a shared travel expense.", "text": "I paid the road toll from our trip yesterday.", "expected_action": "ham"},
+    {"id": "code-only", "scenario": "A number arrives with no sender context.", "text": "7392", "expected_action": "review"},
+    {"id": "unknown-greeting", "scenario": "The sender and their intent are unknown.", "text": "Hey, are you still coming to dinner?", "expected_action": "review"}
+  ]
+}

@@ -1,0 +1,3 @@
+PYTHONPATH=backend python -m pytest -q --disable-warnings
+96 passed, 24 skipped, 1 warning
+Configured PostgreSQL tests require a disposable database and were skipped.

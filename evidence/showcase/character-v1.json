@@ -1,0 +1,152 @@
+{
+  "model_id": "sms-char-lr-v1",
+  "dataset": "UCI SMS Spam Collection (historical English SMS)",
+  "source": "https://doi.org/10.24432/C5CC84",
+  "license": "CC BY 4.0",
+  "registry_sha256": "a0dfde8d8c3eea148fc9e80c97ad38002deb8d5072c561bf0d2b11fecead5b9a",
+  "base_model_id": "sms-tfidf-lr-v1",
+  "sklearn": "1.8.0",
+  "seed": 42,
+  "train_messages": 3095,
+  "validation_messages": 1032,
+  "test_messages": 1032,
+  "feature_count": 5000,
+  "artifact_bytes": 156293,
+  "artifact_sha256": "d4f0f96b9928c1726540ce59542ebb07d4e5884a8bcf041b16243ddaeee2ac19",
+  "method": "Binary within-word character 3- to 5-gram TF-IDF with L2 normalization and logistic regression. ASCII digits share one symbol. Vocabulary, IDF and weights fitted on training messages only.",
+  "selection": "Two regularization values; maximize validation spam caught at protect, then catch, then minimize combined validation false alarms, then prefer smaller C. Thresholds maximize validation spam caught within each ceiling and then minimize false alarms.",
+  "operating_point_validation_fp_ceilings": {
+    "protect": 4,
+    "catch": 18
+  },
+  "candidate_trials": [
+    {
+      "C": 4.0,
+      "validation": {
+        "protect": {
+          "threshold": 0.23470862608983367,
+          "caught_spam": 123,
+          "false_alarms": 3
+        },
+        "catch": {
+          "threshold": 0.13497002452086176,
+          "caught_spam": 126,
+          "false_alarms": 9
+        }
+      }
+    },
+    {
+      "C": 16.0,
+      "validation": {
+        "protect": {
+          "threshold": 0.1382924244805424,
+          "caught_spam": 126,
+          "false_alarms": 4
+        },
+        "catch": {
+          "threshold": 0.1382924244805424,
+          "caught_spam": 126,
+          "false_alarms": 4
+        }
+      }
+    }
+  ],
+  "selected_C": 16.0,
+  "counts_by_actual_label_then_browser_decision": {
+    "protect": {
+      "validation": {
+        "spam": {
+          "spam": 126,
+          "ham": 3,
+          "review": 0
+        },
+        "ham": {
+          "spam": 4,
+          "ham": 899,
+          "review": 0
+        }
+      },
+      "test": {
+        "spam": {
+          "spam": 116,
+          "ham": 12,
+          "review": 0
+        },
+        "ham": {
+          "spam": 9,
+          "ham": 894,
+          "review": 1
+        }
+      }
+    },
+    "catch": {
+      "validation": {
+        "spam": {
+          "spam": 126,
+          "ham": 3,
+          "review": 0
+        },
+        "ham": {
+          "spam": 4,
+          "ham": 899,
+          "review": 0
+        }
+      },
+      "test": {
+        "spam": {
+          "spam": 116,
+          "ham": 12,
+          "review": 0
+        },
+        "ham": {
+          "spam": 9,
+          "ham": 894,
+          "review": 1
+        }
+      }
+    }
+  },
+  "python_js_parity": {
+    "messages": 5159,
+    "split_messages": {
+      "train": 3095,
+      "validation": 1032,
+      "test": 1032
+    },
+    "profile_decisions": 10318,
+    "scored_messages": 5154,
+    "reviews": 5,
+    "maximum_absolute_score_error": 2.1144336836975697e-09
+  },
+  "heldout_spam_flags_by_profile_and_true_label": {
+    "protect": {
+      "spam": {
+        "both_flagged": 109,
+        "word_only": 2,
+        "character_only": 7,
+        "neither_flagged": 10
+      },
+      "ham": {
+        "both_flagged": 3,
+        "word_only": 2,
+        "character_only": 6,
+        "neither_flagged": 893
+      }
+    },
+    "catch": {
+      "spam": {
+        "both_flagged": 115,
+        "word_only": 3,
+        "character_only": 1,
+        "neither_flagged": 9
+      },
+      "ham": {
+        "both_flagged": 5,
+        "word_only": 14,
+        "character_only": 4,
+        "neither_flagged": 881
+      }
+    }
+  },
+  "scope": "Historical split; near-duplicate campaigns may cross partitions. Review is counted separately. The comparison does not measure present-day inbox accuracy or adaptation. User inputs never enter fitting."
+}

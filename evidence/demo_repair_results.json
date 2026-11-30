@@ -1,0 +1,47 @@
+{
+  "browser": {
+    "checks": [
+      "spam classification",
+      "quarantine persistence and completed restore",
+      "correction persistence",
+      "profile threshold behavior",
+      "current-tab scoring while offline",
+      "private text remains local during scoring, corrections and quarantine",
+      "four completed live SQL queries",
+      "mobile width",
+      "stored text injection safety after rendering"
+    ],
+    "passed": 9,
+    "page_errors": [],
+    "latency": {
+      "iterations": 250,
+      "median_ms": 0,
+      "p95_ms": 0.10000000149011612,
+      "scope": "Headless Chromium, one short public example, scoring only. Not mobile battery or end-to-end latency."
+    }
+  },
+  "frontend": {
+    "checks": [
+      "Empty text validation and focus",
+      "Named example, keyboard shortcut and threshold marker",
+      "Saved message count and local quarantine search",
+      "Clear-data dialog focuses cancel; cancel and Escape preserve records",
+      "Failed clear rolls back both stores; retry clears records and recomputes result",
+      "Clear text preserves saved records and removes stale results",
+      "Keyboard tab navigation and ARIA selection",
+      "Offline notice and local scoring in a loaded tab",
+      "SQL error recovery, in-flight locking and summaries match the current live response",
+      "Message and SQL workspaces fit 320, 390, 768 and 1440 pixels",
+      "Preference removal failure does not leave stale corrections after successful message deletion",
+      "Model download failure can be retried without a page reload",
+      "Unavailable browser storage preserves local checks and disables saving"
+    ],
+    "passed": 13,
+    "page_errors": []
+  },
+  "parity": {
+    "checked": 1032,
+    "maximum_absolute_error": 3.3306690738754696e-16,
+    "decision_parity": true
+  }
+}

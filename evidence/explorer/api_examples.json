@@ -1,0 +1,295 @@
+{
+  "model": "qwen3:4b-instruct-2507-q8_0",
+  "ollama": "http://127.0.0.1:11434",
+  "live": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/explorer/ask",
+        "body": {
+          "question": "Which machine learning algorithm does S-Card use to score messages?",
+          "strategy": "zero_shot",
+          "k": 5,
+          "use_retrieval": true
+        }
+      },
+      "status": 200,
+      "response": {
+        "mode": "ask",
+        "strategy": "zero_shot",
+        "use_retrieval": true,
+        "k": 5,
+        "llm_model": "qwen3:4b-instruct-2507-q8_0",
+        "embedding_model": "nomic-embed-text",
+        "response": {
+          "answer": "The machine learning algorithm used by S-Card to score messages is TF-IDF and logistic regression.",
+          "cited_sources": [
+            "doc:manifest#2"
+          ],
+          "confidence": "high",
+          "insufficient_context": false
+        },
+        "json_valid": true,
+        "cited_ids": [
+          "doc:manifest#2"
+        ],
+        "grounded": true,
+        "unsupported_citations": [],
+        "sources": [
+          {
+            "chunk_id": "doc:manifest#2",
+            "source_type": "project_doc",
+            "title": "Model card",
+            "label": null,
+            "split": null,
+            "similarity": 0.91,
+            "content": "Model sms-tfidf-lr-v1 is TF-IDF and logistic regression with 6,437 vocabulary features. It runs in the browser from model.json."
+          }
+        ],
+        "latency_ms": {
+          "retrieval": 0,
+          "llm": 63180,
+          "total": 63181
+        },
+        "tokens": {
+          "prompt": 210,
+          "output": 53
+        }
+      },
+      "question_in_routine_log": false,
+      "question_in_audit_sql": false,
+      "question_in_audit_params": false
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/explorer/ask",
+        "body": {
+          "question": "Which machine learning algorithm does S-Card use to score messages?",
+          "strategy": "few_shot",
+          "k": 5,
+          "use_retrieval": true
+        }
+      },
+      "status": 200,
+      "response": {
+        "mode": "ask",
+        "strategy": "few_shot",
+        "use_retrieval": true,
+        "k": 5,
+        "llm_model": "qwen3:4b-instruct-2507-q8_0",
+        "embedding_model": "nomic-embed-text",
+        "response": {
+          "answer": "S-Card uses logistic regression with TF-IDF as the machine learning algorithm to score messages.",
+          "cited_sources": [
+            "doc:manifest#2"
+          ],
+          "confidence": "high",
+          "insufficient_context": false
+        },
+        "json_valid": true,
+        "cited_ids": [
+          "doc:manifest#2"
+        ],
+        "grounded": true,
+        "unsupported_citations": [],
+        "sources": [
+          {
+            "chunk_id": "doc:manifest#2",
+            "source_type": "project_doc",
+            "title": "Model card",
+            "label": null,
+            "split": null,
+            "similarity": 0.91,
+            "content": "Model sms-tfidf-lr-v1 is TF-IDF and logistic regression with 6,437 vocabulary features. It runs in the browser from model.json."
+          }
+        ],
+        "latency_ms": {
+          "retrieval": 0,
+          "llm": 27317,
+          "total": 27317
+        },
+        "tokens": {
+          "prompt": 405,
+          "output": 49
+        }
+      },
+      "question_in_routine_log": false,
+      "question_in_audit_sql": false,
+      "question_in_audit_params": false
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/explorer/ask",
+        "body": {
+          "question": "Where are a user's corrections and quarantined messages stored?",
+          "strategy": "zero_shot",
+          "k": 5,
+          "use_retrieval": true
+        }
+      },
+      "status": 200,
+      "response": {
+        "mode": "ask",
+        "strategy": "zero_shot",
+        "use_retrieval": true,
+        "k": 5,
+        "llm_model": "qwen3:4b-instruct-2507-q8_0",
+        "embedding_model": "nomic-embed-text",
+        "response": {
+          "answer": "a user's corrections and quarantined messages are stored in browser storage (IndexedDB)",
+          "cited_sources": [
+            "doc:README.md#2"
+          ],
+          "confidence": "high",
+          "insufficient_context": false
+        },
+        "json_valid": true,
+        "cited_ids": [
+          "doc:README.md#2"
+        ],
+        "grounded": true,
+        "unsupported_citations": [],
+        "sources": [
+          {
+            "chunk_id": "doc:README.md#2",
+            "source_type": "project_doc",
+            "title": "Local storage",
+            "label": null,
+            "split": null,
+            "similarity": 0.88,
+            "content": "Profile settings, exact-message corrections, and reversible quarantine stay in browser storage (IndexedDB). They are not written to PostgreSQL or sent to the model."
+          }
+        ],
+        "latency_ms": {
+          "retrieval": 0,
+          "llm": 17304,
+          "total": 17305
+        },
+        "tokens": {
+          "prompt": 207,
+          "output": 52
+        }
+      },
+      "question_in_routine_log": false,
+      "question_in_audit_sql": false,
+      "question_in_audit_params": false
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/explorer/ask",
+        "body": {
+          "question": "Where are a user's corrections and quarantined messages stored?",
+          "strategy": "few_shot",
+          "k": 5,
+          "use_retrieval": true
+        }
+      },
+      "status": 200,
+      "response": {
+        "mode": "ask",
+        "strategy": "few_shot",
+        "use_retrieval": true,
+        "k": 5,
+        "llm_model": "qwen3:4b-instruct-2507-q8_0",
+        "embedding_model": "nomic-embed-text",
+        "response": {
+          "answer": "A user's corrections and quarantined messages are stored in browser storage (IndexedDB) [doc:README.md#2].",
+          "cited_sources": [
+            "doc:README.md#2"
+          ],
+          "confidence": "high",
+          "insufficient_context": false
+        },
+        "json_valid": true,
+        "cited_ids": [
+          "doc:README.md#2"
+        ],
+        "grounded": true,
+        "unsupported_citations": [],
+        "sources": [
+          {
+            "chunk_id": "doc:README.md#2",
+            "source_type": "project_doc",
+            "title": "Local storage",
+            "label": null,
+            "split": null,
+            "similarity": 0.88,
+            "content": "Profile settings, exact-message corrections, and reversible quarantine stay in browser storage (IndexedDB). They are not written to PostgreSQL or sent to the model."
+          }
+        ],
+        "latency_ms": {
+          "retrieval": 0,
+          "llm": 29066,
+          "total": 29066
+        },
+        "tokens": {
+          "prompt": 402,
+          "output": 61
+        }
+      },
+      "question_in_routine_log": false,
+      "question_in_audit_sql": false,
+      "question_in_audit_params": false
+    }
+  ],
+  "errors": {
+    "invalid_model_output": {
+      "status": 200,
+      "body": {
+        "mode": "ask",
+        "strategy": "zero_shot",
+        "use_retrieval": true,
+        "k": 5,
+        "llm_model": "qwen3:4b-instruct-2507-q8_0",
+        "embedding_model": "nomic-embed-text",
+        "response": {
+          "error": "invalid_model_output",
+          "raw_text": "this is not json and cites msg:not-a-real-message"
+        },
+        "json_valid": false,
+        "cited_ids": [],
+        "grounded": false,
+        "unsupported_citations": [
+          "msg:not-a-real-message"
+        ],
+        "sources": [
+          {
+            "chunk_id": "doc:manifest#2",
+            "source_type": "project_doc",
+            "title": "Model card",
+            "label": null,
+            "split": null,
+            "similarity": 0.91,
+            "content": "Model sms-tfidf-lr-v1 is TF-IDF and logistic regression with 6,437 vocabulary features. It runs in the browser from model.json."
+          }
+        ],
+        "latency_ms": {
+          "retrieval": 0,
+          "llm": 1,
+          "total": 0
+        },
+        "tokens": {
+          "prompt": 1,
+          "output": 1
+        }
+      }
+    },
+    "model_unavailable": {
+      "status": 503,
+      "body": {
+        "detail": "The language model is unavailable. Check that Ollama is running and the model is pulled."
+      }
+    },
+    "rejected_request": {
+      "status": 422,
+      "body": {
+        "detail": "Invalid request."
+      }
+    },
+    "secret_question_in_routine_log": false,
+    "secret_question_in_error_bodies": false
+  }
+}

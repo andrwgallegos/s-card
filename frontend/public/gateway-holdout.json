@@ -1,0 +1,33 @@
+{
+  "source_url": "https://github.com/wspr-ncsu/sms-phishing/blob/a4f18cedc9909cbf8234eea3c2028080a1e95cd4/phishing_messages.csv",
+  "source_sha256": "d125c394af792faeb2b71b3f7100cad3b4cece02aff78cb4ec1fb9e7db90f230",
+  "source_rows": 68029,
+  "observed_years_utc": [
+    2022,
+    2023
+  ],
+  "eligible_unique": 28749,
+  "unique_uci_exact_overlaps_excluded": 0,
+  "sample_n": 1024,
+  "sample_ids_sha256": "eca76cf014ba4687438a5856f0698e1d8ce08503054bc1b5ea93e8fbd631f9bb",
+  "selection": "First 1,024 SHA-256 IDs of lowercased whitespace-normalized text sorted lexically; first observed original per ID; no language filter.",
+  "browser": {
+    "protect": {
+      "threshold": 0.41679885768952957,
+      "spam": 531,
+      "ham": 492,
+      "review": 1
+    },
+    "catch": {
+      "threshold": 0.16208496482617735,
+      "spam": 945,
+      "ham": 78,
+      "review": 1
+    }
+  },
+  "spark_at_0_5_with_review": {
+    "ham": 671,
+    "spam": 353
+  },
+  "scope": "Positive-only SMS phishing from public gateways, sampled by unique wording. No benign comparison, precision, false alarm rate or prevalence estimate. Counts describe this sample and include all languages in the source."
+}

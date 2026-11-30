@@ -1,0 +1,33 @@
+{
+  "scope": "Actual SQL executed in embedded PostgreSQL via PGlite, with pgvector and deterministic synthetic unit vectors. No Docker, Ollama or semantic quality measurement.",
+  "pglite_version": "0.5.15",
+  "pgvector_package_version": "0.0.16",
+  "postgres": "PostgreSQL 18.6 (PGlite 0.5.15) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+  "vector": "0.8.7",
+  "passed": 23,
+  "checks": [
+    "fresh: repeated migration preserves the six-object RAG layout",
+    "fresh: two prepared chunks for one message are accepted",
+    "fresh: duplicate message ordinal is rejected",
+    "fresh: unrelated chunk IDs are rejected",
+    "fresh: test messages remain blocked by the existing trigger",
+    "fresh: source view retains record-level metadata",
+    "fresh: actual retrieval SQL returns distinct training messages only",
+    "fresh: label filtering is applied before ranking",
+    "fresh: model and release filters are retained",
+    "fresh: stale vectors are excluded by actual retrieval SQL",
+    "Upgrade preserves the legacy chunk and its vector",
+    "Upgrade preserves loader run history",
+    "Deleting a stale legacy chunk cascades to its vector",
+    "upgrade: repeated migration preserves the six-object RAG layout",
+    "upgrade: two prepared chunks for one message are accepted",
+    "upgrade: duplicate message ordinal is rejected",
+    "upgrade: unrelated chunk IDs are rejected",
+    "upgrade: test messages remain blocked by the existing trigger",
+    "upgrade: source view retains record-level metadata",
+    "upgrade: actual retrieval SQL returns distinct training messages only",
+    "upgrade: label filtering is applied before ranking",
+    "upgrade: model and release filters are retained",
+    "upgrade: stale vectors are excluded by actual retrieval SQL"
+  ]
+}

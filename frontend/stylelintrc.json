@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "declaration-property-value-disallowed-list": {
+      "font-size": ["/^([0-9]|10)(\\.\\d+)?px$/"],
+      "font": ["/^(normal |bold )?([0-9]|10)(\\.\\d+)?px/"]
+    }
+  }
+}

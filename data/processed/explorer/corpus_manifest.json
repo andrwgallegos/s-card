@@ -1,0 +1,51 @@
+{
+  "attribution": "Almeida, Gomez Hidalgo and Yamakami (2011). UCI SMS Spam Collection. DOI 10.24432/C5CC84. Original source readme is retained in data/raw/readme.",
+  "corpus_version": "explorer-c71ff0b7de49c3d8",
+  "counts": {
+    "chunks": 3178,
+    "contact_replacements": {
+      "email": 6,
+      "phone": 287,
+      "url": 73
+    },
+    "eligible_labels": {
+      "ham": 2710,
+      "spam": 385
+    },
+    "eligible_messages": 3095,
+    "excluded_messages": 0,
+    "held_out_messages_excluded": 2064,
+    "max_observed_input_units": 200,
+    "messages_with_contact_masking": 293,
+    "messages_with_multiple_chunks": 67,
+    "prepared_messages": 3095,
+    "source_records": 5159
+  },
+  "dataset": "UCI SMS Spam Collection",
+  "embedding_status": "not_generated_by_this_preparation_step",
+  "limitations": [
+    "Contact masking is heuristic and does not guarantee de-identification.",
+    "Public historical SMS is not representative of current scam prevalence.",
+    "No model training, embeddings, retrieval or LLM evaluation occurs in this step.",
+    "The embedding job must enforce the actual selected encoder input limit."
+  ],
+  "prepared_chunks_sha256": "36bb1d83fc7d8008b157b77178652dbdc09c91bd818da8465276d59416aebebf",
+  "settings": {
+    "input_sha256": "a0dfde8d8c3eea148fc9e80c97ad38002deb8d5072c561bf0d2b11fecead5b9a",
+    "masking": "heuristic_email_url_phone_v1",
+    "max_input_units": 200,
+    "overlap_target_units": 25,
+    "preparation_version": "explorer-prep-v1",
+    "split_policy": "train_only",
+    "tokenization": {
+      "exact_token_counts": false,
+      "mode": "utf8_bytes_with_special_reserve",
+      "note": "Conservative preparation units; encoder token counts must be verified during embedding.",
+      "special_token_reserve": 2
+    }
+  },
+  "source_csv_sha256": "a0dfde8d8c3eea148fc9e80c97ad38002deb8d5072c561bf0d2b11fecead5b9a",
+  "source_dataset_sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+  "source_manifest_sha256": "22c1f3cd71981aee535be4bf72196b17e9cc37654560b3b9e48e93203ef266e4",
+  "source_url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection"
+}

@@ -1,0 +1,57 @@
+{
+  "run_id": "20261107T092912Z-d8d623b1",
+  "protocol_version": "public-sms-explorer-v1",
+  "question_count": 2,
+  "repeats": 1,
+  "k": 3,
+  "scheduled_attempts": 8,
+  "execution_order_seed": 42,
+  "started_utc": "2026-11-07T09:29:12.776579+00:00",
+  "models": {
+    "llm": {
+      "requested_name": "llama3.2:3b",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+    },
+    "embedding": {
+      "requested_name": "nomic-embed-text",
+      "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+    }
+  },
+  "ollama_url": "http://ollama:11434",
+  "ollama_version": "0.40.15",
+  "file_sha256": {
+    "questions.json": "3dd818805dedda51501ae680d8d1a6ab9024cf00397a4e703132ff2cbfca1dcf",
+    "app/rag/prompts.py": "01c1a23f4f011f801096ff7fb9587516c541736d812bf02ae4d8df2872ee147c",
+    "app/rag/pipeline.py": "56a99955f63f9b3af4a4286c9b9bc9ce0db633e9a422d7bff75bfdc48a7b7af9",
+    "app/rag/ollama.py": "89d1138284a1d950be6a187efa95a31c265fd3fa10fcbd89a34db0a779ebfddd",
+    "app/rag/store.py": "d5e1478446e3a53c0c578ea6bdcd07902d89748fda72ddff79c74cd6305f32fa",
+    "data/processed/explorer/corpus_manifest.json": "c94f8593b54abe071f2e97e7089e3f0dd990939f47c45d893c4f35c548e1d536"
+  },
+  "code_commit": null,
+  "runner_host": {
+    "platform": "Linux-7.0.14-linuxkit-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "logical_cpus": 8
+  },
+  "package_versions": {
+    "fastapi": "0.115.12",
+    "pydantic": "2.14.3",
+    "psycopg": "3.2.9"
+  },
+  "inference_host_note": "Server hardware is not probed; record its GPU/CPU and memory separately.",
+  "generation_settings": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 120,
+    "num_ctx": null,
+    "generation_budget_seconds": 170,
+    "context_note": "num_ctx is not configured; model runtime defaults apply"
+  },
+  "warmup": {
+    "requested": true,
+    "status": "completed",
+    "elapsed_ms": 56813.027
+  },
+  "finished_utc": "2026-11-07T09:33:53.312562+00:00"
+}

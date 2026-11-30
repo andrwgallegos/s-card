@@ -1,0 +1,35 @@
+digraph SCARD {
+  rankdir=TB;
+  graph [fontname="Times New Roman", fontsize=14, compound=true, nodesep=0.35, ranksep=0.5];
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#526257", fontname="Times New Roman", fontsize=12, margin=0.16];
+  edge [fontname="Times New Roman", fontsize=10, color="#526257"];
+  subgraph cluster_browser {
+    label="Browser"; color="#a8b3a3"; style=rounded;
+    checker [label="Private SMS checker\nBundled TF-IDF / logistic regression"];
+    local [label="IndexedDB: quarantine and corrections\nlocalStorage: selected profile"];
+    explorer [label="Public SMS Example Explorer\nPublic topic only; no private-store access"];
+    checker -> local [label="local only"];
+  }
+  frontend [label="Nginx frontend:8680\nOnly host-published service"];
+  explorer -> frontend [label="HTTP /api; public topic"];
+  frontend -> api;
+  subgraph cluster_internal {
+    label="Internal application services"; color="#a8b3a3"; style=rounded;
+    api [label="FastAPI backend:8000\nValidate scope and label filter"];
+    query [label="Ollama query embedding\nNomic text: 768 dimensions"];
+    retrieve [label="Top-3 distinct training messages\nCosine HNSW; fresh-vector/release filters"];
+    prompt [label="Prompt augmentation\nZero-shot or few-shot + retrieved text"];
+    llm [label="Ollama generation\nDefault llama3.2:3b; structured JSON"];
+    output [label="Response and citation checks\nSource cards + cited summary"];
+    postgres [shape=cylinder, label="PostgreSQL + pgvector\nrag_chunk / rag_embedding vector(768)\nSource view, registry and run/audit records"];
+    raw [label="Frozen public CSV and manifest\n5,159 records; 3,095 training messages"];
+    prep [label="Offline preparation\n3,178 masked chunks + versioned manifest"];
+    index [label="Validated embedding / load job\nNomic document vectors + source keys"];
+    api -> query -> retrieve -> prompt -> llm -> output;
+    raw -> prep -> index -> postgres;
+    postgres -> retrieve [label="source-linked candidates"];
+  }
+  output -> explorer [label="through FastAPI and Nginx", constraint=false];
+  optional [shape=note, fillcolor="#f3f4f0", label="Separate offline processing\nSpark configured; cluster jobs unverified\nLocal process-pool checks do not prove Spark execution"];
+  prep -> optional [style=dashed, arrowhead=none];
+}

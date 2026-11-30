@@ -1,0 +1,42 @@
+{
+  "python": {
+    "passed": 96,
+    "skipped": 24,
+    "warnings": 1,
+    "scope": "Full recursive pytest in the consolidated tree. Configured PostgreSQL tests skipped."
+  },
+  "browser": {
+    "passed": 17,
+    "scope": "Chromium frontend contract with synthetic API responses.",
+    "evidence": "evidence/explorer/fixtures/ui_contract_results.json"
+  },
+  "schema": {
+    "passed": 23,
+    "scope": "Embedded PostgreSQL/pgvector migration and retrieval checks with synthetic vectors.",
+    "evidence": "evidence/explorer/fixtures/schema_checks.json"
+  },
+  "full_corpus_sql": {
+    "passed": 18,
+    "scope": "Production loader and retriever in embedded PostgreSQL/pgvector with deterministic vectors.",
+    "evidence": "evidence/explorer/corpus_sql_verification.json"
+  },
+  "classifier_parity": {
+    "predictions": 1032,
+    "max_abs_score_error": 3.3306690738754696e-16,
+    "evidence": "evidence/parity_results.json"
+  },
+  "local_processing": {
+    "partitions": 4,
+    "observed_workers": 2,
+    "scope": "Recorded local process pool run.",
+    "evidence": "evidence/processing/repeatability.json"
+  },
+  "live_mac": {
+    "scope": "Recorded pre-consolidation Docker/Ollama run, including a live smoke check and eight matched generation attempts.",
+    "evidence": "evidence/explorer/live/runtime_verification.json"
+  },
+  "spark": {
+    "cluster_run": false,
+    "evidence": "evidence/processing/spark_status.json"
+  }
+}

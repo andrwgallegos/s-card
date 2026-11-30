@@ -1,0 +1,325 @@
+{
+  "utc": "2026-11-18T12:29:13.698491+00:00",
+  "scope": "Real local Ollama CPU process and FastAPI /explorer/ask via TestClient. Imported GGUF files; not a cloud or Docker deployment.",
+  "ollama_version": "0.40.15",
+  "platform_model_imports": {
+    "chat": {
+      "model": "llama3.2:3b",
+      "file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+      "repository": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+      "revision": "5ab33fa94d1d04e903623ae72c95d1696f09f9e8",
+      "gguf_sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff"
+    },
+    "embedding": {
+      "model": "nomic-embed-text",
+      "file": "nomic-embed-text-v1.5.f16.gguf",
+      "repository": "nomic-ai/nomic-embed-text-v1.5-GGUF",
+      "revision": "0188c9bf409793f810680a5a431e7b899c46104c",
+      "gguf_sha256": "f7af6f66802f4df86eda10fe9bbcfc75c39562bed48ef6ace719a251cf1c2fdb"
+    }
+  },
+  "checks": [
+    {
+      "strategy": "zero_shot",
+      "retrieval_method": "bundled_bm25",
+      "summary_method": "quoted_sources",
+      "model_status": "timeout",
+      "llm_model": "llama3.2:3b",
+      "embedding_model": null,
+      "tokens": {
+        "prompt": null,
+        "output": null
+      },
+      "latency_ms": {
+        "retrieval": 318,
+        "llm": 8007,
+        "total": 8326
+      },
+      "test_stage": "bundled",
+      "model_budget_seconds": 8.0,
+      "embedding_budget_seconds": 2.5,
+      "question": "Find examples that advertise ringtones.",
+      "insufficient_context": false,
+      "evidence": [
+        {
+          "source_row": 2549,
+          "chunk_id": "msg:79ef75a334d4e7ecc690cf22319d93fae9f3ad9089275eddf643f50c01aecd43#0",
+          "quote": "Text82228>> Get more ringtones, logos and games from [URL] Questions: [EMAIL]"
+        },
+        {
+          "source_row": 4087,
+          "chunk_id": "msg:e3a86052e5377ec60882bdf82d4000182a7a81cb33cf63e3eca0d1df9e7e3815#0",
+          "quote": "Orange brings you ringtones from all time Chart Heroes, with a free hit each week! Go to Ringtones & Pics on wap. To stop receiving these tips reply STOP."
+        },
+        {
+          "source_row": 1689,
+          "chunk_id": "msg:d20fc6afecc2bb6777855d7362827867ccc3939159866f2fd5d3d4b2e7292309#0",
+          "quote": "Free Top ringtone -sub to weekly ringtone-get 1st week free-send SUBPOLY to [PHONE]-?3 per week-stop sms-[PHONE]"
+        }
+      ]
+    },
+    {
+      "strategy": "zero_shot",
+      "retrieval_method": "bundled_bm25",
+      "summary_method": "llm_selected_quotes",
+      "model_status": "used",
+      "llm_model": "llama3.2:3b",
+      "embedding_model": null,
+      "tokens": {
+        "prompt": 227,
+        "output": 23
+      },
+      "latency_ms": {
+        "retrieval": 0,
+        "llm": 12943,
+        "total": 12944
+      },
+      "test_stage": "bundled",
+      "model_budget_seconds": 30.0,
+      "embedding_budget_seconds": 2.5,
+      "question": "Find examples that advertise ringtones.",
+      "insufficient_context": false,
+      "evidence": [
+        {
+          "source_row": 4087,
+          "chunk_id": "msg:e3a86052e5377ec60882bdf82d4000182a7a81cb33cf63e3eca0d1df9e7e3815#0",
+          "quote": "Orange brings you ringtones from all time Chart Heroes, with a free hit each week! Go to Ringtones & Pics on wap. To stop receiving these tips reply STOP."
+        },
+        {
+          "source_row": 1689,
+          "chunk_id": "msg:d20fc6afecc2bb6777855d7362827867ccc3939159866f2fd5d3d4b2e7292309#0",
+          "quote": "Free Top ringtone -sub to weekly ringtone-get 1st week free-send SUBPOLY to [PHONE]-?3 per week-stop sms-[PHONE]"
+        }
+      ]
+    },
+    {
+      "strategy": "few_shot",
+      "retrieval_method": "bundled_bm25",
+      "summary_method": "llm_selected_quotes",
+      "model_status": "used",
+      "llm_model": "llama3.2:3b",
+      "embedding_model": null,
+      "tokens": {
+        "prompt": 261,
+        "output": 12
+      },
+      "latency_ms": {
+        "retrieval": 1,
+        "llm": 5392,
+        "total": 5393
+      },
+      "test_stage": "bundled",
+      "model_budget_seconds": 30.0,
+      "embedding_budget_seconds": 2.5,
+      "question": "Show public messages that offer prizes.",
+      "insufficient_context": false,
+      "evidence": [
+        {
+          "source_row": 4048,
+          "chunk_id": "msg:9c995d16f4189b1d7e05345a253948b4d117d17f365e53c78ae2bcfbdf74af62#0",
+          "quote": "Win a £1000 cash prize or a prize worth £5000"
+        },
+        {
+          "source_row": 3599,
+          "chunk_id": "msg:66efef4e451899e9a2b2ed31fd9ff8b886c28f97c065e85bc2ebfe757288a1df#0",
+          "quote": "Congratulations YOU'VE Won. You're a Winner in our August £1000 Prize Draw. Call [PHONE] NOW. Prize Code 2309."
+        },
+        {
+          "source_row": 1875,
+          "chunk_id": "msg:bec1c2412a5d2e533b32bd3e52d369cd84ab3c70b6c9350fca83e7e527e729dc#0",
+          "quote": "You have WON a guaranteed £1000 cash or a £2000 prize.To claim yr prize call our customer service representative on"
+        }
+      ]
+    },
+    {
+      "strategy": "zero_shot",
+      "retrieval_method": "pgvector",
+      "summary_method": "llm_selected_quotes",
+      "model_status": "used",
+      "llm_model": "llama3.2:3b",
+      "embedding_model": "nomic-embed-text",
+      "tokens": {
+        "prompt": 253,
+        "output": 27
+      },
+      "latency_ms": {
+        "retrieval": 105,
+        "llm": 6929,
+        "total": 7034
+      },
+      "returned_source_rows": [
+        3922,
+        4087,
+        2549
+      ],
+      "test_stage": "indexed",
+      "model_budget_seconds": 8.0,
+      "embedding_budget_seconds": 2.5,
+      "question": "Find examples that advertise ringtones.",
+      "insufficient_context": false,
+      "evidence": [
+        {
+          "source_row": 3922,
+          "chunk_id": "msg:aa44c2dc1bd91d63adb7b96b4bc58a23a7ac682a0c076f3d935d26f5819faf4b#0",
+          "quote": "FREE>Ringtone! Reply REAL or POLY eg REAL1 1. PushButton 2. DontCha 3. BabyGoodbye 4. GoldDigger 5. WeBeBurnin 1st tone FREE and 6 more when u join for £3/wk"
+        },
+        {
+          "source_row": 4087,
+          "chunk_id": "msg:e3a86052e5377ec60882bdf82d4000182a7a81cb33cf63e3eca0d1df9e7e3815#0",
+          "quote": "Orange brings you ringtones from all time Chart Heroes, with a free hit each week! Go to Ringtones & Pics on wap. To stop receiving these tips reply STOP."
+        },
+        {
+          "source_row": 2549,
+          "chunk_id": "msg:79ef75a334d4e7ecc690cf22319d93fae9f3ad9089275eddf643f50c01aecd43#0",
+          "quote": "Text82228>> Get more ringtones, logos and games from [URL] Questions: [EMAIL]"
+        }
+      ]
+    },
+    {
+      "strategy": "few_shot",
+      "retrieval_method": "pgvector",
+      "summary_method": "llm_selected_quotes",
+      "model_status": "used",
+      "llm_model": "llama3.2:3b",
+      "embedding_model": "nomic-embed-text",
+      "tokens": {
+        "prompt": 229,
+        "output": 6
+      },
+      "latency_ms": {
+        "retrieval": 94,
+        "llm": 1737,
+        "total": 1831
+      },
+      "returned_source_rows": [
+        3422,
+        3898,
+        4048
+      ],
+      "test_stage": "indexed",
+      "model_budget_seconds": 8.0,
+      "embedding_budget_seconds": 2.5,
+      "question": "Show public messages that offer prizes.",
+      "insufficient_context": false,
+      "evidence": [
+        {
+          "source_row": 3422,
+          "chunk_id": "msg:74db28ef2bd92a24f863978be9040c4d2dd8f0983438240e269b963fe8d12176#0",
+          "quote": "As a valued customer, I am pleased to advise you that following recent review of your Mob No. you are awarded with a £1500 Bonus Prize, call [PHONE]"
+        }
+      ]
+    },
+    {
+      "strategy": "few_shot",
+      "retrieval_method": "none",
+      "summary_method": "abstention",
+      "model_status": "not_needed",
+      "llm_model": "llama3.2:3b",
+      "embedding_model": null,
+      "tokens": {
+        "prompt": null,
+        "output": null
+      },
+      "latency_ms": {
+        "retrieval": 0,
+        "llm": 0,
+        "total": 0
+      },
+      "returned_source_rows": [],
+      "test_stage": "indexed",
+      "model_budget_seconds": 8.0,
+      "embedding_budget_seconds": 2.5,
+      "question": "What percentage of all modern SMS scams use prizes?",
+      "insufficient_context": true,
+      "evidence": []
+    },
+    {
+      "strategy": "few_shot",
+      "retrieval_method": "bundled_bm25",
+      "summary_method": "abstention",
+      "model_status": "not_needed",
+      "llm_model": "llama3.2:3b",
+      "embedding_model": null,
+      "tokens": {
+        "prompt": null,
+        "output": null
+      },
+      "latency_ms": {
+        "retrieval": 354,
+        "llm": 0,
+        "total": 354
+      },
+      "returned_source_rows": [],
+      "test_stage": "indexed",
+      "model_budget_seconds": 8.0,
+      "embedding_budget_seconds": 2.5,
+      "question": "qzxabc nonexistentzz",
+      "insufficient_context": true,
+      "evidence": []
+    }
+  ],
+  "reproduction": "Use the optional neural Compose overlay, complete the prepared-corpus index job, and run python scripts/check_running_app.py --url http://localhost:8680 --require-neural. These results used the pinned GGUF imports named above on a local CPU.",
+  "database": {
+    "postgres": "16.2",
+    "pgvector": "0.8.7"
+  },
+  "indexed": [
+    {
+      "source_type": "project_doc",
+      "fresh_embeddings": 21
+    },
+    {
+      "source_type": "public_message",
+      "fresh_embeddings": 3178
+    }
+  ],
+  "unrelated_raw_neighbors": {
+    "query": "qzxabc nonexistentzz",
+    "before_topic_check": [
+      {
+        "source_row": 3906,
+        "chunk_id": "msg:b456d19fc0913e9c2e38152df376f96c6e69e16b69b675b04836a0d9895cebb0#0",
+        "cosine_similarity": 0.5047
+      },
+      {
+        "source_row": 4318,
+        "chunk_id": "msg:703498d260b8fc1bd3017921c145b31e69c8f98720fe84d91397c92990ce01bb#0",
+        "cosine_similarity": 0.4962
+      },
+      {
+        "source_row": 2964,
+        "chunk_id": "msg:f8510cded638b7613b9f1538c4751c537b73c3b1d94179382d157d150fd9254c#0",
+        "cosine_similarity": 0.4961
+      }
+    ]
+  },
+  "http_smoke": [
+    "Ready: 5159 messages, 3178 training chunks.",
+    "distribution: 6 rows from PostgreSQL",
+    "metrics: 2 rows from PostgreSQL",
+    "false_positives: 5 rows from PostgreSQL",
+    "model_registry: 1 rows from PostgreSQL",
+    "Ringtones: 3 sources, 1 linked excerpts (pgvector, llm_selected_quotes).",
+    "Passed the no-context and unsupported prevalence controls."
+  ],
+  "browser": {
+    "query": "Show public messages that advertise ringtones.",
+    "model_status": "used",
+    "retrieval_method": "pgvector",
+    "selected_source_rows": [
+      3922
+    ],
+    "source_link_focused_correct_card": true,
+    "app_latency_ms": {
+      "retrieval": 86,
+      "llm": 626,
+      "total": 713
+    },
+    "capture": "live_neural_explorer.png"
+  },
+  "index_build_seconds": 187.5,
+  "index_current_counts": {
+    "fresh": 3199,
+    "stale": 0
+  }
+}

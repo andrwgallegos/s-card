@@ -1,0 +1,230 @@
+{
+  "tool_versions": {
+    "browser": "153.0.8010.0",
+    "axe_core": "4.14.1"
+  },
+  "viewport_widths_css_px": [
+    320,
+    390,
+    962,
+    1280
+  ],
+  "zoom_percent": 100,
+  "css_device_scale_factor": 1,
+  "wcag_tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "runtime": "Native same-origin FastAPI with bundled public corpus, isolated Chromium profiles.",
+  "spark_visible": true,
+  "scenarios_checked": [
+    "checker_empty",
+    "help_search_with_topic_open",
+    "checker_result",
+    "saved_drawer_with_item",
+    "explorer_model_and_search_settings",
+    "explorer_citation_with_sources_open",
+    "sql_rows_and_query_open",
+    "spark_review_with_raw_prediction",
+    "spark_errors_table_open"
+  ],
+  "checks": {
+    "checker_empty": {
+      "320": {
+        "document_width": 320,
+        "violations": []
+      },
+      "390": {
+        "document_width": 390,
+        "violations": []
+      },
+      "962": {
+        "document_width": 962,
+        "violations": []
+      },
+      "1280": {
+        "document_width": 1280,
+        "violations": []
+      }
+    },
+    "help_search_with_topic_open": {
+      "320": {
+        "document_width": 320,
+        "violations": [],
+        "dialog_widths": [
+          286,
+          286
+        ]
+      },
+      "390": {
+        "document_width": 390,
+        "violations": [],
+        "dialog_widths": [
+          356,
+          356
+        ]
+      },
+      "962": {
+        "document_width": 962,
+        "violations": [],
+        "dialog_widths": [
+          462,
+          462
+        ]
+      },
+      "1280": {
+        "document_width": 1280,
+        "violations": [],
+        "dialog_widths": [
+          462,
+          462
+        ]
+      }
+    },
+    "checker_result": {
+      "320": {
+        "document_width": 320,
+        "violations": []
+      },
+      "390": {
+        "document_width": 390,
+        "violations": []
+      },
+      "962": {
+        "document_width": 962,
+        "violations": []
+      },
+      "1280": {
+        "document_width": 1280,
+        "violations": []
+      }
+    },
+    "saved_drawer_with_item": {
+      "320": {
+        "document_width": 320,
+        "violations": []
+      },
+      "390": {
+        "document_width": 390,
+        "violations": []
+      },
+      "962": {
+        "document_width": 962,
+        "violations": []
+      },
+      "1280": {
+        "document_width": 1280,
+        "violations": []
+      }
+    },
+    "explorer_model_and_search_settings": {
+      "320": {
+        "document_width": 320,
+        "violations": []
+      },
+      "390": {
+        "document_width": 390,
+        "violations": []
+      },
+      "962": {
+        "document_width": 962,
+        "violations": []
+      },
+      "1280": {
+        "document_width": 1280,
+        "violations": []
+      }
+    },
+    "explorer_citation_with_sources_open": {
+      "320": {
+        "document_width": 320,
+        "violations": []
+      },
+      "390": {
+        "document_width": 390,
+        "violations": []
+      },
+      "962": {
+        "document_width": 962,
+        "violations": []
+      },
+      "1280": {
+        "document_width": 1280,
+        "violations": []
+      }
+    },
+    "sql_rows_and_query_open": {
+      "320": {
+        "document_width": 320,
+        "violations": []
+      },
+      "390": {
+        "document_width": 390,
+        "violations": []
+      },
+      "962": {
+        "document_width": 962,
+        "violations": []
+      },
+      "1280": {
+        "document_width": 1280,
+        "violations": []
+      }
+    },
+    "spark_review_with_raw_prediction": {
+      "320": {
+        "document_width": 320,
+        "violations": []
+      },
+      "390": {
+        "document_width": 390,
+        "violations": []
+      },
+      "962": {
+        "document_width": 962,
+        "violations": []
+      },
+      "1280": {
+        "document_width": 1280,
+        "violations": []
+      }
+    },
+    "spark_errors_table_open": {
+      "320": {
+        "document_width": 320,
+        "violations": []
+      },
+      "390": {
+        "document_width": 390,
+        "violations": []
+      },
+      "962": {
+        "document_width": 962,
+        "violations": []
+      },
+      "1280": {
+        "document_width": 1280,
+        "violations": []
+      }
+    }
+  },
+  "javascript_errors": [],
+  "http_errors": [],
+  "failures": [],
+  "frontend_sha256": {
+    "app.mjs": "1b6886d1043a0cab2c3bb0f8717dcb1f220f2a98380d09745dbf0300edf94254",
+    "checker.css": "3db1e6cb2c09d4fbebf51abc3d0ec2a472d9b5ad2a758ce40a2b50abfc2abffe",
+    "explorer.mjs": "94948af5b434790b3340f8e5213a7f155a690bfb7e16b2b6a396c17ca9c6fa2e",
+    "help.css": "2bbc62fadbf47276be8765411ca1e32ecda9b6670076fcb234dc140b7aab020c",
+    "help.mjs": "f3a3bef34ee37a4480f58aa51a9573e7c2fe2dcc5a19c9ea3736eded43dd6370",
+    "index.html": "17dfb650691fccc1ef34cc6b42769a832ca0e1f1104fd22148444b6ec74b1c08",
+    "research.css": "af63ce7b8936b9b5222c5e65124f0278e3810b192160f5350683dc0b7e11bd4c",
+    "scorer.mjs": "24bf1e5483be8763f753039e8af0b85860a024a6afece062e268c3055c763e55",
+    "spark-scorer.mjs": "244a846f5a2225074501428bbd91d1ee3edb2ea26058be580440e8f4f1d8f862",
+    "spark.mjs": "b49b4c9ab1b0c745a74130a646fd07fbcff55f20835c63e7d879e5571f234788",
+    "store.mjs": "b00bcbde704473326f0411f5c492e5a4ebe53ee95ff958890899b19a63ac4fbe",
+    "styles.css": "63f50e5fba99b13f458f17d487e3aa7f2fc25a2a4ceb37258a3d68d487e8f43f"
+  }
+}

@@ -1,0 +1,127 @@
+/* The reading order stays the same when the two-column desk folds onto a phone. */
+.checker-sheet {max-width:48rem;margin:0 auto;padding:clamp(1.4rem,4.5vw,3.5rem) 0 .6rem}
+.checker-heading {margin-bottom:1.35rem}
+.checker-heading h1 {
+  font-size:clamp(2.95rem,6vw,5.4rem);letter-spacing:-.06em;text-wrap:balance;
+}
+.checker-heading #privacy-note {margin-top:.85rem;max-width:36ch;color:var(--muted);font-size:1.05rem}
+.checker-workspace {min-width:0}
+.checker-sheet .composer {
+  padding:clamp(1rem,2.5vw,1.7rem);border:1px solid var(--rule);
+  background:var(--white);border-radius:.75rem;
+}
+.checker-sheet #editor-title,.checker-sheet #signals-title {font:650 1rem/1.45 var(--sans);letter-spacing:normal}
+.checker-sheet #char-count {font-variant-numeric:tabular-nums;white-space:nowrap}
+.checker-sheet #message {
+  min-height:7.2rem;margin:.55rem 0 0;padding:.8rem .9rem;
+  border-color:var(--line);background:#fff;
+}
+.checker-sheet #message:focus-visible {border-color:var(--teal)}
+.checker-sheet .examples {gap:.35rem .45rem;margin:.85rem 0 0}
+.checker-sheet .examples button {
+  border-radius:2rem;font-size:.94rem;
+}
+.checker-sheet .examples button {min-height:2.15rem;padding:.25rem .72rem;background:var(--white)}
+.checker-sheet .examples button:hover,.checker-sheet .examples button[aria-pressed=true] {background:var(--mist);border-color:var(--teal)}
+.checker-sheet #profile {padding:.85rem 0 0;margin:1.05rem 0;border:0;border-top:1px solid var(--rule)}
+.checker-sheet #profile legend {padding-bottom:.45rem}
+.checker-sheet .profile-options {display:flex;flex-wrap:wrap;gap:.45rem}
+.checker-sheet .profile-options label {
+  padding:.45rem .7rem;min-height:2.5rem;gap:.45rem;line-height:1.3;font-weight:550;
+  border:1px solid var(--rule);border-radius:.35rem;background:var(--white);
+}
+.checker-sheet .profile-options label:hover {border-color:var(--teal)}
+.checker-sheet .profile-options label:has(input:checked) {
+  color:var(--ink);background:var(--mist);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);
+}
+.profile-options label:has(input:focus-visible) {outline:3px solid var(--teal);outline-offset:2px}
+.checker-sheet #profile-description,.checker-sheet #profile-effect {margin:.45rem 0 0;color:var(--muted);font-weight:400}
+.checker-actions {gap:1rem;margin-top:.6rem}
+.checker-actions .model-status.ready {display:none}
+.checker-actions .primary {padding-inline:1.3rem}
+.checker-sheet .action-feedback {display:flex;flex-wrap:wrap;align-items:baseline;gap:.65rem}
+.action-feedback .text-button {font-size:.94rem}
+
+.checker-sheet .review-column {
+  margin-top:1rem;padding:clamp(1rem,2.5vw,1.5rem);border:0;border-inline-start:4px solid var(--teal);
+  border-radius:0 .65rem .65rem 0;
+}
+.checker-sheet .review-column:has(.result.spam) {border-inline-start-color:var(--warn);background:#fbefdf}
+.checker-sheet .review-column:has(.result.review) {border-inline-start-color:var(--line);background:#e9ece8}
+.checker-sheet .result {padding:0;scroll-margin-top:1rem}
+.checker-sheet .verdict {font-size:clamp(2rem,4vw,2.9rem)}
+.checker-sheet .signals {margin-top:.9rem}
+.checker-sheet .signals ul {list-style:none;padding:0;margin:.4rem 0 0}
+.checker-sheet .signals li {padding:.23rem .65rem;margin:.2rem 0;border-inline-start:2px solid #8b9d8e;line-height:1.45}
+.checker-sheet .signals mark {background:#d4e7cf;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.checker-sheet .result.spam .signals li {border-color:#b78147}
+.checker-sheet .result.spam .signals mark {background:#f6d696}
+.checker-sheet .result-actions {margin-top:1rem}
+.checker-sheet .model-details {margin:.85rem 0 0;padding:.6rem 0 0}
+.checker-sheet .model-details summary {font-size:.96rem;font-weight:550}
+.compare-details {margin:.5rem 0 0}
+.compare-details .text-button {min-height:2.75rem}
+#character-verdict:empty {display:none}
+#character-verdict {margin:.25rem 0 .85rem}
+.saved-drawer {margin:.8rem 0 0;padding:0;border-block:1px solid var(--rule)}
+.saved-drawer>summary {width:100%;padding:.85rem .2rem;font-size:1.03rem}
+.saved-drawer .count-badge {
+  border:0;margin-inline-start:.2rem;padding:.19rem .5rem;border-radius:1rem;
+  color:var(--ink);background:#e5e9df;font-variant-numeric:tabular-nums;
+}
+#quarantine-panel {padding:0 .25rem .9rem}
+.saved-drawer #quarantine-list,.saved-drawer #quarantine-tools {margin:0}
+.saved-drawer .quarantine-row {padding:.75rem 0}
+.saved-drawer #clear-local {margin-top:.35rem;font-weight:500}
+.checker-research {display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.15rem;margin-top:.8rem}
+.checker-research a,.checker-research button {padding:.3rem 0;font-size:.96rem;font-weight:500}
+
+@media (min-width:55rem) {
+  .checker-sheet {
+    max-width:none;display:grid;grid-template-columns:minmax(14rem,.63fr) minmax(0,1.37fr);
+    grid-template-rows:auto 1fr auto;column-gap:clamp(2rem,5.7vw,5.2rem);
+  }
+  .checker-heading {grid-column:1;grid-row:1;margin:0}
+  .checker-heading h1 {max-width:9ch}
+  .checker-workspace {grid-column:2;grid-row:1 / 3}
+  .saved-drawer {grid-column:2;grid-row:3}
+  .checker-research {
+    grid-column:1;grid-row:2 / 4;align-self:start;justify-self:start;flex-direction:column;
+    align-items:flex-start;gap:.1rem;margin-top:1.45rem;padding-top:.65rem;border-top:1px solid var(--rule);
+  }
+}
+@media (max-width:45rem) {
+  .checker-heading {margin-bottom:1.75rem}
+  .checker-sheet .examples {gap:.5rem;margin:1.05rem 0 0}
+  .checker-sheet .examples button,.checker-sheet .profile-options label,.checker-research a,.checker-research button {
+    min-height:2.9rem;font-size:1rem;
+  }
+  .checker-research a {display:inline-flex;align-items:center}
+  .checker-sheet .profile-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:.55rem}
+  .checker-sheet .profile-options label {padding:.65rem .8rem}
+  .checker-sheet #profile {margin-bottom:1.3rem}
+  .checker-sheet #profile-description,.checker-sheet #profile-effect {margin:.65rem 0 0;line-height:1.55}
+}
+@media (max-width:34rem) {
+  .checker-sheet {padding-top:1.85rem}
+  .checker-heading h1 {font-size:clamp(2.6rem,11vw,3.35rem);overflow-wrap:anywhere}
+  .checker-heading #privacy-note {margin-top:.7rem;line-height:1.55}
+  /* A single gutter leaves the full phone width available for reading a message. */
+  .checker-sheet .composer {
+    padding:1.35rem var(--page-gutter) 1.55rem;margin-inline:calc(-1 * var(--page-gutter));
+    border-inline:0;border-radius:0;
+  }
+  .checker-sheet #message {min-height:7.5rem;font-size:1.08rem;line-height:1.6}
+  .checker-sheet .section-line {flex-wrap:wrap}
+  .checker-sheet .examples span {flex-basis:100%}
+  .checker-sheet .review-column {padding:1.4rem 1.05rem 1.05rem;margin-top:1.3rem}
+  .checker-sheet .signals {margin-top:1.25rem}
+  .checker-sheet .signals li {line-height:1.55;padding-block:.45rem}
+  .checker-sheet .result-actions {gap:.5rem 1.1rem}
+  .checker-sheet .model-details {margin-top:1rem;padding-top:.3rem}
+  .checker-sheet .quarantine-row {display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem}
+  .checker-sheet .row-actions {gap:1.25rem}
+  .saved-drawer {margin-top:1.35rem}
+  .checker-research {align-items:stretch;flex-direction:column;gap:0}
+  .checker-research a,.checker-research button {align-self:flex-start}
+}

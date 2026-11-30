@@ -1,0 +1,22 @@
+seed passed
+PASS: persistence seed; payload SHA-256 8bc58bd2fb3804a76ea66160ef5c94c834409196eba717877117b8221875d9ce
+
+verify passed
+PASS: persistence verify; payload SHA-256 8bc58bd2fb3804a76ea66160ef5c94c834409196eba717877117b8221875d9ce
+
+verify rejected as expected
+Traceback (most recent call last):
+  File "<stdin>", line 63, in <module>
+  File "<stdin>", line 54, in main
+RuntimeError: The exact persistence marker did not survive the restart.
+
+cleanup passed
+PASS: persistence cleanup; payload SHA-256 8bc58bd2fb3804a76ea66160ef5c94c834409196eba717877117b8221875d9ce
+
+verify rejected as expected
+Traceback (most recent call last):
+  File "<stdin>", line 63, in <module>
+  File "<stdin>", line 54, in main
+RuntimeError: The exact persistence marker did not survive the restart.
+
+PASS: complete public release retained after database process restart

@@ -1,0 +1,173 @@
+name: S-CARD showcase checks
+
+on:
+  push:
+    branches: [main, sprint3, sprint4, sprint5]
+  pull_request:
+    branches: [main, sprint3, sprint4, sprint5]
+  workflow_dispatch:
+    inputs:
+      neural:
+        description: Download Ollama models and build the full public vector index
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  components:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements-test.txt
+      - run: python -m pytest tests -q
+      - run: node tests/parity.mjs
+      - run: node tests/character_inference.mjs
+      - run: node tests/transfer_release.mjs
+      - run: node evaluation/agreement.mjs --verify
+
+      - name: Check both browser models on the later phishing sample
+        run: |
+          source_url="https://raw.githubusercontent.com/wspr-ncsu/sms-phishing/a4f18cedc9909cbf8234eea3c2028080a1e95cd4/phishing_messages.csv"
+          if curl -fsSL --retry 2 --max-time 50 "$source_url" -o "$RUNNER_TEMP/phishing_messages.csv"; then
+            python evaluation/character_gateway.py "$RUNNER_TEMP/phishing_messages.csv" --output "$RUNNER_TEMP/character-gateway-v1.json" --agreement-output "$RUNNER_TEMP/agreement-gateway-v1.json"
+            cmp "$RUNNER_TEMP/character-gateway-v1.json" frontend/public/character-gateway-v1.json
+            cmp "$RUNNER_TEMP/agreement-gateway-v1.json" frontend/public/agreement-gateway-v1.json
+          else
+            echo "::notice::External dataset unavailable; the later-sample comparison did not run."
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: character-model-external-evaluation
+          path: |
+            ${{ runner.temp }}/character-gateway-v1.json
+            ${{ runner.temp }}/agreement-gateway-v1.json
+          if-no-files-found: ignore
+
+  public-showcase:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      APP_URL: http://localhost:8680
+      COMPOSE_PROJECT_NAME: scard-showcase5
+      FRONTEND_PORT: 8680
+      FRONTEND_BIND: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Validate default and optional configurations
+        env:
+          DB_PASSWORD: ci-disposable-scard
+        run: |
+          docker compose config -q
+          docker compose -f docker-compose.yml -f docker-compose.neural.yml config -q
+          if [ -f docker-compose.spark.yml ]; then
+            docker compose -f docker-compose.yml -f docker-compose.spark.yml --profile spark config -q
+          fi
+      - name: Configure a disposable presenter password
+        run: python3 -c 'import os,secrets; secret=secrets.token_urlsafe(6)[:7]; print("::add-mask::"+secret); print("SCARD_PRESENTER_PASSWORD="+secret, file=open(os.environ["GITHUB_ENV"], "a"))'
+      - name: Set the team credential and verify the running showcase
+        run: printf '%s\n' "$SCARD_PRESENTER_PASSWORD" "$SCARD_PRESENTER_PASSWORD" | bash scripts/showcase.sh --set-password
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run lint:css
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:browser
+      - run: node tests/frontend_update.mjs
+      - run: node tests/ux.mjs
+      - run: npm run test:explorer
+      - run: node tests/sprint5_workflow.mjs
+      - run: node tests/sprint5_presentation.mjs
+      - run: node tests/presenter_room.mjs
+      - run: node tests/showcase_round.mjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: showcase-browser-evidence
+          path: test-results/
+          if-no-files-found: ignore
+      - name: Service status
+        if: always()
+        run: |
+          docker compose ps -a
+          docker compose logs --tail=60
+      - name: Stop runner services
+        if: always()
+        run: docker compose down
+
+  spark-model:
+    if: contains(fromJSON('["refs/heads/main","refs/heads/sprint4","refs/heads/sprint5"]'), github.ref) || contains(fromJSON('["main","sprint4","sprint5"]'), github.base_ref)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      COMPOSE_FILE: docker-compose.yml:docker-compose.spark.yml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Match all 1,032 frozen native Spark scores and decisions
+        run: node tests/spark_parity.mjs
+      - name: Train and exercise Spark ML inside the configured image
+        run: |
+          docker compose --profile spark build spark-master
+          docker compose --profile spark run --rm --no-deps -w /tmp \
+            --volume "$GITHUB_WORKSPACE:/checkout:ro" spark-master \
+            python3 -m pytest -q -p no:cacheprovider /checkout/tests/test_spark_lakehouse.py /checkout/tests/test_lakehouse_common.py
+
+  postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      COMPOSE_FILE: docker-compose.yml:docker-compose.neural.yml
+      DB_PASSWORD: ci-disposable-scard
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start disposable PostgreSQL and API
+        run: |
+          docker compose up -d --wait postgres
+          docker compose up -d --build --wait backend frontend
+          curl -fsS http://localhost:8680/api/ready | python3 -c 'import json,sys; assert json.load(sys.stdin)["database"] == "connected"'
+      - name: Check imported public data, database constraints, and restart persistence
+        run: |
+          docker compose exec -T -u root backend python -m pip install -r /app/requirements-test.txt
+          docker compose exec -T -e SCARD_TEST_DATABASE=1 backend python -m pytest -q /app/tests/test_database.py /app/tests/test_rag_store.py /app/tests/test_bundled_sql.py
+          docker compose exec -T -e SCARD_TEST_DATABASE=1 backend python - seed ci < scripts/check_persistence.py
+          docker compose restart postgres
+          docker compose up -d --wait postgres
+          docker compose exec -T -e SCARD_TEST_DATABASE=1 backend python - verify ci < scripts/check_persistence.py
+      - if: always()
+        run: docker compose down --volumes
+
+  neural-integration:
+    if: github.event_name == 'workflow_dispatch' && inputs.neural
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      SCARD_LLM_TIMEOUT_SECONDS: 30
+      SCARD_EMBED_TIMEOUT_SECONDS: 10
+      COMPOSE_FILE: docker-compose.yml:docker-compose.neural.yml
+      DB_PASSWORD: ci-disposable-scard
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build
+      - name: Wait for model download and index
+        run: |
+          docker compose wait index || { docker compose logs model-pull index; exit 1; }
+          test "$(docker inspect -f '{{.State.ExitCode}}' "$(docker compose ps -aq index)")" = 0
+      - run: python3 scripts/check_running_app.py --require-neural
+      - if: always()
+        run: |
+          docker compose ps -a
+          docker compose logs --tail=80 model-pull index backend
+          docker compose down --volumes

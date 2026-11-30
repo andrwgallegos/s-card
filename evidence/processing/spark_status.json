@@ -1,0 +1,13 @@
+{
+  "execution": "not_executed",
+  "reason": "Spark runtime and Docker are unavailable in this execution environment.",
+  "observed_capabilities": {
+    "spark_submit": null,
+    "docker": null,
+    "pyspark_installed": false
+  },
+  "script": "processing/spark_prepare.py",
+  "validation_performed": "Python syntax parsed; no SparkSession, executor task or Parquet output was run.",
+  "cluster_evidence": "pending tasks on at least two executor hosts and Spark UI capture",
+  "local_prototype_evidence": "local_run.json"
+}

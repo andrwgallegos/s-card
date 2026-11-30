@@ -1,0 +1,26 @@
+{
+  "run_id": "20261107T092912Z-d8d623b1",
+  "archive_member_prefix": "scard-sprint3/evidence/sprint3/20261107T092912Z-d8d623b1/",
+  "preserved_member_sha256": {
+    "metadata.json": "46192d7cf0357b98ae6a6bbe3ee25e6181028ca6d1ec58ac5c01b1c85c376f53",
+    "questions.json": "3dd818805dedda51501ae680d8d1a6ab9024cf00397a4e703132ff2cbfca1dcf",
+    "retrieval_contexts.json": "6f2e656432211e36d9fb0e6d35218d860d0c8b512aa6db4e91f70932f3ccf000",
+    "attempts.jsonl": "ee31e91dac3970257a4853222b6ffe87ff787a14c14d9577c6813ff2c808c2c1",
+    "review_template.jsonl": "731ed56dabba27e132249ae2b6ef0eec98426146f453f703edf4a8c25bfd9588",
+    "relevance_template.json": "957d4aeb9b6c4fcb64865f73d53530e340d2372e3e6d20c750391e9309f8cb4a"
+  },
+  "recorded_configuration_hashes_match_archive": {
+    "questions.json": true,
+    "app/rag/prompts.py": true,
+    "app/rag/pipeline.py": true,
+    "app/rag/ollama.py": true,
+    "app/rag/store.py": true,
+    "data/processed/explorer/corpus_manifest.json": true
+  },
+  "attempt_count": 8,
+  "ordered_context_hashes_verified": true,
+  "no_retrieval_contexts_empty": true,
+  "citation_ids_verified_against_actual_contexts": true,
+  "git_commit_recorded_by_runner": null,
+  "scope": "Evidence and source hash checks on selected archive members. This review made no additional model or retrieval calls."
+}

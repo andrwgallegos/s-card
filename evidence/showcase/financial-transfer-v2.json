@@ -1,0 +1,156 @@
+{
+  "source": "https://doi.org/10.17632/znsk27yk3h.2",
+  "source_sha256": "58ec802e4de8768643e3be0badbaedb3ae5017a273e8f3898e72f6a29cbc96ad",
+  "exclusion_file_sha256": "98e5d464121a035b8d6038991d08bf3a1ff7aab4ef5de7f8e76775b62739991a",
+  "scope": "Ahmed and Islam (2025), labeled financial scam and ordinary messages. Source includes SMS, email and chats without a row-level channel; Latin-script subset, one example per retained template family. Review stays in the denominator. Not an estimate of performance on a modern SMS inbox.",
+  "filter_counts": {
+    "source_rows": 523,
+    "other_script_or_no_letters": 101,
+    "overlap_rows": 6,
+    "other_rows_in_same_family": 7
+  },
+  "by_original_label": {
+    "spam": {
+      "n": 244,
+      "profiles": {
+        "protect": {
+          "incumbent": {
+            "threshold": 0.1382924244805424,
+            "spam": 136,
+            "ham": 108,
+            "review": 0
+          },
+          "candidate": {
+            "threshold": 0.37916385771203637,
+            "spam": 237,
+            "ham": 7,
+            "review": 0
+          },
+          "incumbent_to_candidate": {
+            "spam": {
+              "spam": 134,
+              "ham": 2,
+              "review": 0
+            },
+            "ham": {
+              "spam": 103,
+              "ham": 5,
+              "review": 0
+            },
+            "review": {
+              "spam": 0,
+              "ham": 0,
+              "review": 0
+            }
+          }
+        },
+        "catch": {
+          "incumbent": {
+            "threshold": 0.1382924244805424,
+            "spam": 136,
+            "ham": 108,
+            "review": 0
+          },
+          "candidate": {
+            "threshold": 0.18110483773695263,
+            "spam": 244,
+            "ham": 0,
+            "review": 0
+          },
+          "incumbent_to_candidate": {
+            "spam": {
+              "spam": 136,
+              "ham": 0,
+              "review": 0
+            },
+            "ham": {
+              "spam": 108,
+              "ham": 0,
+              "review": 0
+            },
+            "review": {
+              "spam": 0,
+              "ham": 0,
+              "review": 0
+            }
+          }
+        }
+      }
+    },
+    "ham": {
+      "n": 165,
+      "profiles": {
+        "protect": {
+          "incumbent": {
+            "threshold": 0.1382924244805424,
+            "spam": 99,
+            "ham": 66,
+            "review": 0
+          },
+          "candidate": {
+            "threshold": 0.37916385771203637,
+            "spam": 136,
+            "ham": 29,
+            "review": 0
+          },
+          "incumbent_to_candidate": {
+            "spam": {
+              "spam": 97,
+              "ham": 2,
+              "review": 0
+            },
+            "ham": {
+              "spam": 39,
+              "ham": 27,
+              "review": 0
+            },
+            "review": {
+              "spam": 0,
+              "ham": 0,
+              "review": 0
+            }
+          }
+        },
+        "catch": {
+          "incumbent": {
+            "threshold": 0.1382924244805424,
+            "spam": 99,
+            "ham": 66,
+            "review": 0
+          },
+          "candidate": {
+            "threshold": 0.18110483773695263,
+            "spam": 147,
+            "ham": 18,
+            "review": 0
+          },
+          "incumbent_to_candidate": {
+            "spam": {
+              "spam": 98,
+              "ham": 1,
+              "review": 0
+            },
+            "ham": {
+              "spam": 49,
+              "ham": 17,
+              "review": 0
+            },
+            "review": {
+              "spam": 0,
+              "ham": 0,
+              "review": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "incumbent": {
+    "model_id": "sms-char-lr-v1",
+    "sha256": "d4f0f96b9928c1726540ce59542ebb07d4e5884a8bcf041b16243ddaeee2ac19"
+  },
+  "candidate": {
+    "model_id": "sms-char-transfer-v2",
+    "sha256": "cdc945584af750ddda1e64b7b71dfaef871187407509619ac2cdf3230c40a492"
+  }
+}

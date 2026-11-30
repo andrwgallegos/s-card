@@ -1,0 +1,21 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+*.pyc
+*.log
+.DS_Store
+data/private/
+
+# Disposable verification outputs
+test-results/
+playwright-report/
+
+# Sprint 4 Spark lakehouse output (regenerate with processing/spark_lakehouse.py)
+data/lake/
+
+# A personal copy of the presenter notes belongs outside the source release.
+**/presenter_notes.json

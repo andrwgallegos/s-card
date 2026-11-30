@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "spam classification",
+    "quarantine persistence",
+    "restore",
+    "correction persistence",
+    "profile threshold behavior",
+    "no network during private scoring and quarantine",
+    "current-tab scoring while offline",
+    "four live SQL queries",
+    "mobile width",
+    "stored text injection safety"
+  ],
+  "page_errors": [],
+  "latency": {
+    "iterations": 250,
+    "median_ms": 0,
+    "p95_ms": 0.10000000009313226,
+    "scope": "Headless Chromium in this environment, one short example, scoring only. Not mobile battery or end-to-end latency."
+  }
+}

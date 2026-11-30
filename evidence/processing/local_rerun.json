@@ -1,0 +1,102 @@
+{
+  "canonical_all_sha256": "721f7e3f4a238797f7fd3337b11ff847fa6cdcfdcfd0e5b7c1fc132a08bce598",
+  "canonical_field_order": [
+    "message_id",
+    "source_row",
+    "label",
+    "split",
+    "text",
+    "character_count",
+    "training_eligible",
+    "partition_id"
+  ],
+  "canonical_train_sha256": "c0461b4ec3b85d286db70f246f0021fd5272baa5bab39de72029cde5d9eaedd0",
+  "comparison_limit": "Timings include different overheads and do not establish a speedup.",
+  "counts": {
+    "all_rows": 5159,
+    "labels": {
+      "ham": 4517,
+      "spam": 642
+    },
+    "splits": {
+      "test": 1032,
+      "train": 3095,
+      "validation": 1032
+    },
+    "training_labels": {
+      "ham": 2710,
+      "spam": 385
+    },
+    "training_rows": 3095
+  },
+  "data_scope": "Only bundled public benchmark records; no private browser messages.",
+  "dataset": "UCI SMS Spam Collection",
+  "distributed_cluster_execution": false,
+  "execution": "local_process_pool_executed",
+  "input_sha256": "a0dfde8d8c3eea148fc9e80c97ad38002deb8d5072c561bf0d2b11fecead5b9a",
+  "observed_worker_pids": [
+    7,
+    10
+  ],
+  "output_format": "JSONL",
+  "partition_count": 4,
+  "partition_rule": "int(message_id[:16], 16) modulo partition_count",
+  "partitions": [
+    {
+      "all_path": "all/part-000.jsonl",
+      "all_sha256": "c51b9f645f89d56fcfdb44b6a9c412c95fad54ed3fb2123e2bc1114752352923",
+      "duration_seconds": 0.012487,
+      "partition_id": 0,
+      "rows": 1321,
+      "train_path": "train/part-000.jsonl",
+      "train_sha256": "37eb81699b4d47445d763440d1bf8f2bb405651b229ccfdbe290eb6ae2e99203",
+      "training_rows": 798,
+      "worker_pid": 7
+    },
+    {
+      "all_path": "all/part-001.jsonl",
+      "all_sha256": "47d5840084a08b4627ab31d452c6d8f7cd59a38eb673aa2424ec64cb30a45937",
+      "duration_seconds": 0.014244,
+      "partition_id": 1,
+      "rows": 1284,
+      "train_path": "train/part-001.jsonl",
+      "train_sha256": "d80be27c351d30600d7aeaf31d565b2e78df1afcdef7fe10c6cadfb050ad475b",
+      "training_rows": 788,
+      "worker_pid": 10
+    },
+    {
+      "all_path": "all/part-002.jsonl",
+      "all_sha256": "22311da89c71b9b4d229e01e1be03c3ea8f646130c9a2b75753cdefe1590b7af",
+      "duration_seconds": 0.011887,
+      "partition_id": 2,
+      "rows": 1263,
+      "train_path": "train/part-002.jsonl",
+      "train_sha256": "169b0045386707059e3fa9c90259f1aa7c52bd5035ddd82e4301ddca37adf7d8",
+      "training_rows": 744,
+      "worker_pid": 7
+    },
+    {
+      "all_path": "all/part-003.jsonl",
+      "all_sha256": "98930fa4aea4320f7ca80d6902d0b34048c5ea345631c41876da53a8e39f4531",
+      "duration_seconds": 0.013031,
+      "partition_id": 3,
+      "rows": 1291,
+      "train_path": "train/part-003.jsonl",
+      "train_sha256": "3fce5f465a4555f5383049f1a148738a64c993659553571044e03850f9b7961a",
+      "training_rows": 765,
+      "worker_pid": 10
+    }
+  ],
+  "processing_version": "partitioned-public-sms-v1",
+  "recorded_at_utc": "2026-11-07T00:18:05.221814+00:00",
+  "requested_workers": 2,
+  "sequential_equivalent": true,
+  "source_dataset_sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+  "source_manifest_sha256": "22c1f3cd71981aee535be4bf72196b17e9cc37654560b3b9e48e93203ef266e4",
+  "source_url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+  "timing_seconds": {
+    "parallel_pool_and_partition_writes": 0.118178,
+    "processing_after_source_validation": 0.240447,
+    "sequential_transform": 0.01397
+  }
+}

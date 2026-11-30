@@ -1,0 +1,23 @@
+{
+  "app_url": "http://127.0.0.1:8083",
+  "checks": [
+    "Mac keyboard shortcut announces the actual verdict; editor and result fit the desktop viewport",
+    "Example selection follows exact editor text; editing and clearing remove stale selection and results",
+    "Undo focuses the visible updated result and removes only the current correction across reload; other saved records persist",
+    "Saved-message shortcut moves focus to quarantine; restore returns focus and viewport to the editor",
+    "Confirmation dialog traps keyboard focus; Escape returns to its trigger and preserves corrections",
+    "Evidence shortcut focuses the database tab and presents live metrics with optional, collapsed SQL",
+    "Real message checking and SQL layouts remain usable at desktop, tablet, and 390/320px mobile widths"
+  ],
+  "passed": 7,
+  "page_errors": [],
+  "scope": "Native Nginx and backend; seeded PGlite public fixture; not Docker verification",
+  "existing_browser_checks": 9,
+  "existing_frontend_checks": 13,
+  "database_api_tests": 12,
+  "model_parity": {
+    "checked": 1032,
+    "maximum_absolute_error": 3.3306690738754696e-16,
+    "decision_parity": true
+  }
+}

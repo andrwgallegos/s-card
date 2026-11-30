@@ -1,0 +1,270 @@
+{
+  "info": {
+    "name": "S-Card Sprint 3 RAG",
+    "description": "S-Card RAG API through Nginx, plus direct Ollama calls. Set {{app}} (default http://localhost:8680/api) and {{ollama}} (default http://localhost:11434).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "app",
+      "value": "http://localhost:8680/api"
+    },
+    {
+      "key": "ollama",
+      "value": "http://localhost:11434"
+    }
+  ],
+  "item": [
+    {
+      "name": "RAG status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{app}}/rag/status",
+          "host": [
+            "{{app}}"
+          ],
+          "path": [
+            "rag",
+            "status"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Semantic search (top-k)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{app}}/rag/search",
+          "host": [
+            "{{app}}"
+          ],
+          "path": [
+            "rag",
+            "search"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"You have won a free cruise, call now to claim\",\n  \"k\": 5,\n  \"source\": \"all\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Ask - zero-shot + RAG",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{app}}/rag/ask",
+          "host": [
+            "{{app}}"
+          ],
+          "path": [
+            "rag",
+            "ask"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"How many duplicate rows were removed during cleaning?\",\n  \"strategy\": \"zero_shot\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Ask - few-shot + RAG",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{app}}/rag/ask",
+          "host": [
+            "{{app}}"
+          ],
+          "path": [
+            "rag",
+            "ask"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"How many duplicate rows were removed during cleaning?\",\n  \"strategy\": \"few_shot\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Ask - chain-of-thought + RAG",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{app}}/rag/ask",
+          "host": [
+            "{{app}}"
+          ],
+          "path": [
+            "rag",
+            "ask"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"How many duplicate rows were removed during cleaning?\",\n  \"strategy\": \"cot\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Ask - zero-shot, NO retrieval (baseline)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{app}}/rag/ask",
+          "host": [
+            "{{app}}"
+          ],
+          "path": [
+            "rag",
+            "ask"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"How many duplicate rows were removed during cleaning?\",\n  \"strategy\": \"zero_shot\",\n  \"use_retrieval\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "Ask - unanswerable (should abstain)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{app}}/rag/ask",
+          "host": [
+            "{{app}}"
+          ],
+          "path": [
+            "rag",
+            "ask"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"How accurate is S-Card on WhatsApp messages?\",\n  \"strategy\": \"few_shot\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Explain a message",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{app}}/rag/ask",
+          "host": [
+            "{{app}}"
+          ],
+          "path": [
+            "rag",
+            "ask"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"explain\",\n  \"question\": \"URGENT! You have won a 1000 pound prize. Call 09061234567 now\",\n  \"strategy\": \"zero_shot\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Ollama direct - embed",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{ollama}}/api/embed",
+          "host": [
+            "{{ollama}}"
+          ],
+          "path": [
+            "api",
+            "embed"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"nomic-embed-text\",\n  \"input\": [\n    \"search_query: free prize claim\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Ollama direct - chat with JSON output",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{ollama}}/api/chat",
+          "host": [
+            "{{ollama}}"
+          ],
+          "path": [
+            "api",
+            "chat"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"llama3.2\",\n  \"stream\": false,\n  \"format\": \"json\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Is 'WIN a free iPhone, reply YES' spam? Reply as JSON {\\\"verdict\\\": \\\"spam|ham\\\", \\\"reason\\\": \\\"...\\\"}\"\n    }\n  ]\n}"
+        }
+      }
+    }
+  ]
+}

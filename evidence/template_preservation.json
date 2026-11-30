@@ -1,0 +1,12 @@
+{
+  "changed_parts": [
+    "ppt/slides/slide10.xml",
+    "ppt/slides/slide11.xml",
+    "ppt/slides/slide12.xml",
+    "ppt/notesSlides/notesSlide10.xml",
+    "ppt/notesSlides/notesSlide11.xml",
+    "ppt/notesSlides/notesSlide12.xml"
+  ],
+  "all_other_original_parts_byte_identical": true,
+  "slide_4_unchanged": true
+}

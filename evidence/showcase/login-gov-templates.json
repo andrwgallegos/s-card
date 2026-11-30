@@ -1,0 +1,62 @@
+{
+  "dataset": "Login.gov English identity and account notification templates",
+  "source": "https://github.com/GSA-TTS/identity-idp/blob/811bf0510b7d3da9006c9f8ecb76294557d35622/config/locales/telephony/en.yml",
+  "license": "https://github.com/GSA-TTS/identity-idp/blob/811bf0510b7d3da9006c9f8ecb76294557d35622/LICENSE.md",
+  "source_sha256": "7a45aa1dd236430f3d0fdd5bfad8c4d1c7561273cdcb1f3584a6331bfb8dc02a",
+  "published_sms_entries": 13,
+  "distinct_templates": 12,
+  "method": "Every English SMS template in the pinned GSA locale file, deduplicated by exact template body. Variables and line breaks are preserved. Each distinct template counts once. No examples from this source were supplied for training or threshold selection.",
+  "measures": "All labels are legitimate by institutional provenance. Spam is a false alarm. Review is an independent outcome. The two profiles use each model’s existing thresholds.",
+  "limits": "One US identity service; related notification wording; unfilled template variables. This measures behavior on published templates, not on delivered recipient texts or a representative inbox. No estimate of scam recall or population false-alarm rate.",
+  "word": {
+    "model_id": "sms-tfidf-lr-v1",
+    "weights_sha256": "83bf07155441a5752fea47011168b483054a06590e26b5c4d6415b53e0ab71db",
+    "scores_sha256": "c0bfadf9bf2a5481fa7e5d1ffe45354a5eab12b8ed775515126ab23b417ea837",
+    "profiles": {
+      "protect": {
+        "ham": 9,
+        "spam": 1,
+        "review": 2
+      },
+      "catch": {
+        "ham": 3,
+        "spam": 8,
+        "review": 1
+      }
+    }
+  },
+  "character": {
+    "model_id": "sms-char-lr-v1",
+    "weights_sha256": "d4f0f96b9928c1726540ce59542ebb07d4e5884a8bcf041b16243ddaeee2ac19",
+    "scores_sha256": "e5f3838fc4b5a4f835d24a392547b762d4b61d426f37e8615caab34afcbd1bd1",
+    "profiles": {
+      "protect": {
+        "ham": 12,
+        "spam": 0,
+        "review": 0
+      },
+      "catch": {
+        "ham": 12,
+        "spam": 0,
+        "review": 0
+      }
+    }
+  },
+  "candidate": {
+    "model_id": "sms-char-transfer-v2",
+    "weights_sha256": "cdc945584af750ddda1e64b7b71dfaef871187407509619ac2cdf3230c40a492",
+    "scores_sha256": "c5ad73b73cad2d95db5cd79e28c12bafd432dc621c4d0617036b01f2981ce7df",
+    "profiles": {
+      "protect": {
+        "ham": 0,
+        "spam": 12,
+        "review": 0
+      },
+      "catch": {
+        "ham": 0,
+        "spam": 12,
+        "review": 0
+      }
+    }
+  }
+}

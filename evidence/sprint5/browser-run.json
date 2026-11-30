@@ -1,0 +1,138 @@
+{
+  "scope": "Default bundled deployment; one browser, one concurrent user; Chromium automation. No participant study.",
+  "system": {
+    "browser": "153.0.8010.0",
+    "node": "v24.22.3",
+    "os": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "cases": [
+    {
+      "case": "Private prize text",
+      "verdict": "Likely spam",
+      "displayed_reasons": 3,
+      "message_seen_in_request": false
+    },
+    {
+      "case": "Ringtone quote to public SQL row to Spark",
+      "row": 2549,
+      "id": "79ef75a334d4e7ecc690cf22319d93fae9f3ad9089275eddf643f50c01aecd43",
+      "source": "Text82228>> Get more ringtones, logos and games from [URL] Questions: [EMAIL]",
+      "corpus_label": "spam",
+      "comparison": "Corpus label: Spam · Spark decision: Spam",
+      "sql": "SQLite (bundled release)",
+      "search": "bundled_bm25"
+    },
+    {
+      "case": "Modern prevalence",
+      "verdict": "Insufficient evidence",
+      "citations": 0
+    },
+    {
+      "case": "Digits only",
+      "decision": "Review",
+      "raw": "spam (0.929)"
+    },
+    {
+      "case": "Service notice",
+      "decision": "Review",
+      "raw": "legitimate (0.064)"
+    },
+    {
+      "case": "Source lookup failure and retry",
+      "injected_status": 503,
+      "quote_preserved": true,
+      "retry": "succeeded"
+    }
+  ],
+  "workflow_ms": [
+    {
+      "total": 136.7,
+      "search": 46.1
+    },
+    {
+      "total": 180.6,
+      "search": 67.5
+    },
+    {
+      "total": 146.9,
+      "search": 61.6
+    },
+    {
+      "total": 129.5,
+      "search": 45.5
+    },
+    {
+      "total": 131.8,
+      "search": 45.2
+    },
+    {
+      "total": 131.8,
+      "search": 44.1
+    },
+    {
+      "total": 130.5,
+      "search": 45.7
+    },
+    {
+      "total": 132,
+      "search": 45.5
+    },
+    {
+      "total": 131.4,
+      "search": 45.5
+    },
+    {
+      "total": 133.2,
+      "search": 45.9
+    },
+    {
+      "total": 132.3,
+      "search": 44.4
+    },
+    {
+      "total": 130.9,
+      "search": 44.3
+    },
+    {
+      "total": 131.4,
+      "search": 46.8
+    },
+    {
+      "total": 133.9,
+      "search": 45.7
+    },
+    {
+      "total": 134.6,
+      "search": 43.5
+    },
+    {
+      "total": 145.1,
+      "search": 57.6
+    },
+    {
+      "total": 130.4,
+      "search": 44.8
+    },
+    {
+      "total": 133,
+      "search": 45.9
+    },
+    {
+      "total": 132,
+      "search": 46.1
+    },
+    {
+      "total": 132,
+      "search": 45.1
+    }
+  ],
+  "first_workflow_ms": 142.2,
+  "warm_samples": 20,
+  "warm_median_ms": 132,
+  "warm_p95_ms": 146.9,
+  "utc": "2026-11-21T18:10:44.987Z",
+  "cases_passed": 6,
+  "uncaught_page_errors": []
+}

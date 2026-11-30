@@ -1,0 +1,141 @@
+/* Public research has one active task. Source records and raw tables expand in place. */
+#research-panel {max-width: 70rem; margin: 0 auto;}
+.research-next {display:flex;flex-wrap:wrap;gap:.2rem 1.35rem;margin-top:1rem;padding-top:.5rem;border-top:1px solid var(--rule)}
+.research-next a {display:inline-flex;align-items:center;min-height:2.75rem;font-weight:550}
+#research-panel .research-heading {margin: clamp(1.7rem, 5vw, 3.1rem) 0 1.65rem;}
+.research-heading h1 {font-size: clamp(2.35rem, 5.5vw, 4rem); line-height: 1.04; letter-spacing: -.055em;}
+.research-heading h1 {text-wrap:balance}
+.research-heading p {max-width:42rem;font-size:1.05rem}
+#explorer-form, #database-panel .db-controls, .explorer-output, .source-note,
+#spark-output, #database-panel > details, #metrics-summary {max-width: 48rem;}
+#explorer-form, #research-panel .spark-demo {
+  padding:clamp(1rem,2.5vw,1.55rem);border:1px solid var(--rule);border-radius:.75rem;background:var(--white);
+}
+#explorer-query,.spark-demo #spark-message {background:#fff}
+#explorer-query {min-height:5rem}
+#explorer-form .privacy-note {margin: .35rem 0 .7rem;}
+#explorer-form .examples {margin: .6rem 0 1.25rem;}
+.search-method {display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem;}
+#research-panel .research-disclosure {border-top: 1px solid var(--rule); margin: 0; padding: 0;}
+#research-panel .research-disclosure > summary {width: fit-content; padding: .7rem .2rem .7rem 0; color: var(--teal);}
+#research-panel .research-disclosure > summary > span {color: var(--muted); font-weight: 400; margin-left: .4rem;}
+#research-panel .research-disclosure[open] {padding-bottom: .8rem;}
+#research-panel #explorer-settings {border-top:1px solid var(--rule);margin-top:1rem;}
+#explorer-settings > summary {max-width:100%;overflow-wrap:anywhere}
+#explorer-settings .search-method {margin-bottom:.65rem}
+#explorer-summary-title {scroll-margin-block-start:1.25rem}
+#explorer-settings .explorer-controls {padding:0 0 .35rem;}
+#explorer-form select {background: var(--white);}
+#explorer-form .examples button,.spark-demo .examples button {
+  min-height:2.4rem;border-radius:2rem;font-size:.94rem;padding-inline:.72rem;
+}
+#research-panel .explorer-output {display: block; margin-top: 0;}
+#research-panel #explorer-summary {margin-top: 1.25rem; background: transparent; border-top: 2px solid var(--teal); padding: 1.1rem 0;}
+#explorer-summary h2, #spark-output h2 {font-size: clamp(1.45rem, 2.9vw, 2rem);}
+#explorer-summary-status:empty, #spark-demo-result:empty {display: none;}
+#explorer-answer blockquote {
+  padding:.85rem 1rem;margin:.8rem 0;border-inline-start:3px solid var(--teal);
+  background:var(--white);max-width:100%;
+}
+#explorer-answer blockquote > p {font-size:1.05rem;line-height:1.5}
+#explorer-summary-status {color:var(--muted)}
+#explorer-summary-meta {color: var(--muted);}
+.explorer-card {margin-top:0;padding:1rem .55rem}
+.explorer-card.citation-selected {outline-offset:-2px;border-radius:.3rem}
+.explorer-excerpt {line-height:1.6}
+.explorer-card-heading {justify-content:flex-start;flex-wrap:wrap;gap:.4rem .85rem}
+.explorer-card-heading h3 {font-size:1.15rem;margin:0}
+#explorer-method > summary,.source-record-info > summary {color:var(--teal);cursor:pointer;min-height:2.75rem;padding-block:.65rem}
+.source-record-info {border-top:1px solid var(--rule);margin-top:.7rem}
+.source-record-info .explorer-reference {overflow-wrap:anywhere}
+.explorer-card .text-button {min-height:2.75rem}
+.source-record-info p {margin:.3rem 0}
+.explorer-citation, #return-to-quotation {min-height: 2rem;}
+#research-panel .source-note {margin-top: 1.25rem;}
+#research-panel .spark-demo {margin:0 0 1.5rem}
+.spark-demo .examples {margin-block: .65rem .8rem;}
+#spark-demo-result {color:var(--ink);font-weight:600;margin-top:1rem;max-width:100%}
+#spark-demo-result:not(:empty) {padding:.7rem .85rem;border-inline-start:3px solid var(--teal);background:var(--mist)}
+#spark-demo-technical {border: 0; padding: 0; margin-top: .3rem;}
+#spark-demo-technical summary {color: var(--teal);}
+#spark-output h2 + .meta {margin-top: .25rem;}
+#spark-output .spark-figures {gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr));}
+#spark-output .spark-figure {border:0;border-top:1px solid var(--rule);padding:.65rem 0 .3rem;font-variant-numeric:tabular-nums}
+#spark-output .spark-figure strong {font-size: clamp(1.5rem, 4vw, 2.15rem);}
+#spark-output .spark-figure p {margin-top: .05rem;}
+#spark-output .spark-holdout {margin: 1rem 0 0;}
+#spark-output .spark-holdout p {max-width: 44rem;}
+#spark-output .spark-holdout details {margin-top: .5rem;}
+#database-panel .db-controls {align-items: end;}
+#database-panel .metrics-summary {margin:1rem 0;column-gap:1.3rem}
+#database-panel .metric-card {border:0;border-top:2px solid var(--teal);padding:.55rem 0;font-variant-numeric:tabular-nums}
+#database-panel .metric-card h3 {font-size:1.35rem;line-height:1.2;margin-bottom:.55rem}
+#research-panel .table-scroll {border:1px solid var(--rule);border-radius:.35rem;background:var(--white)}
+#research-panel .table-scroll:focus-visible {outline-offset:1px}
+#research-panel tr:nth-child(even) td {background:#f0f3ec}
+#research-panel tbody tr:last-child td {border-bottom:0}
+#research-panel table caption {padding:.55rem .65rem 0}
+#sql {border-radius:.4rem;tab-size:2}
+#query-rows[open] .table-scroll {margin-top: 0;}
+.source-comparison:not(:empty) {margin-block: .5rem 1rem; padding: .7rem .9rem; border-left: 3px solid var(--teal); background: var(--mist);}
+.source-comparison > p:first-child {font-weight: 650;}
+.source-comparison p + p {margin-top: .3rem;}
+.source-comparison details {margin-top: .45rem;}
+
+
+@media (min-width:55rem) {
+  #research-panel > section {
+    display:grid;grid-template-columns:minmax(14rem,.63fr) minmax(0,1.37fr);
+    column-gap:clamp(2rem,5.7vw,5.2rem);align-content:start;align-items:start;
+    padding-top:clamp(1.8rem,3.8vw,2.9rem);
+  }
+  #research-panel > section > * {grid-column:2;min-width:0}
+  #research-panel > section > .research-heading {grid-column:1;grid-row:1 / span 12;margin:0}
+  .research-heading p {margin-top:.9rem;max-width:34ch}
+  #research-panel .source-note {max-width:none}
+  #spark-retry {justify-self:start}
+}
+@media (max-width:45rem) {
+  #explorer-form .examples button,.spark-demo .examples button,.explorer-citation,
+  #return-to-quotation {min-height:2.9rem;font-size:1rem}
+  .explorer-card-heading {flex-wrap:wrap;gap:.4rem .75rem}
+  .source-comparison {overflow-wrap:anywhere}
+}
+@media (max-width:34rem) {
+  #research-panel .research-heading {margin:1.65rem 0 1.4rem}
+  .research-heading p {margin-top:.65rem;line-height:1.55}
+  #explorer-form,#research-panel .spark-demo {
+    margin-inline:calc(-1 * var(--page-gutter));padding:1.35rem var(--page-gutter) 1.5rem;
+    max-width:none;border-inline:0;border-radius:0;
+  }
+  #explorer-form .privacy-note {margin:.6rem 0 1rem;line-height:1.55}
+  #explorer-form .examples,.spark-demo .examples {margin:1rem 0 1.4rem;gap:.5rem}
+  .search-method,#database-panel .db-controls,#explorer-settings .explorer-controls {
+    display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;
+  }
+  #database-panel .db-controls {gap:1rem}
+  #explorer-settings .explorer-controls {padding:0}
+  .explorer-controls select,.search-method select,#database-panel select {width:100%}
+  #research-panel .research-disclosure > summary {padding-block:.9rem}
+  #explorer-form .actions button.primary,#database-panel .primary,#spark-run {width:100%;min-height:3rem}
+  #research-panel #explorer-summary {padding-block:1.35rem}
+  #explorer-answer blockquote {padding:1rem .9rem;margin:1rem 0}
+  .explorer-card {padding:1.25rem .35rem}
+  #spark-output .spark-figures {grid-template-columns:minmax(0,1fr);gap:0}
+  #spark-output .spark-figure {
+    display:grid;grid-template-columns:minmax(5.75rem,max-content) minmax(0,1fr);
+    gap:1rem;align-items:baseline;border-bottom:1px solid var(--rule);padding:.8rem 0;
+  }
+  #spark-output .spark-figure p {overflow-wrap:anywhere}
+  .table-scroll table {min-width:max-content}
+  .table-scroll td {max-width:19rem;overflow-wrap:anywhere}
+}
+
+/* The demo shares the editable public search form. Its source step opens one selected row. */
+.ringtone-walkthrough > .research-next,
+.ringtone-walkthrough #explorer-sources:has(.citation-selected) > summary {display:none}
+.ringtone-walkthrough .demo-alternatives {margin-top:.75rem}
+.ringtone-walkthrough .demo-alternatives > summary {width:fit-content;min-height:2.75rem;padding-block:.65rem;color:var(--teal)}
+.ringtone-walkthrough .demo-return {display:inline-flex;align-items:center;min-height:2.75rem;font-weight:600}
+.ringtone-walkthrough .explorer-card,.ringtone-walkthrough .source-comparison {scroll-margin-block-start:1rem}
+.ringtone-walkthrough .explorer-citation {font-weight:650}

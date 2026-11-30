@@ -1,0 +1,770 @@
+{
+  "model_id": "sms-char-transfer-v2",
+  "incumbent": "sms-char-lr-v1",
+  "incumbent_sha256": "d4f0f96b9928c1726540ce59542ebb07d4e5884a8bcf041b16243ddaeee2ac19",
+  "artifact_sha256": "cdc945584af750ddda1e64b7b71dfaef871187407509619ac2cdf3230c40a492",
+  "artifact_bytes": 156022,
+  "feature_count": 5000,
+  "dependencies": {
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5"
+  },
+  "source_file_sha256": {
+    "mishra": "649844f1c62a6b27e145eaf17a65f7010c56c390e11a794ea8329993a05ba71e",
+    "imc": "1bbd1e9e82c3ea023112207b80da268a5c4a07d2353c2b0898360ab037fa9a64"
+  },
+  "nus_proxy_zip_sha256": "bf73d77fce35c703dab21826cd2c1698205358c2c25b2d43da1f08671b825bdc",
+  "status": "Offline research only. The new weights are not used in the visitor or personal checker.",
+  "validation_policy": {
+    "minimum_historical_protect_spam_caught": "incumbent minus 2 on the fixed validation set",
+    "maximum_historical_protect_false_flags": "incumbent plus 1 on the fixed validation set",
+    "ordinary_external_guard": "A candidate whose false-alarm rate rises by over 2 percentage points against the incumbent on either profile on an independent labeled source with at least 100 ordinary texts is ineligible for deployment.",
+    "parameter_selection": "One candidate using the released C. For each profile, maximize minimum validation spam recall across sources with at least 20 spam validation examples under source-specific historical false-alarm ceilings for sources with at least 50 ordinary validation messages. Break ties by mean recall, then fewer false alarms, then a higher cutoff. Review remains in the recall denominator."
+  },
+  "excluded_gateway": {
+    "file_sha256": "d125c394af792faeb2b71b3f7100cad3b4cece02aff78cb4ec1fb9e7db90f230",
+    "sample_size": 1024,
+    "sample_ids_sha256": "eca76cf014ba4687438a5856f0698e1d8ce08503054bc1b5ea93e8fbd631f9bb"
+  },
+  "added_data": {
+    "mishra": {
+      "matched_uci_or_gateway_family": 5287,
+      "rows_in_usable_families": 682,
+      "eligible_rows": 5971,
+      "test_spam": 31,
+      "train_ham": 263,
+      "train_spam": 166,
+      "validation_ham": 46,
+      "validation_spam": 36,
+      "test_ham": 50
+    },
+    "imc": {
+      "matched_uci_or_gateway_family": 5,
+      "rows_in_usable_families": 22031,
+      "eligible_rows": 22077,
+      "train_spam": 8689,
+      "validation_spam": 1752,
+      "test_spam": 1782
+    },
+    "nus_proxy": {
+      "matched_uci_or_gateway_family": 3855,
+      "rows_in_usable_families": 39495,
+      "shared_with_labeled_family": 100,
+      "eligible_rows": 43818,
+      "train_ham": 3000
+    }
+  },
+  "uci_split_sizes": {
+    "train": 3095,
+    "test": 1032,
+    "validation": 1032
+  },
+  "split_membership_sha256": {
+    "train": "2d658ead6abfd7a2c0c28d0e020d520ff39acc07d670b06a97193df6dda0786c",
+    "validation": "3be70bc3a73fa837b820e06cb86ec1fb3f0c20ce9f1a456e6bd45ebe476ce13b",
+    "test": "96a75f4d22a460bd807c7d422f4d8906fa90d1bb68ace767cd3ffe12547ca0bb"
+  },
+  "training": {
+    "solver": "liblinear",
+    "C": 16,
+    "seed": 42,
+    "class_source_sample_weights": {
+      "imc": {
+        "ham": 0.0,
+        "spam": 0.02215444815283692
+      },
+      "mishra": {
+        "ham": 1.0,
+        "spam": 1.0
+      },
+      "nus_proxy": {
+        "ham": 0.45166666666666666,
+        "spam": 0.0
+      },
+      "uci": {
+        "ham": 1.0,
+        "spam": 1.0
+      }
+    },
+    "validation_fp_ceilings": {
+      "protect": {
+        "uci": 4
+      },
+      "catch": {
+        "uci": 18
+      }
+    },
+    "thresholds": {
+      "protect": 0.37916385771203637,
+      "catch": 0.18110483773695263
+    }
+  },
+  "outcomes": {
+    "test": {
+      "uci": {
+        "protect": {
+          "incumbent": {
+            "ham": {
+              "spam": 9,
+              "ham": 894,
+              "review": 1
+            },
+            "spam": {
+              "spam": 116,
+              "ham": 12,
+              "review": 0
+            }
+          },
+          "candidate": {
+            "ham": {
+              "spam": 10,
+              "ham": 893,
+              "review": 1
+            },
+            "spam": {
+              "spam": 119,
+              "ham": 9,
+              "review": 0
+            }
+          },
+          "word": {
+            "ham": {
+              "spam": 5,
+              "ham": 897,
+              "review": 2
+            },
+            "spam": {
+              "spam": 111,
+              "ham": 17,
+              "review": 0
+            }
+          },
+          "incumbent_combined": {
+            "ham": {
+              "spam": 3,
+              "ham": 891,
+              "review": 10
+            },
+            "spam": {
+              "spam": 109,
+              "ham": 10,
+              "review": 9
+            }
+          },
+          "candidate_combined": {
+            "ham": {
+              "spam": 1,
+              "ham": 888,
+              "review": 15
+            },
+            "spam": {
+              "spam": 109,
+              "ham": 7,
+              "review": 12
+            }
+          }
+        },
+        "catch": {
+          "incumbent": {
+            "ham": {
+              "spam": 9,
+              "ham": 894,
+              "review": 1
+            },
+            "spam": {
+              "spam": 116,
+              "ham": 12,
+              "review": 0
+            }
+          },
+          "candidate": {
+            "ham": {
+              "spam": 25,
+              "ham": 878,
+              "review": 1
+            },
+            "spam": {
+              "spam": 123,
+              "ham": 5,
+              "review": 0
+            }
+          },
+          "word": {
+            "ham": {
+              "spam": 19,
+              "ham": 883,
+              "review": 2
+            },
+            "spam": {
+              "spam": 118,
+              "ham": 10,
+              "review": 0
+            }
+          },
+          "incumbent_combined": {
+            "ham": {
+              "spam": 5,
+              "ham": 879,
+              "review": 20
+            },
+            "spam": {
+              "spam": 115,
+              "ham": 9,
+              "review": 4
+            }
+          },
+          "candidate_combined": {
+            "ham": {
+              "spam": 5,
+              "ham": 863,
+              "review": 36
+            },
+            "spam": {
+              "spam": 117,
+              "ham": 4,
+              "review": 7
+            }
+          }
+        }
+      },
+      "mishra": {
+        "protect": {
+          "incumbent": {
+            "spam": {
+              "spam": 31,
+              "ham": 0,
+              "review": 0
+            },
+            "ham": {
+              "spam": 2,
+              "ham": 48,
+              "review": 0
+            }
+          },
+          "candidate": {
+            "spam": {
+              "spam": 30,
+              "ham": 1,
+              "review": 0
+            },
+            "ham": {
+              "spam": 2,
+              "ham": 48,
+              "review": 0
+            }
+          },
+          "word": {
+            "spam": {
+              "spam": 16,
+              "ham": 15,
+              "review": 0
+            },
+            "ham": {
+              "spam": 0,
+              "ham": 50,
+              "review": 0
+            }
+          },
+          "incumbent_combined": {
+            "spam": {
+              "spam": 16,
+              "ham": 0,
+              "review": 15
+            },
+            "ham": {
+              "spam": 0,
+              "ham": 48,
+              "review": 2
+            }
+          },
+          "candidate_combined": {
+            "spam": {
+              "spam": 16,
+              "ham": 1,
+              "review": 14
+            },
+            "ham": {
+              "spam": 0,
+              "ham": 48,
+              "review": 2
+            }
+          }
+        },
+        "catch": {
+          "incumbent": {
+            "spam": {
+              "spam": 31,
+              "ham": 0,
+              "review": 0
+            },
+            "ham": {
+              "spam": 2,
+              "ham": 48,
+              "review": 0
+            }
+          },
+          "candidate": {
+            "spam": {
+              "spam": 31,
+              "ham": 0,
+              "review": 0
+            },
+            "ham": {
+              "spam": 2,
+              "ham": 48,
+              "review": 0
+            }
+          },
+          "word": {
+            "spam": {
+              "spam": 26,
+              "ham": 5,
+              "review": 0
+            },
+            "ham": {
+              "spam": 3,
+              "ham": 47,
+              "review": 0
+            }
+          },
+          "incumbent_combined": {
+            "spam": {
+              "spam": 26,
+              "ham": 0,
+              "review": 5
+            },
+            "ham": {
+              "spam": 2,
+              "ham": 47,
+              "review": 1
+            }
+          },
+          "candidate_combined": {
+            "spam": {
+              "spam": 26,
+              "ham": 0,
+              "review": 5
+            },
+            "ham": {
+              "spam": 2,
+              "ham": 47,
+              "review": 1
+            }
+          }
+        }
+      },
+      "imc": {
+        "protect": {
+          "incumbent": {
+            "spam": {
+              "spam": 860,
+              "ham": 922,
+              "review": 0
+            }
+          },
+          "candidate": {
+            "spam": {
+              "spam": 1604,
+              "ham": 177,
+              "review": 1
+            }
+          },
+          "word": {
+            "spam": {
+              "spam": 301,
+              "ham": 1422,
+              "review": 59
+            }
+          },
+          "incumbent_combined": {
+            "spam": {
+              "spam": 250,
+              "ham": 818,
+              "review": 714
+            }
+          },
+          "candidate_combined": {
+            "spam": {
+              "spam": 301,
+              "ham": 173,
+              "review": 1308
+            }
+          }
+        },
+        "catch": {
+          "incumbent": {
+            "spam": {
+              "spam": 860,
+              "ham": 922,
+              "review": 0
+            }
+          },
+          "candidate": {
+            "spam": {
+              "spam": 1662,
+              "ham": 119,
+              "review": 1
+            }
+          },
+          "word": {
+            "spam": {
+              "spam": 1077,
+              "ham": 692,
+              "review": 13
+            }
+          },
+          "incumbent_combined": {
+            "spam": {
+              "spam": 648,
+              "ham": 483,
+              "review": 651
+            }
+          },
+          "candidate_combined": {
+            "spam": {
+              "spam": 1071,
+              "ham": 110,
+              "review": 601
+            }
+          }
+        }
+      }
+    },
+    "validation": {
+      "uci": {
+        "protect": {
+          "incumbent": {
+            "ham": {
+              "spam": 4,
+              "ham": 899,
+              "review": 0
+            },
+            "spam": {
+              "spam": 126,
+              "ham": 3,
+              "review": 0
+            }
+          },
+          "candidate": {
+            "ham": {
+              "spam": 4,
+              "ham": 899,
+              "review": 0
+            },
+            "spam": {
+              "spam": 123,
+              "ham": 6,
+              "review": 0
+            }
+          },
+          "word": {
+            "ham": {
+              "spam": 4,
+              "ham": 898,
+              "review": 1
+            },
+            "spam": {
+              "spam": 110,
+              "ham": 18,
+              "review": 1
+            }
+          },
+          "incumbent_combined": {
+            "ham": {
+              "spam": 2,
+              "ham": 896,
+              "review": 5
+            },
+            "spam": {
+              "spam": 110,
+              "ham": 3,
+              "review": 16
+            }
+          },
+          "candidate_combined": {
+            "ham": {
+              "spam": 1,
+              "ham": 895,
+              "review": 7
+            },
+            "spam": {
+              "spam": 110,
+              "ham": 6,
+              "review": 13
+            }
+          }
+        },
+        "catch": {
+          "incumbent": {
+            "ham": {
+              "spam": 4,
+              "ham": 899,
+              "review": 0
+            },
+            "spam": {
+              "spam": 126,
+              "ham": 3,
+              "review": 0
+            }
+          },
+          "candidate": {
+            "ham": {
+              "spam": 17,
+              "ham": 886,
+              "review": 0
+            },
+            "spam": {
+              "spam": 127,
+              "ham": 2,
+              "review": 0
+            }
+          },
+          "word": {
+            "ham": {
+              "spam": 18,
+              "ham": 884,
+              "review": 1
+            },
+            "spam": {
+              "spam": 120,
+              "ham": 8,
+              "review": 1
+            }
+          },
+          "incumbent_combined": {
+            "ham": {
+              "spam": 2,
+              "ham": 882,
+              "review": 19
+            },
+            "spam": {
+              "spam": 119,
+              "ham": 2,
+              "review": 8
+            }
+          },
+          "candidate_combined": {
+            "ham": {
+              "spam": 5,
+              "ham": 872,
+              "review": 26
+            },
+            "spam": {
+              "spam": 119,
+              "ham": 1,
+              "review": 9
+            }
+          }
+        }
+      },
+      "imc": {
+        "protect": {
+          "incumbent": {
+            "spam": {
+              "spam": 878,
+              "ham": 874,
+              "review": 0
+            }
+          },
+          "candidate": {
+            "spam": {
+              "spam": 1561,
+              "ham": 191,
+              "review": 0
+            }
+          },
+          "word": {
+            "spam": {
+              "spam": 293,
+              "ham": 1401,
+              "review": 58
+            }
+          },
+          "incumbent_combined": {
+            "spam": {
+              "spam": 242,
+              "ham": 773,
+              "review": 737
+            }
+          },
+          "candidate_combined": {
+            "spam": {
+              "spam": 289,
+              "ham": 184,
+              "review": 1279
+            }
+          }
+        },
+        "catch": {
+          "incumbent": {
+            "spam": {
+              "spam": 878,
+              "ham": 874,
+              "review": 0
+            }
+          },
+          "candidate": {
+            "spam": {
+              "spam": 1634,
+              "ham": 118,
+              "review": 0
+            }
+          },
+          "word": {
+            "spam": {
+              "spam": 1114,
+              "ham": 618,
+              "review": 20
+            }
+          },
+          "incumbent_combined": {
+            "spam": {
+              "spam": 673,
+              "ham": 415,
+              "review": 664
+            }
+          },
+          "candidate_combined": {
+            "spam": {
+              "spam": 1104,
+              "ham": 105,
+              "review": 543
+            }
+          }
+        }
+      },
+      "mishra": {
+        "protect": {
+          "incumbent": {
+            "ham": {
+              "spam": 1,
+              "ham": 45,
+              "review": 0
+            },
+            "spam": {
+              "spam": 35,
+              "ham": 1,
+              "review": 0
+            }
+          },
+          "candidate": {
+            "ham": {
+              "spam": 0,
+              "ham": 46,
+              "review": 0
+            },
+            "spam": {
+              "spam": 34,
+              "ham": 2,
+              "review": 0
+            }
+          },
+          "word": {
+            "ham": {
+              "spam": 1,
+              "ham": 45,
+              "review": 0
+            },
+            "spam": {
+              "spam": 25,
+              "ham": 11,
+              "review": 0
+            }
+          },
+          "incumbent_combined": {
+            "ham": {
+              "spam": 0,
+              "ham": 44,
+              "review": 2
+            },
+            "spam": {
+              "spam": 24,
+              "ham": 0,
+              "review": 12
+            }
+          },
+          "candidate_combined": {
+            "ham": {
+              "spam": 0,
+              "ham": 45,
+              "review": 1
+            },
+            "spam": {
+              "spam": 25,
+              "ham": 2,
+              "review": 9
+            }
+          }
+        },
+        "catch": {
+          "incumbent": {
+            "ham": {
+              "spam": 1,
+              "ham": 45,
+              "review": 0
+            },
+            "spam": {
+              "spam": 35,
+              "ham": 1,
+              "review": 0
+            }
+          },
+          "candidate": {
+            "ham": {
+              "spam": 1,
+              "ham": 45,
+              "review": 0
+            },
+            "spam": {
+              "spam": 35,
+              "ham": 1,
+              "review": 0
+            }
+          },
+          "word": {
+            "ham": {
+              "spam": 2,
+              "ham": 44,
+              "review": 0
+            },
+            "spam": {
+              "spam": 31,
+              "ham": 5,
+              "review": 0
+            }
+          },
+          "incumbent_combined": {
+            "ham": {
+              "spam": 0,
+              "ham": 43,
+              "review": 3
+            },
+            "spam": {
+              "spam": 30,
+              "ham": 0,
+              "review": 6
+            }
+          },
+          "candidate_combined": {
+            "ham": {
+              "spam": 0,
+              "ham": 43,
+              "review": 3
+            },
+            "spam": {
+              "spam": 31,
+              "ham": 1,
+              "review": 4
+            }
+          }
+        }
+      }
+    }
+  },
+  "parity": {
+    "examples": 5761,
+    "scored": 5759,
+    "profile_decisions": 11522,
+    "maximum_absolute_error": 2.0668252664890474e-09
+  }
+}

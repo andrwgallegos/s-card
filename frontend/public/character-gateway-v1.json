@@ -1,0 +1,46 @@
+{
+  "source_url": "https://github.com/wspr-ncsu/sms-phishing/blob/a4f18cedc9909cbf8234eea3c2028080a1e95cd4/phishing_messages.csv",
+  "source_sha256": "d125c394af792faeb2b71b3f7100cad3b4cece02aff78cb4ec1fb9e7db90f230",
+  "source_rows": 68029,
+  "observed_years_utc": [
+    2022,
+    2023
+  ],
+  "eligible_unique": 28749,
+  "unique_uci_exact_overlaps_excluded": 0,
+  "sample_n": 1024,
+  "sample_ids_sha256": "eca76cf014ba4687438a5856f0698e1d8ce08503054bc1b5ea93e8fbd631f9bb",
+  "selection": "First 1,024 SHA-256 IDs of lowercased whitespace-normalized text sorted lexically; first observed original per ID; no language filter.",
+  "word": {
+    "protect": {
+      "threshold": 0.41679885768952957,
+      "spam": 531,
+      "ham": 492,
+      "review": 1
+    },
+    "catch": {
+      "threshold": 0.16208496482617735,
+      "spam": 945,
+      "ham": 78,
+      "review": 1
+    }
+  },
+  "character": {
+    "model_id": "sms-char-lr-v1",
+    "profiles": {
+      "catch": {
+        "threshold": 0.1382924244805424,
+        "spam": 948,
+        "ham": 76,
+        "review": 0
+      },
+      "protect": {
+        "threshold": 0.1382924244805424,
+        "spam": 948,
+        "ham": 76,
+        "review": 0
+      }
+    }
+  },
+  "scope": "Known phishing messages from public gateways. This sample has no legitimate messages; counts cannot establish precision, false-alarm rate or ordinary inbox prevalence."
+}

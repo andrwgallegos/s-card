@@ -1,0 +1,111 @@
+name: scard-sprint2
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      SCARD_PUBLIC_DB: sqlite
+      SCARD_PRESENTER_PASSWORD: "${SCARD_PRESENTER_PASSWORD:-}"
+      SCARD_PRESENTER_NOTES_FILE: /run/scard/presenter.json
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
+      EMBED_MODEL: ${EMBED_MODEL:-nomic-embed-text}
+      SCARD_LLM_TIMEOUT_SECONDS: ${SCARD_LLM_TIMEOUT_SECONDS:-8}
+      SCARD_EMBED_TIMEOUT_SECONDS: ${SCARD_EMBED_TIMEOUT_SECONDS:-2.5}
+      SCARD_MAX_GENERATIONS: ${SCARD_MAX_GENERATIONS:-1}
+    volumes:
+      - type: bind
+        source: "${SCARD_PRESENTER_NOTES_FILE:-./backend/app/presenter_example.json}"
+        target: /run/scard/presenter.json
+        read_only: true
+        bind:
+          create_host_path: false
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    expose: ["8000"]
+    networks: [app_net, compute_net]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready',timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 45s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports: ["${FRONTEND_BIND:-0.0.0.0}:${FRONTEND_PORT:-8680}:8680"]
+    depends_on:
+      backend:
+        condition: service_started
+    networks: [app_net]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8680/frontend-health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  spark-master:
+    profiles: [spark]
+    image: ${SPARK_IMAGE:-apache/spark:4.1.4-scala2.13-java21-python3-ubuntu}
+    hostname: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master", "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
+    expose: ["7077", "8080"]
+    networks: [compute_net]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  spark-worker-1:
+    profiles: [spark]
+    image: ${SPARK_IMAGE:-apache/spark:4.1.4-scala2.13-java21-python3-ubuntu}
+    hostname: spark-worker-1
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077", "--host", "spark-worker-1", "--port", "8881", "--webui-port", "8081", "--cores", "${SPARK_WORKER_CORES:-2}", "--memory", "${SPARK_WORKER_MEMORY:-2g}"]
+    environment:
+      SPARK_LOCAL_DIRS: /tmp/spark-local
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    expose: ["8881", "8081"]
+    networks: [compute_net]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8081/',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  spark-worker-2:
+    profiles: [spark]
+    image: ${SPARK_IMAGE:-apache/spark:4.1.4-scala2.13-java21-python3-ubuntu}
+    hostname: spark-worker-2
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077", "--host", "spark-worker-2", "--port", "8882", "--webui-port", "8081", "--cores", "${SPARK_WORKER_CORES:-2}", "--memory", "${SPARK_WORKER_MEMORY:-2g}"]
+    environment:
+      SPARK_LOCAL_DIRS: /tmp/spark-local
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    expose: ["8882", "8081"]
+    networks: [compute_net]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8081/',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+networks:
+  app_net:
+    driver: bridge
+  compute_net:
+    driver: bridge

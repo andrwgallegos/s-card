@@ -1,0 +1,151 @@
+{
+  "source_url": "https://github.com/AbayomiAlli/SMS-Spam-Dataset/tree/228408132fe5ab4edd884e8111c693bc1eabe385",
+  "source_zip_sha256": "5911f5bb8ec6a6bf29068de1a44f27cad660d2334a446f2e3cf11220d8bdf222",
+  "evaluated_csv_sha256": "96b3e9e69be5dd6e87fd4a8643f6b25bb4ca735f02f2c48191e3fc9ac02dfe39",
+  "sample_n": 3310,
+  "scope": "Historical English-context SMS from one Nigerian university community (20 contributors, observed years 2010\u20132016). Contact details are masked before scoring. Different people and message mix from the original training corpus. Each denominator includes messages the reader sent to review. Results describe the prepared unique examples, not the frequency in ordinary inboxes.",
+  "by_original_label": {
+    "ham": {
+      "n": 2050,
+      "profiles": {
+        "protect": {
+          "incumbent": {
+            "threshold": 0.1382924244805424,
+            "spam": 442,
+            "ham": 1605,
+            "review": 3
+          },
+          "candidate": {
+            "threshold": 0.37916385771203637,
+            "spam": 574,
+            "ham": 1473,
+            "review": 3
+          },
+          "incumbent_to_candidate": {
+            "spam": {
+              "spam": 406,
+              "ham": 36,
+              "review": 0
+            },
+            "ham": {
+              "spam": 168,
+              "ham": 1437,
+              "review": 0
+            },
+            "review": {
+              "spam": 0,
+              "ham": 0,
+              "review": 3
+            }
+          }
+        },
+        "catch": {
+          "incumbent": {
+            "threshold": 0.1382924244805424,
+            "spam": 442,
+            "ham": 1605,
+            "review": 3
+          },
+          "candidate": {
+            "threshold": 0.18110483773695263,
+            "spam": 754,
+            "ham": 1293,
+            "review": 3
+          },
+          "incumbent_to_candidate": {
+            "spam": {
+              "spam": 432,
+              "ham": 10,
+              "review": 0
+            },
+            "ham": {
+              "spam": 322,
+              "ham": 1283,
+              "review": 0
+            },
+            "review": {
+              "spam": 0,
+              "ham": 0,
+              "review": 3
+            }
+          }
+        }
+      }
+    },
+    "spam": {
+      "n": 1260,
+      "profiles": {
+        "protect": {
+          "incumbent": {
+            "threshold": 0.1382924244805424,
+            "spam": 731,
+            "ham": 525,
+            "review": 4
+          },
+          "candidate": {
+            "threshold": 0.37916385771203637,
+            "spam": 800,
+            "ham": 456,
+            "review": 4
+          },
+          "incumbent_to_candidate": {
+            "spam": {
+              "spam": 705,
+              "ham": 26,
+              "review": 0
+            },
+            "ham": {
+              "spam": 95,
+              "ham": 430,
+              "review": 0
+            },
+            "review": {
+              "spam": 0,
+              "ham": 0,
+              "review": 4
+            }
+          }
+        },
+        "catch": {
+          "incumbent": {
+            "threshold": 0.1382924244805424,
+            "spam": 731,
+            "ham": 525,
+            "review": 4
+          },
+          "candidate": {
+            "threshold": 0.18110483773695263,
+            "spam": 908,
+            "ham": 348,
+            "review": 4
+          },
+          "incumbent_to_candidate": {
+            "spam": {
+              "spam": 730,
+              "ham": 1,
+              "review": 0
+            },
+            "ham": {
+              "spam": 178,
+              "ham": 347,
+              "review": 0
+            },
+            "review": {
+              "spam": 0,
+              "ham": 0,
+              "review": 4
+            }
+          }
+        }
+      }
+    }
+  },
+  "incumbent": {
+    "model_id": "sms-char-lr-v1",
+    "sha256": "d4f0f96b9928c1726540ce59542ebb07d4e5884a8bcf041b16243ddaeee2ac19"
+  },
+  "candidate": {
+    "model_id": "sms-char-transfer-v2",
+    "sha256": "cdc945584af750ddda1e64b7b71dfaef871187407509619ac2cdf3230c40a492"
+  }
+}

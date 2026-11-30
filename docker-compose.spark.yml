@@ -1,0 +1,66 @@
+# Sprint 4 processing overlay for the three Spark services in docker-compose.yml.
+# Adds numpy (needed by Spark ML), mounts the public data read-only at the same
+# path on every node, gives executors a shared lake directory, and publishes the
+# Spark UIs on localhost only. The app services are untouched.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.spark.yml \
+#     up -d --build spark-master spark-worker-1 spark-worker-2
+#
+# Master UI: http://127.0.0.1:18080   Running-job UI: http://127.0.0.1:14040
+
+x-scard-spark-build: &scard-spark-build
+  context: .
+  dockerfile: processing/spark.Dockerfile
+  args:
+    SPARK_IMAGE: ${SPARK_IMAGE:-apache/spark:4.1.4-scala2.13-java21-python3-ubuntu}
+
+services:
+  spark-output-init:
+    profiles: [spark]
+    build: *scard-spark-build
+    image: scard-spark:4.1.4-ml
+    user: "0:0"
+    network_mode: none
+    entrypoint: ["/bin/sh", "-ec"]
+    # Keep each bind directory's host owner and existing files. Allow the image's
+    # Spark group to create new run directories, including on a fresh Linux host.
+    command:
+      - 'chgrp "$$(id -g spark)" /scard/lake /scard/evidence && chmod g+rwx /scard/lake /scard/evidence'
+    volumes:
+      - ./data/lake:/scard/lake
+      - ./evidence/sprint4:/scard/evidence
+
+  spark-master:
+    depends_on:
+      spark-output-init:
+        condition: service_completed_successfully
+    build: *scard-spark-build
+    image: scard-spark:4.1.4-ml
+    ports:
+      - "127.0.0.1:${SPARK_MASTER_UI_PORT:-18080}:8080"
+      - "127.0.0.1:${SPARK_APP_UI_PORT:-14040}:4040"
+    volumes:
+      - ./data/raw:/scard/data/raw:ro
+      - ./data/processed:/scard/data/processed:ro
+      - ./processing:/scard/processing:ro
+      - ./tests:/scard/tests:ro
+      - ./data/lake:/scard/lake
+      - ./evidence/sprint4:/scard/evidence
+
+  spark-worker-1:
+    build: *scard-spark-build
+    image: scard-spark:4.1.4-ml
+    volumes:
+      - ./data/raw:/scard/data/raw:ro
+      - ./data/processed:/scard/data/processed:ro
+      - ./processing:/scard/processing:ro
+      - ./data/lake:/scard/lake
+
+  spark-worker-2:
+    build: *scard-spark-build
+    image: scard-spark:4.1.4-ml
+    volumes:
+      - ./data/raw:/scard/data/raw:ro
+      - ./data/processed:/scard/data/processed:ro
+      - ./processing:/scard/processing:ro
+      - ./data/lake:/scard/lake

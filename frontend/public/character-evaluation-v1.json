@@ -1,0 +1,32 @@
+{
+  "model_id": "sms-char-lr-v1",
+  "source": "UCI SMS Spam Collection, held-out historical messages",
+  "test": {
+    "spam": 128,
+    "ham": 904
+  },
+  "profiles": {
+    "protect": {
+      "word": {
+        "spam_flagged": 111,
+        "legitimate_flagged": 5
+      },
+      "character": {
+        "spam_flagged": 116,
+        "legitimate_flagged": 9,
+        "legitimate_review": 1
+      }
+    },
+    "catch": {
+      "word": {
+        "spam_flagged": 118,
+        "legitimate_flagged": 19
+      },
+      "character": {
+        "spam_flagged": 116,
+        "legitimate_flagged": 9,
+        "legitimate_review": 1
+      }
+    }
+  }
+}

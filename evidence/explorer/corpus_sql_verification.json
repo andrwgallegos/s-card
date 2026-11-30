@@ -1,0 +1,70 @@
+{
+  "scope": "Full real prepared SMS corpus loaded using production Python loader and retrieval functions, with DB-API calls forwarded to embedded PostgreSQL/pgvector. Embeddings are deterministic synthetic test vectors. No Ollama, learned embedding inference, Docker deployment, semantic relevance or generated-answer quality is established.",
+  "source_records": 5159,
+  "source_split_counts": {
+    "train": 3095,
+    "validation": 1032,
+    "test": 1032
+  },
+  "corpus_version": "explorer-c71ff0b7de49c3d8",
+  "source_csv_sha256": "a0dfde8d8c3eea148fc9e80c97ad38002deb8d5072c561bf0d2b11fecead5b9a",
+  "prepared_chunks_sha256": "36bb1d83fc7d8008b157b77178652dbdc09c91bd818da8465276d59416aebebf",
+  "production_loader_sha256": "8c5c12da4a202e9b87e059cedf55ec53885eee3b514b30f05f53ab9db9545c39",
+  "production_store_sha256": "d5e1478446e3a53c0c578ea6bdcd07902d89748fda72ddff79c74cd6305f32fa",
+  "postgres": "PostgreSQL 18.6 (PGlite 0.5.15) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+  "vector": "0.8.7",
+  "passed": 18,
+  "sql_calls": 9603,
+  "indexed_counts": {
+    "chunks": 3178,
+    "messages": 3095,
+    "held_out_chunks": 0
+  },
+  "indexed_label_counts": [
+    {
+      "label": "ham",
+      "messages": 2710
+    },
+    {
+      "label": "spam",
+      "messages": 385
+    }
+  ],
+  "run_audit": {
+    "status": "complete",
+    "chunks_seen": 3178,
+    "chunks_written": 3178,
+    "embeddings_written": 3178
+  },
+  "checks": [
+    "Production preparation validator accepts the complete frozen export",
+    "Production database-source validator accepts all canonical training messages",
+    "Production loader writes all 3178 prepared chunks",
+    "Production loader writes zero unchanged chunks on a second load",
+    "Production pending-vector query finds every newly loaded chunk",
+    "Production vector loader stores all 3178 synthetic 768-value vectors",
+    "Production pending-vector query is empty after the completed load",
+    "Stored corpus has 3178 chunks for 3095 training messages and zero held-out chunks",
+    "Stored source labels retain 2710 ham and 385 spam messages",
+    "Actual store.search returns three distinct training messages",
+    "Returned source IDs rows labels and excerpts match the validated export",
+    "Actual store.search applies the ham filter",
+    "Actual store.search applies the spam filter",
+    "Actual store.search excludes a different embedding model",
+    "Actual store.search excludes a different release",
+    "Actual store.search excludes all stale vectors",
+    "A repeated vector refresh makes zero embedding-service calls",
+    "Production run audit records the completed full-corpus load"
+  ],
+  "embedding_test_double": {
+    "model": "qa-synthetic-768:not-a-learned-encoder",
+    "dimensions": 768,
+    "document_vectors": 3178,
+    "document_batches": 13
+  },
+  "example_result_ids": [
+    "msg:0009f6f6742e25f381a7feacd65e51cc44284e004721b4558127ab1d42ad4ed7#0",
+    "msg:34a19dd7726703fa89fdb52a314142b971e5a2558b2f150fac022d0704e729b4#0",
+    "msg:734f5f5ddbcb08e5200dc4b749445be014ff61ea84054574bd79fecf93996b27#0"
+  ]
+}

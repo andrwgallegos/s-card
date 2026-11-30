@@ -1,0 +1,23 @@
+Compose v2.39.4: default, neural and Spark configurations validated. Default active services: backend, frontend.
+Nginx 1.28.0 + Uvicorn 0.34.2 over loopback. The shipped Nginx config was used with local DNS, port and static-root substitutions.
+Ready: 5159 messages, 3178 training chunks.
+distribution: 6 rows from SQLite (bundled release)
+metrics: 2 rows from SQLite (bundled release)
+false_positives: 5 rows from SQLite (bundled release)
+model_registry: 1 rows from SQLite (bundled release)
+Ringtones: 3 sources, 3 linked excerpts (bundled_bm25, quoted_sources).
+Passed the no-context and unsupported prevalence controls.
+Disposable database: PostgreSQL 16.2, pgvector 0.6.2.
+..............                                                           [100%]
+14 passed, 1 warning in 2.08s
+Scope: real local services and SQL, genuine public retrieval and quote checks. Container launches, a full Nomic embedding build and the private-cloud host are outside this run.
+
+Repeat with the pinned pgvector release compiled for PostgreSQL 16.2:
+PostgreSQL 16.2, pgvector 0.8.7.
+..............                                                           [100%]
+14 passed, 1 warning in 1.42s
+
+Combined Python suite, disposable PostgreSQL 16.2 with pgvector 0.8.7:
+154 passed, 1 skipped, 1 warning in 7.76s. This process did not have PySpark installed.
+The pgvector storage regression fixtures use deterministic test vectors.
+CI workflow passed actionlint v1.7.7.

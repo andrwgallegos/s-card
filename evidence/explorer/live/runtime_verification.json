@@ -1,0 +1,72 @@
+{
+  "date_local": "2026-11-07",
+  "timezone": "America/New_York",
+  "provenance": "Recorded from the supplied terminal output and live browser captures on a team Mac. This is a transcription of observed results.",
+  "database": "scard_sprint3",
+  "status": "backend and frontend healthy",
+  "models": {
+    "generation": "llama3.2:3b",
+    "embeddings": "nomic-embed-text:latest",
+    "embedding_dimensions": 768,
+    "ollama_version": "0.40.15"
+  },
+  "index": {
+    "release_id": "sms-tfidf-lr-v1",
+    "run_id": 1,
+    "elapsed_seconds": 328.4,
+    "chunks_seen": 3204,
+    "chunks_written": 3204,
+    "chunks_deleted": 0,
+    "embeddings_written": 3204,
+    "public_message_chunks": 3178,
+    "project_doc_chunks": 26,
+    "fresh": 3204,
+    "stale": 0
+  },
+  "smoke_check": {
+    "status": "pass",
+    "scope": "Frontend proxy, backend, public database, expected classifier results",
+    "public_messages": 5159,
+    "query_rows": {
+      "distribution": 6,
+      "metrics": 2,
+      "false_positives": 5,
+      "model_registry": 1
+    }
+  },
+  "browser_demo": {
+    "question_id": "Q01",
+    "strategy": "few_shot",
+    "k": 3,
+    "retrieval_and_generation_ms": 82988,
+    "ranked_rows": [
+      3422,
+      3898,
+      4048
+    ],
+    "similarities": [
+      0.711,
+      0.708,
+      0.703
+    ],
+    "cited_rows": [
+      3422,
+      3898
+    ],
+    "claim_support": "partial",
+    "screenshots": [
+      "q01_query.png",
+      "q01_retrieved_results.png",
+      "q01_citation_example1.png",
+      "q01_citation_example2.png"
+    ]
+  },
+  "separate_http_pilot": {
+    "path": "q01_few_summary_fix_20261107T092128Z.json",
+    "client_elapsed_ms": 65985,
+    "http_status": 200,
+    "claim_support": "partial"
+  },
+  "matched_run": "../../sprint3/20261107T092912Z-d8d623b1",
+  "processing_scope": "Separate local partitioned prototype. Spark and shared cloud deployment were not executed in this demonstration."
+}

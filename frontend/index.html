@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-spark="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172d35">
+  <meta name="description" content="Check an English text message on your device, see which words influenced the result, and explore the public evidence behind S-Card.">
+  <title>S-Card | Message checker</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css?v=8">
+  <link rel="stylesheet" href="/checker.css?v=8">
+  <link rel="stylesheet" href="/research.css?v=10">
+  <link rel="stylesheet" href="/help.css?v=8">
+  <link rel="stylesheet" href="/showcase.css?v=10">
+  <link rel="stylesheet" href="/presenter.css?v=9">
+  <link rel="stylesheet" href="/presenter-evidence.css?v=8">
+  <script type="module" src="/app.mjs?v=showcase-12"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead"><div class="mast-inner">
+    <a class="brand" href="#check" aria-label="S-Card home"><span class="brand-mark" aria-hidden="true"></span>S-Card</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a id="tab-check" href="#check" aria-label="Check a text" aria-current="page">Check<span class="nav-clarifier">&nbsp;a text</span></a>
+      <a id="tab-research" href="#explorer">Public examples</a>
+      <a id="tab-showcase" href="#presentation">Presentation</a>
+    </nav>
+    <button type="button" id="open-help" class="header-help" aria-haspopup="dialog" aria-controls="help-dialog" aria-keyshortcuts="Alt+/">Help</button>
+  </div></header>
+  <main id="main" tabindex="-1">
+    <p id="offline-notice" class="notice" role="status" hidden>You are offline. You can still check messages if the model has loaded in this tab.</p>
+    <section id="check-panel" aria-labelledby="checker-title">
+      <div class="checker-sheet">
+        <div class="checker-heading">
+          <h1 id="checker-title" tabindex="-1">Check a <em>message.</em></h1>
+          <p id="privacy-note">See which words make a text look suspicious. Your message stays in this browser.</p>
+        </div>
+        <div class="checker-workspace">
+          <section class="composer" aria-labelledby="editor-title">
+            <div class="section-line"><h2 id="editor-title"><label for="message">Message text</label></h2><span id="char-count" class="meta">0 / 5,000</span></div>
+            <textarea id="message" maxlength="5000" rows="3" placeholder="Paste an English text message…" aria-describedby="privacy-note char-count" spellcheck="false"></textarea>
+            <div class="actions checker-actions">
+              <button id="analyze" class="primary" aria-keyshortcuts="Control+Enter Meta+Enter" disabled>Check message</button>
+              <button id="clear-message" class="text-button" hidden>Clear text</button>
+              <span id="model-status" class="model-status" role="status"><span id="model-status-text">Loading model</span></span>
+            </div>
+            <div class="examples" role="group" aria-label="Example messages"><span>Try a sample</span>
+              <button type="button" data-example="0" aria-pressed="false">Prize offer</button>
+              <button type="button" data-example="1" aria-pressed="false">Everyday text</button>
+              <button type="button" data-example="2" aria-pressed="false">Verification code</button>
+            </div>
+            <div class="action-feedback"><p id="status" class="status" role="status"></p><button id="undo-edit" class="text-button" hidden>Undo</button></div>
+            <button id="retry-model" class="text-button" hidden>Retry model download</button>
+          </section>
+          <section id="review-column" class="review-column" aria-labelledby="verdict" hidden>
+            <div id="result" class="result" tabindex="-1" hidden>
+              <h2 id="verdict" class="verdict"></h2><p id="result-explanation"></p>
+              <section class="signals" aria-labelledby="signals-title"><h3 id="signals-title">Evidence in this message</h3><div id="signals"></div></section>
+            </div>
+            <div id="result-options" hidden>
+              <div class="actions result-actions"><button id="quarantine" class="secondary">Set aside</button><button id="mark-ham" class="text-button">Mark as legitimate</button><button id="mark-spam" class="text-button">Mark as spam</button><button id="reset-correction" class="text-button" hidden>Remove correction</button></div>
+              <p id="save-status" class="status" role="status"></p>
+              <div id="second-opinion" class="compare-details">
+                <button type="button" id="compare-character" class="text-button">Get a second opinion</button>
+                <p id="character-verdict" role="status"></p>
+              </div>
+              <details class="model-details word-model-details"><summary>Technical details</summary><p id="result-source"></p><p id="score-label"></p><p id="latency"></p><p>The score measures how strongly the wording resembles spam in the historical training data. It cannot tell you the chance that a sender is a scammer.</p></details>
+            </div>
+          </section>
+          <fieldset id="profile" disabled><legend>Filtering preference</legend><div id="profile-options" class="profile-options"></div><p id="profile-description"></p><p id="profile-effect" hidden></p></fieldset>
+          <p id="result-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <details id="saved-drawer" class="saved-drawer">
+          <summary id="view-quarantine">Set-aside messages <span id="quarantine-count" class="count-badge">0</span></summary>
+          <section id="quarantine-panel" aria-label="Set-aside messages" tabindex="-1">
+            <div id="quarantine-tools" hidden><label for="quarantine-search">Search set-aside messages</label><input type="search" id="quarantine-search" autocomplete="off"></div>
+            <div id="quarantine-list"><p class="empty">Loading saved messages…</p></div>
+            <div class="action-feedback"><p id="tray-status" class="status" role="status"></p><button id="undo-delete" class="text-button" hidden>Undo delete</button></div>
+            <p id="correction-count" class="saved-count"></p>
+            <button id="clear-local" class="text-button">Clear saved data</button>
+          </section>
+        </details>
+        <nav class="checker-research" aria-label="Public examples and results"><a href="#explorer/ringtones">Follow a public example</a><a id="show-metrics" href="#database/metrics">See checker test results</a></nav>
+      </div>
+    </section>
+    <div id="research-panel" hidden>
+      <section id="explorer-panel" aria-labelledby="explorer-title" aria-busy="false" hidden>
+        <div class="research-heading"><h1 id="explorer-title" tabindex="-1">Public examples</h1><p>Find a public message, then follow the quotation back to its source.</p></div>
+        <form id="explorer-form">
+          <label for="explorer-query">Public search topic</label>
+          <textarea id="explorer-query" maxlength="500" minlength="3" rows="2" required autocomplete="off" placeholder="What do ringtone offers say?" aria-describedby="explorer-privacy"></textarea>
+          <p id="explorer-privacy" class="privacy-note">Your search topic goes to the server. Choose a sample or use a public topic.</p>
+          <div class="examples" role="group" aria-label="Example research topics"><span>Try a topic</span><button type="button" aria-pressed="false" data-explorer-topic="Show public messages that offer prizes.">Prize offers</button><button type="button" aria-pressed="false" data-explorer-topic="Show public messages about arranging a meeting.">Meeting plans</button><button type="button" aria-pressed="false" data-explorer-preset="ringtones" data-explorer-topic="Show public messages that advertise ringtones.">Ringtone offers</button></div>
+          <div class="actions"><button id="explorer-search" class="primary" type="submit">Search public examples</button><button type="button" id="explorer-cancel" class="text-button" hidden>Cancel search</button></div>
+          <details id="explorer-settings" class="research-disclosure"><summary>Search settings <span id="explorer-settings-current"></span></summary>
+            <div class="search-method"><label for="explorer-mode">How to choose quotations</label><select id="explorer-mode"><option value="extractive">Direct quotations</option><option value="llm">Ask the language model (RAG)</option></select></div>
+            <div class="explorer-controls">
+              <div><label for="explorer-label">Dataset label</label><select id="explorer-label"><option value="all">All labels</option><option value="spam">Spam</option><option value="ham">Legitimate</option></select></div>
+              <div id="strategy-control" hidden><label for="explorer-strategy">Model prompt</label><select id="explorer-strategy"><option value="zero_shot">Zero-shot</option><option value="few_shot">Few-shot</option></select></div>
+            </div>
+          </details>
+        </form>
+        <p id="explorer-status" class="status" role="status" aria-live="polite"></p>
+        <div class="explorer-output">
+          <section id="explorer-summary" aria-labelledby="explorer-summary-title" hidden><h2 id="explorer-summary-title" tabindex="-1">Quoted examples</h2><p id="explorer-summary-status"></p><div id="explorer-answer"></div><details id="explorer-method" class="research-disclosure"><summary>How the search worked</summary><p id="explorer-summary-meta" class="meta"></p></details></section>
+          <details id="explorer-sources" class="research-disclosure" hidden><summary>Inspect source messages <span id="explorer-result-count"></span></summary><div id="explorer-results"></div></details>
+        </div>
+        <p class="source-note">Source: <a id="explorer-dataset-link" href="https://archive.ics.uci.edu/dataset/228/sms+spam+collection" target="_blank" rel="noopener noreferrer">UCI SMS Spam Collection</a>. Contact details are masked.</p>
+        <div class="research-next"><a id="tab-spark" data-spark-feature href="#spark">See how Spark performed</a><a id="tab-database" href="#database">Inspect the public data</a></div>
+      </section>
+      <section id="spark-panel" aria-labelledby="spark-title" hidden>
+        <div class="research-heading"><h1 id="spark-title" tabindex="-1">Spark test results</h1><p>Try a sample. Then see how often the Spark model caught spam or flagged an ordinary text.</p></div>
+        <template id="spark-demo-template"><section class="spark-demo" aria-labelledby="spark-demo-title">
+          <h2 id="spark-demo-title">Try a message</h2>
+          <div class="examples" role="group" aria-label="Spark test messages">
+            <button type="button" data-spark-example="numeric" aria-pressed="true">Digits only</button>
+            <button type="button" data-spark-example="notice" aria-pressed="false">Service notice</button>
+            <button type="button" data-spark-example="prize" aria-pressed="false">Prize offer</button>
+          </div>
+          <label for="spark-message">Example text</label><textarea id="spark-message" rows="2" maxlength="5000">645</textarea>
+          <div class="actions"><button type="button" id="spark-run" class="primary">Run Spark model</button></div>
+          <p id="spark-demo-result" role="status" aria-live="polite"></p>
+          <details id="spark-demo-technical" hidden><summary>Raw Spark prediction</summary><p id="spark-raw-result"></p></details>
+        </section></template>
+        <p id="spark-status" role="status" class="status"></p><button id="spark-retry" class="secondary" hidden>Reload results</button><div id="spark-output"></div>
+        <div class="research-next"><a href="#explorer/ringtones">Compare Spark with a real message</a><a href="#database/distribution">See the training and test counts</a></div>
+      </section>
+      <section id="database-panel" aria-labelledby="database-title" hidden>
+        <div class="research-heading"><h1 id="database-title" tabindex="-1">Public data</h1><p>Choose a question about the public messages. Each answer includes the records and database query behind it.</p></div>
+        <div class="db-controls"><div><label for="query">Question</label><select id="query" aria-describedby="query-help"><option value="metrics" selected>How do the checker profiles compare?</option><option value="false_positives">Which legitimate texts did the checker flag?</option><option value="distribution">How are messages split and labeled?</option><option value="model_registry">Which model runs in the checker?</option></select></div><button id="run-query" class="primary">Run database query</button></div>
+        <p id="query-help" class="meta"></p><p id="db-status" class="status" role="status" aria-live="polite"></p><div id="metrics-summary" class="metrics-summary" hidden></div><details id="query-rows" class="research-disclosure" hidden><summary>Inspect result rows</summary><div id="query-output" class="table-scroll" tabindex="0" aria-label="Public query results"></div></details>
+        <details id="sql-details" hidden><summary>View executed SQL</summary><pre id="sql" role="region" aria-label="Executed SQL" tabindex="0"></pre></details>
+        <div class="research-next"><a href="#explorer/ringtones">Follow a public example</a><a data-spark-feature href="#spark">See how Spark performed</a></div>
+      </section>
+    </div>
+    <section id="showcase-panel" hidden>
+      <div id="public-presentation">
+        <p id="showcase-status" class="status" role="status">Opening presentation…</p>
+        <button id="showcase-retry" type="button" class="secondary" hidden>Retry presentation</button>
+      </div>
+      <div id="presenter-panel" hidden>
+        <p id="presenter-status" class="status" role="status">Opening presenter notes…</p>
+        <button type="button" class="secondary" id="presenter-retry" hidden>Retry presenter notes</button>
+      </div>
+    </section>
+    <footer><span class="footer-brand">S-Card</span><span>UNC Charlotte · Spam Awareness Coach</span></footer>
+  </main>
+  <dialog id="clear-dialog" aria-labelledby="clear-title" aria-describedby="clear-description"><h2 id="clear-title">Clear saved data?</h2><p id="clear-description">This deletes all set-aside messages and corrections in this browser and resets your filtering preference.</p><div class="actions"><button id="cancel-clear" class="secondary" autofocus>Keep saved data</button><button id="confirm-clear" class="danger-button">Clear saved data</button></div><p id="clear-error" class="status error" role="alert" hidden></p></dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="help-heading"><h2 id="help-title">S-Card help</h2><form method="dialog"><button type="submit" id="close-help" class="text-button">Close</button></form></div>
+    <label for="help-search">Find a help topic</label>
+    <div class="help-search-row"><input type="search" id="help-search" placeholder="Try “correction” or “citation”" autocomplete="off"><button type="button" class="text-button" id="help-reset" hidden>Clear search</button></div>
+    <p class="sr-only" role="status" id="help-count"></p>
+    <p id="help-empty" hidden>No matching topic. Try a shorter word or clear your search.</p>
+    <div id="help-topics">
+      <details><summary>Check a message and read the result</summary><p>Paste an English SMS or choose a sample, then select <strong>Check message</strong>. Read the highlighted wording below the verdict. The checker cannot verify who sent the message.</p></details>
+      <details><summary>Find the demo or presenter notes</summary><p>Open <strong>Presentation</strong> to check your own text or choose a sample. <strong>Run ringtone demo</strong> opens an editable search for public ringtone offers. In <strong>Presenter notes</strong>, the same button is under <strong>Live demo</strong>.</p></details>
+      <details><summary>Change the filtering preference</summary><p>After a check, try both preferences to see whether the verdict changes. <strong>Catch more spam</strong> flags more messages. <strong>Protect important messages</strong> uses a higher threshold. The score and threshold are in <strong>Technical details</strong>.</p></details>
+      <details><summary>Correct a verdict or find a saved message</summary><p>Choose the opposite label to save a correction for that exact text. Use <strong>Remove correction</strong> to return to the model’s decision. <strong>Set aside</strong> saves the message in this browser. Open <strong>Set-aside messages</strong> to restore or delete it.</p></details>
+      <details><summary>Follow a citation to the original SMS</summary><p>Open <strong>Public examples</strong> and choose a public search topic, such as ringtones. Run the search and follow a source link to check the quotation against the original wording. An insufficient-evidence result means the available examples cannot answer that question.</p></details>
+      <details><summary>See which model or data produced a result</summary><p>The public search names its retrieval method and says whether the language model selected quotations. From <strong>Public examples</strong>, choose <strong>Inspect the public data</strong>. Run a question and open <strong>View executed SQL</strong> to inspect the database query.</p></details>
+      <details data-spark-feature><summary>Read a Spark review decision</summary><p>Under <strong>Spark test results</strong>, run a sample. <strong>Review</strong> means a person should check the message. Open the raw prediction to see the classifier’s original decision.</p></details>
+      <details><summary>Why would two models ask me to review a message?</summary><p>The word model and character model read the same text in different ways. Choose <strong>Get a second opinion</strong> to see both readings. If they disagree or either needs more context, check the sender another way. If a text asks for money or account access, use the organization’s official app or a number you already know. <a href="https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages" target="_blank" rel="noopener noreferrer">FTC guidance on unexpected texts</a></p></details>
+      <details><summary>Keyboard shortcuts</summary><p>In the message field, press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> (Mac: <kbd>⌘</kbd> + <kbd>Enter</kbd>) to check. Use <kbd>Tab</kbd> to move between links and <kbd>Enter</kbd> to open one. Press <kbd>Alt</kbd> + <kbd>/</kbd> (Mac: <kbd>Option</kbd> + <kbd>/</kbd>) to open Help. Press <kbd>Esc</kbd> to close it.</p></details>
+    </div>
+  </dialog>
+  <script type="module" src="/help.mjs"></script>
+  <noscript><p class="notice">Enable JavaScript to use the message checker and public research tools.</p></noscript>
+</body>
+</html>

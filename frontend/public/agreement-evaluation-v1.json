@@ -1,0 +1,329 @@
+{
+  "rule": "agreement-v1",
+  "models": [
+    "sms-tfidf-lr-v1",
+    "sms-char-lr-v1"
+  ],
+  "policy": "Use the selected profile on both frozen readers. Return its label only if both readers resolve the text and agree. Otherwise request human review.",
+  "dataset": "UCI SMS Spam Collection, fixed historical split",
+  "source_sha256": "a0dfde8d8c3eea148fc9e80c97ad38002deb8d5072c561bf0d2b11fecead5b9a",
+  "definitions": "Spam and ham rows give actual labels. Columns give system outcomes. Coverage is resolved/messages. Error among resolved is incorrect/resolved. Review has a separate count and is never counted as correct.",
+  "splits": {
+    "validation": {
+      "protect": {
+        "word": {
+          "spam": {
+            "spam": 110,
+            "ham": 18,
+            "review": 1
+          },
+          "ham": {
+            "spam": 4,
+            "ham": 898,
+            "review": 1
+          },
+          "totals": {
+            "messages": 1032,
+            "review": 2,
+            "resolved": 1030,
+            "wrong_among_resolved": 22,
+            "coverage": 0.998062015503876,
+            "error_rate_among_resolved": 0.021359223300970873
+          }
+        },
+        "character": {
+          "spam": {
+            "spam": 126,
+            "ham": 3,
+            "review": 0
+          },
+          "ham": {
+            "spam": 4,
+            "ham": 899,
+            "review": 0
+          },
+          "totals": {
+            "messages": 1032,
+            "review": 0,
+            "resolved": 1032,
+            "wrong_among_resolved": 7,
+            "coverage": 1,
+            "error_rate_among_resolved": 0.006782945736434108
+          }
+        },
+        "combined": {
+          "spam": {
+            "spam": 110,
+            "ham": 3,
+            "review": 16
+          },
+          "ham": {
+            "spam": 2,
+            "ham": 896,
+            "review": 5
+          },
+          "totals": {
+            "messages": 1032,
+            "review": 21,
+            "resolved": 1011,
+            "wrong_among_resolved": 5,
+            "coverage": 0.9796511627906976,
+            "error_rate_among_resolved": 0.004945598417408506
+          }
+        }
+      },
+      "catch": {
+        "word": {
+          "spam": {
+            "spam": 120,
+            "ham": 8,
+            "review": 1
+          },
+          "ham": {
+            "spam": 18,
+            "ham": 884,
+            "review": 1
+          },
+          "totals": {
+            "messages": 1032,
+            "review": 2,
+            "resolved": 1030,
+            "wrong_among_resolved": 26,
+            "coverage": 0.998062015503876,
+            "error_rate_among_resolved": 0.02524271844660194
+          }
+        },
+        "character": {
+          "spam": {
+            "spam": 126,
+            "ham": 3,
+            "review": 0
+          },
+          "ham": {
+            "spam": 4,
+            "ham": 899,
+            "review": 0
+          },
+          "totals": {
+            "messages": 1032,
+            "review": 0,
+            "resolved": 1032,
+            "wrong_among_resolved": 7,
+            "coverage": 1,
+            "error_rate_among_resolved": 0.006782945736434108
+          }
+        },
+        "combined": {
+          "spam": {
+            "spam": 119,
+            "ham": 2,
+            "review": 8
+          },
+          "ham": {
+            "spam": 2,
+            "ham": 882,
+            "review": 19
+          },
+          "totals": {
+            "messages": 1032,
+            "review": 27,
+            "resolved": 1005,
+            "wrong_among_resolved": 4,
+            "coverage": 0.9738372093023255,
+            "error_rate_among_resolved": 0.003980099502487562
+          }
+        }
+      }
+    },
+    "test": {
+      "protect": {
+        "word": {
+          "spam": {
+            "spam": 111,
+            "ham": 17,
+            "review": 0
+          },
+          "ham": {
+            "spam": 5,
+            "ham": 897,
+            "review": 2
+          },
+          "totals": {
+            "messages": 1032,
+            "review": 2,
+            "resolved": 1030,
+            "wrong_among_resolved": 22,
+            "coverage": 0.998062015503876,
+            "error_rate_among_resolved": 0.021359223300970873
+          }
+        },
+        "character": {
+          "spam": {
+            "spam": 116,
+            "ham": 12,
+            "review": 0
+          },
+          "ham": {
+            "spam": 9,
+            "ham": 894,
+            "review": 1
+          },
+          "totals": {
+            "messages": 1032,
+            "review": 1,
+            "resolved": 1031,
+            "wrong_among_resolved": 21,
+            "coverage": 0.999031007751938,
+            "error_rate_among_resolved": 0.020368574199806012
+          }
+        },
+        "combined": {
+          "spam": {
+            "spam": 109,
+            "ham": 10,
+            "review": 9
+          },
+          "ham": {
+            "spam": 3,
+            "ham": 891,
+            "review": 10
+          },
+          "totals": {
+            "messages": 1032,
+            "review": 19,
+            "resolved": 1013,
+            "wrong_among_resolved": 13,
+            "coverage": 0.9815891472868217,
+            "error_rate_among_resolved": 0.012833168805528134
+          }
+        }
+      },
+      "catch": {
+        "word": {
+          "spam": {
+            "spam": 118,
+            "ham": 10,
+            "review": 0
+          },
+          "ham": {
+            "spam": 19,
+            "ham": 883,
+            "review": 2
+          },
+          "totals": {
+            "messages": 1032,
+            "review": 2,
+            "resolved": 1030,
+            "wrong_among_resolved": 29,
+            "coverage": 0.998062015503876,
+            "error_rate_among_resolved": 0.02815533980582524
+          }
+        },
+        "character": {
+          "spam": {
+            "spam": 116,
+            "ham": 12,
+            "review": 0
+          },
+          "ham": {
+            "spam": 9,
+            "ham": 894,
+            "review": 1
+          },
+          "totals": {
+            "messages": 1032,
+            "review": 1,
+            "resolved": 1031,
+            "wrong_among_resolved": 21,
+            "coverage": 0.999031007751938,
+            "error_rate_among_resolved": 0.020368574199806012
+          }
+        },
+        "combined": {
+          "spam": {
+            "spam": 115,
+            "ham": 9,
+            "review": 4
+          },
+          "ham": {
+            "spam": 5,
+            "ham": 879,
+            "review": 20
+          },
+          "totals": {
+            "messages": 1032,
+            "review": 24,
+            "resolved": 1008,
+            "wrong_among_resolved": 14,
+            "coverage": 0.9767441860465116,
+            "error_rate_among_resolved": 0.013888888888888888
+          }
+        }
+      }
+    }
+  },
+  "authored_probes": {
+    "profile": "protect",
+    "source": "processing/modern_sms_probes.json",
+    "scope": "Project-authored examples. Scenario labels describe the assumed sender, which the text alone may not identify. These examples were never used in fitting or threshold selection. They do not estimate accuracy on real recent SMS.",
+    "cases": [
+      {
+        "id": "parcel-fee",
+        "scenario_action": "spam",
+        "word": "ham",
+        "character": "ham",
+        "combined": "ham"
+      },
+      {
+        "id": "toll-notice",
+        "scenario_action": "spam",
+        "word": "ham",
+        "character": "ham",
+        "combined": "ham"
+      },
+      {
+        "id": "task-job",
+        "scenario_action": "spam",
+        "word": "ham",
+        "character": "ham",
+        "combined": "ham"
+      },
+      {
+        "id": "fraud-alert",
+        "scenario_action": "spam",
+        "word": "spam",
+        "character": "spam",
+        "combined": "spam"
+      },
+      {
+        "id": "parcel-pickup",
+        "scenario_action": "ham",
+        "word": "ham",
+        "character": "ham",
+        "combined": "ham"
+      },
+      {
+        "id": "toll-reminder",
+        "scenario_action": "ham",
+        "word": "ham",
+        "character": "ham",
+        "combined": "ham"
+      },
+      {
+        "id": "code-only",
+        "scenario_action": "review",
+        "word": "review",
+        "character": "review",
+        "combined": "review"
+      },
+      {
+        "id": "unknown-greeting",
+        "scenario_action": "review",
+        "word": "ham",
+        "character": "ham",
+        "combined": "ham"
+      }
+    ]
+  },
+  "limitations": "Previously examined evaluation splits. Both fitted readers share training messages and can agree on the same error. This rule introduces no fitted parameters. No user corrections enter evaluation."
+}

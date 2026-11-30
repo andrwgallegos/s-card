@@ -1,0 +1,87 @@
+{
+  "source_run": "20261116-andrew-verification",
+  "source_application_id": "app-20261116103736-0000",
+  "registry_sha256": "a0dfde8d8c3eea148fc9e80c97ad38002deb8d5072c561bf0d2b11fecead5b9a",
+  "canonical_registry_sha256": "5a18368cd7e2da035e724caf5f9783d330539d5dd350860b18d675001e088134",
+  "canonical_silver_sha256": "5a18368cd7e2da035e724caf5f9783d330539d5dd350860b18d675001e088134",
+  "row_count": 5159,
+  "split_counts": {
+    "train": 3095,
+    "test": 1032,
+    "validation": 1032
+  },
+  "column_types": [
+    [
+      "message_id",
+      "string"
+    ],
+    [
+      "source_row",
+      "int"
+    ],
+    [
+      "label",
+      "string"
+    ],
+    [
+      "text",
+      "string"
+    ],
+    [
+      "split",
+      "string"
+    ]
+  ],
+  "whitespace_changed_if_collapsed_in_storage": 238,
+  "sql_checks": {
+    "class_balance": [
+      {
+        "split": "test",
+        "label": "ham",
+        "messages": 904
+      },
+      {
+        "split": "test",
+        "label": "spam",
+        "messages": 128
+      },
+      {
+        "split": "train",
+        "label": "ham",
+        "messages": 2710
+      },
+      {
+        "split": "train",
+        "label": "spam",
+        "messages": 385
+      },
+      {
+        "split": "validation",
+        "label": "ham",
+        "messages": 903
+      },
+      {
+        "split": "validation",
+        "label": "spam",
+        "messages": 129
+      }
+    ],
+    "training_spam_share_by_length": [
+      {
+        "length_band": "under_80",
+        "messages": 1873,
+        "spam_share": 0.0128
+      },
+      {
+        "length_band": "80_to_159",
+        "messages": 1047,
+        "spam_share": 0.3018
+      },
+      {
+        "length_band": "160_plus",
+        "messages": 175,
+        "spam_share": 0.2571
+      }
+    ]
+  }
+}

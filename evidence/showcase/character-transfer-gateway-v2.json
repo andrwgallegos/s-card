@@ -1,0 +1,84 @@
+{
+  "source_url": "https://github.com/wspr-ncsu/sms-phishing/blob/a4f18cedc9909cbf8234eea3c2028080a1e95cd4/phishing_messages.csv",
+  "source_sha256": "d125c394af792faeb2b71b3f7100cad3b4cece02aff78cb4ec1fb9e7db90f230",
+  "observed_years_utc": [
+    2022,
+    2023
+  ],
+  "sample_n": 1024,
+  "sample_ids_sha256": "eca76cf014ba4687438a5856f0698e1d8ce08503054bc1b5ea93e8fbd631f9bb",
+  "selection": "First 1,024 SHA-256 IDs of lowercased whitespace-normalized text sorted lexically; first observed original per ID; no language filter.",
+  "scope": "Positive-only public gateway phishing from 2022\u20132023. Published benchmark predates this experiment. Different source, overlapping era. No estimate of legitimate false alarms, predictive precision or current inbox performance.",
+  "incumbent": {
+    "model_id": "sms-char-lr-v1",
+    "sha256": "d4f0f96b9928c1726540ce59542ebb07d4e5884a8bcf041b16243ddaeee2ac19"
+  },
+  "candidate": {
+    "model_id": "sms-char-transfer-v2",
+    "sha256": "cdc945584af750ddda1e64b7b71dfaef871187407509619ac2cdf3230c40a492"
+  },
+  "profiles": {
+    "protect": {
+      "incumbent": {
+        "threshold": 0.1382924244805424,
+        "spam": 948,
+        "ham": 76,
+        "review": 0
+      },
+      "candidate": {
+        "threshold": 0.37916385771203637,
+        "spam": 981,
+        "ham": 43,
+        "review": 0
+      },
+      "incumbent_to_candidate": {
+        "spam": {
+          "spam": 939,
+          "ham": 9,
+          "review": 0
+        },
+        "ham": {
+          "spam": 42,
+          "ham": 34,
+          "review": 0
+        },
+        "review": {
+          "spam": 0,
+          "ham": 0,
+          "review": 0
+        }
+      }
+    },
+    "catch": {
+      "incumbent": {
+        "threshold": 0.1382924244805424,
+        "spam": 948,
+        "ham": 76,
+        "review": 0
+      },
+      "candidate": {
+        "threshold": 0.18110483773695263,
+        "spam": 999,
+        "ham": 25,
+        "review": 0
+      },
+      "incumbent_to_candidate": {
+        "spam": {
+          "spam": 940,
+          "ham": 8,
+          "review": 0
+        },
+        "ham": {
+          "spam": 59,
+          "ham": 17,
+          "review": 0
+        },
+        "review": {
+          "spam": 0,
+          "ham": 0,
+          "review": 0
+        }
+      }
+    }
+  }
+}

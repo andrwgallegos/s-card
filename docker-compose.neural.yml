@@ -1,0 +1,87 @@
+# Optional public PostgreSQL/pgvector and Ollama services.
+# Load together with docker-compose.yml. Model setup never gates the website.
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-pgvector/pgvector:0.8.7-pg17-bookworm}
+    environment:
+      POSTGRES_DB: ${DB_NAME:-scard}
+      POSTGRES_USER: ${DB_USER:-scard}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    networks: [app_net, compute_net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+  ollama:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:0.40.15}
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+    volumes:
+      - ollama_data:/root/.ollama
+    networks: [app_net]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 30s
+    restart: unless-stopped
+
+  model-pull:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:0.40.15}
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        for model in "$$OLLAMA_MODEL" "$$EMBED_MODEL"; do
+          if ! ollama show "$$model" >/dev/null 2>&1; then
+            ollama pull "$$model"
+          fi
+        done
+    environment:
+      OLLAMA_HOST: ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
+      EMBED_MODEL: ${EMBED_MODEL:-nomic-embed-text}
+    depends_on:
+      ollama:
+        condition: service_healthy
+    networks: [app_net]
+    restart: "no"
+
+  backend:
+    environment: &neural_env
+      SCARD_PUBLIC_DB: postgres
+      SCARD_LLM_TIMEOUT_SECONDS: ${SCARD_LLM_TIMEOUT_SECONDS:-30}
+      SCARD_EMBED_TIMEOUT_SECONDS: ${SCARD_EMBED_TIMEOUT_SECONDS:-8}
+      SCARD_EXPLORER_RETRIEVER: vector
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: ${DB_NAME:-scard}
+      DB_USER: ${DB_USER:-scard}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD for the optional PostgreSQL service}
+      DB_SSLMODE: disable
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+      EMBED_MODEL: ${EMBED_MODEL:-nomic-embed-text}
+  index:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment: *neural_env
+    command: ["sh", "-ec", "python -m app.bootstrap && python -m app.rag.build_index --prepared-corpus /app/data/processed/explorer"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      model-pull:
+        condition: service_completed_successfully
+    networks: [app_net]
+    restart: "no"
+volumes:
+  postgres_data:
+  ollama_data:

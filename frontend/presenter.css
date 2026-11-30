@@ -1,0 +1,113 @@
+.pr-shell {
+  --pr-accent: #185b58;
+  margin: clamp(1rem, 3.2vw, 2.5rem) auto 4rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.pr-top, .pr-contents {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.15rem;
+}
+.pr-top {justify-content: space-between; border-bottom: 2px solid var(--ink); padding-bottom: .55rem;}
+.pr-title {font: 500 clamp(1.9rem, 4.3vw, 3rem)/1.1 var(--serif); letter-spacing: -.04em;}
+.pr-link, .pr-source, .pr-launch, .pr-file {
+  display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; font-weight: 650;
+}
+.pr-gate {max-width: 32rem; margin: clamp(2rem, 7vw, 5.5rem) auto;}
+.pr-description, .pr-status, .pr-feedback, .pr-match-count {color: var(--muted);}
+.pr-description {margin: .7rem 0 1.5rem;}
+.pr-label, .pr-input {display: block;}
+.pr-label {margin-bottom: .35rem;}
+.pr-input {width: 100%; min-width: 0; border: 1px solid var(--line); background: var(--white); padding: .65rem .75rem;}
+.pr-button, .pr-secondary, .pr-clear, .pr-more {
+  min-height: 44px; font: 650 1rem/1.4 var(--sans); padding: .55rem .9rem;
+}
+.pr-button, .pr-launch {color: white; background: var(--pr-accent); border: 1px solid var(--pr-accent);}
+.pr-button:hover, .pr-launch:hover {background: var(--ink); color: white;}
+.pr-secondary, .pr-more {border: 1px solid var(--line); background: var(--white);}
+.pr-secondary:hover, .pr-more:hover {background: var(--mist);}
+.pr-gate .pr-button {margin: 1rem 0 .7rem;}
+.pr-feedback {min-height: 1.5rem;}
+.pr-status {margin: 1.4rem 0;}
+.pr-contents {padding: .3rem 0; border-bottom: 1px solid var(--rule); gap: 0 1.3rem;}
+.pr-link, .pr-source, .pr-file {text-decoration: underline; text-underline-offset: .2em;}
+.pr-manual {
+  display: grid; align-items: start; grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.1rem, 5vw, 4.25rem); margin-top: clamp(1rem, 2.5vw, 2.2rem);
+}
+.pr-section {min-width: 0;}
+.pr-pitch {max-width: 65ch;}
+.pr-speech {margin-top: 1rem; font: 400 clamp(1.125rem, 1rem + .35vw, 1.35rem)/1.45 var(--serif);}
+.pr-speech p {margin: 0 0 .7em;}
+.pr-walkthrough {margin-block-start: 1.6rem; max-width: 62ch;}
+.pr-steps {margin: .7rem 0; padding-inline-start: 1.5rem;}
+.pr-steps li {padding: .15rem 0 .7rem .25rem;}
+.pr-steps li::marker {color: var(--pr-accent); font-weight: 700;}
+.pr-steps p {margin: .12rem 0 0; line-height: 1.48;}
+.pr-materials {margin-top: .7rem;}
+.pr-topic-title {font: 500 clamp(1.7rem, 3vw, 2.45rem)/1.12 var(--serif); letter-spacing: -.035em; margin-bottom: .75rem;}
+.pr-shell :is(h1, h2, summary, [tabindex]) {scroll-margin-block-start: .65rem;}
+.pr-role, .pr-topic, .pr-detail {
+  margin: 0; padding: 0; border-top: 1px solid var(--rule);
+}
+.pr-role:last-child, .pr-topic:last-child, .pr-detail:last-child {border-bottom: 1px solid var(--rule);}
+.pr-role > summary, .pr-topic > summary, .pr-detail > summary {
+  width: 100%; min-height: 44px; padding: .85rem .18rem;
+  font: 650 1.075rem/1.4 var(--sans); cursor: pointer;
+}
+.pr-role > summary {padding-block: .6rem;}
+.pr-job {display: block; padding-inline-start: 1.18rem; color: var(--muted); font-size: 1rem; font-weight: 400;}
+.pr-shell summary::marker {color: var(--pr-accent);}
+.pr-role[open] > summary, .pr-topic[open] > summary, .pr-detail[open] > summary {color: var(--pr-accent);}
+.pr-role-body, .pr-entry, .pr-topic > p, .pr-questions > p, .pr-detail p {max-width: 68ch;}
+.pr-role-body, .pr-entry p, .pr-topic > p, .pr-detail p {font-size: 1.05rem; line-height: 1.58;}
+.pr-role-body h3, .pr-entry-title, .pr-caption {font: 700 1.05rem/1.4 var(--sans); letter-spacing: 0;}
+.pr-role-body h3 {margin: 1.2rem 0 .35rem;}
+.pr-role-lead {font: 400 1.18rem/1.5 var(--serif);}
+.pr-example {padding-inline-start: 1.5rem; margin: .4rem 0;}
+.pr-example li {padding-inline-start: .2rem; margin-block: .6rem;}
+.pr-example li::marker {font-weight: 700; color: var(--pr-accent);}
+.pr-role-action {
+  margin-block: 1.2rem; padding: .85rem 1rem;
+  border-inline-start: 3px solid var(--pr-accent); background: var(--mist);
+}
+.pr-role-action h3 {margin-top: 0;}
+.pr-demo-actions {display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.05rem;}
+.pr-practice {font-weight: 650; margin-bottom: .3rem;}
+.pr-launch {padding: .6rem .85rem; border-radius: .35rem; text-decoration: none;}
+.pr-demo-actions {margin: .1rem 0 .9rem; gap: .2rem 1rem;}
+.pr-entries {margin: .8rem 0;}
+.pr-entry {margin: 1.05rem 0;}
+.pr-entry p, .pr-topic > p {margin: .4rem 0;}
+.pr-entry .pr-context, .pr-detail .pr-context {color: var(--muted);}
+.pr-topic[open] {padding-block-end: .7rem;}
+.pr-topic > .pr-opening {font-family: var(--serif); font-size: 1.2rem;}
+.pr-questions {margin-block: .9rem;}
+.pr-search-control {display: flex; align-items: center; gap: .5rem;}
+.pr-clear {padding-inline: .15rem; border: 0; background: transparent; color: var(--pr-accent); text-decoration: underline;}
+.pr-match-count {font-size: .95rem; margin-block: .55rem;}
+.pr-detail > p {margin: .2rem 0 .7rem;}
+.pr-questions > .pr-more, .pr-related, .pr-questions ~ .pr-caption {margin-top: 1rem;}
+.pr-related > .pr-link {display: flex;}
+@media (min-height: 32rem) {
+  .pr-contents {position: sticky; top: 0; z-index: 2; background: var(--paper);}
+  .pr-shell :is(h1, h2, summary, [tabindex]) {scroll-margin-block-start: calc(var(--pr-jump-height, 3.5rem) + .5rem);}
+}
+@media (min-width: 64rem) {
+  .pr-manual {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.2rem clamp(2.5rem, 6vw, 5rem);}
+  .pr-visit {grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2.5rem, 6vw, 5rem); align-items: start;}
+  .pr-walkthrough {margin: 0;}
+  .pr-materials {grid-column: 2;}
+  .pr-questions.pr-section {grid-column: 1 / -1; max-width: 65ch;}
+}
+@media (max-width: 30rem) {
+  .pr-shell {margin-top: .75rem;}
+  .pr-top {gap: .15rem .75rem;}
+  .pr-contents {justify-content: space-between; column-gap: .5rem;}
+  .pr-walkthrough > .pr-launch {display: flex; justify-content: center; min-height: 48px;}
+  .pr-demo-actions {align-items: start;}
+  .pr-search-control {flex-wrap: wrap;}
+  .pr-search-control .pr-input {flex: 1 1 11rem;}
+}
+@media print {
+  #presenter-panel {display: none !important;}
+}

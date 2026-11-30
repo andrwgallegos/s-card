@@ -1,0 +1,24 @@
+{
+  "status": "historical_review_template",
+  "questions": [
+    {
+      "id": "Q01",
+      "query": "Show public messages that offer prizes.",
+      "review": [
+        "Judge each returned unique message for relevance.",
+        "Check labels and source rows against the prepared export.",
+        "Check every generated claim against its cited excerpt."
+      ]
+    },
+    {
+      "id": "Q06",
+      "query": "Compare the wording of the retrieved prize offers.",
+      "review": [
+        "Identify actual wording differences in the retrieved excerpts.",
+        "Reject unsupported claims about current scam frequency, senders, or classifier reasoning.",
+        "Compare zero-shot and few-shot outputs using the same retrieved records in the team evaluation."
+      ]
+    }
+  ],
+  "note": "No relevance judgments or retrieval quality scores have been fabricated. The live capture script is a demonstration capture; Connor owns the controlled evaluation runner."
+}

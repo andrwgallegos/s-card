@@ -1,0 +1,82 @@
+{
+  "reviewer": "Assistant-assisted source review (Codex). Team confirmation pending.",
+  "scope": "Separate HTTP demonstrations, not part of the eight-attempt controlled experiment.",
+  "successful_http_capture": {
+    "path": "evidence/explorer/live/q01_few_summary_fix_20261107T092128Z.json",
+    "question_id": "Q01",
+    "http_status": 200,
+    "client_elapsed_ms": 65985,
+    "backend_latency_ms": {
+      "retrieval": 2403,
+      "llm": 63110,
+      "total": 65721
+    },
+    "tokens": {
+      "prompt": 491,
+      "output": 68
+    },
+    "citation_source_rows": [
+      3422,
+      3898
+    ],
+    "ranked_source_rows": [
+      3422,
+      3898,
+      4048
+    ],
+    "assessment": "Partial support. Row 3422 supports the £1500 offer. Row 3898 warns about another £5000 prize claim. The £1000 cash/£5000 alternative appears in returned row 4048, which the answer did not cite."
+  },
+  "earlier_http_capture": {
+    "path": "evidence/explorer/live/baseline_capture.json",
+    "checks": [
+      {
+        "question_id": "Q01",
+        "search_http_status": 200,
+        "strategy": "zero_shot",
+        "generation_http_status": 200,
+        "client_elapsed_ms": 171658,
+        "response_valid": false,
+        "unsupported_citations": [
+          "doc:manifest#0",
+          "doc:manifest#1",
+          "doc:manifest#2"
+        ],
+        "repair_attempted": false
+      },
+      {
+        "question_id": "Q01",
+        "search_http_status": 200,
+        "strategy": "few_shot",
+        "generation_http_status": 504,
+        "client_elapsed_ms": 173717,
+        "response_valid": null,
+        "unsupported_citations": null,
+        "repair_attempted": null
+      },
+      {
+        "question_id": "Q06",
+        "search_http_status": 200,
+        "strategy": "zero_shot",
+        "generation_http_status": 200,
+        "client_elapsed_ms": 144878,
+        "response_valid": false,
+        "unsupported_citations": [
+          "doc:manifest#1",
+          "doc:manifest#2",
+          "doc:manifest#3"
+        ],
+        "repair_attempted": true
+      },
+      {
+        "question_id": "Q06",
+        "search_http_status": 200,
+        "strategy": "few_shot",
+        "generation_http_status": 504,
+        "client_elapsed_ms": 74195,
+        "response_valid": null,
+        "unsupported_citations": null,
+        "repair_attempted": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "scard-showcase",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:parity": "node tests/parity.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:explorer": "node tests/explorer_ui.mjs",
+    "lint:css": "stylelint --config frontend/stylelintrc.json \"frontend/*.css\""
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "stylelint": "16.26.1"
+  }
+}

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1280" viewBox="0 0 1000 1280" role="img" aria-labelledby="title desc"><title id="title">SCARD application and generative AI architecture</title><desc id="desc">Private message checks stay in the browser. Public research queries go through Nginx and FastAPI, then Nomic query embeddings, pgvector retrieval, augmented prompts and Ollama generation. A separate offline job prepares 3095 training messages into 3178 masked source-linked chunks and loads document vectors. Spark is optional offline infrastructure and is unverified.</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#34423a"/></marker></defs><rect width="1000" height="1280" fill="white"/><style>text{font-family:'Times New Roman',serif;fill:#000} .edge{fill:none;stroke:#34423a;stroke-width:2;marker-end:url(#arrow)} .box{fill:#fff;stroke:#738070;stroke-width:1.5} .label{font-size:22px;text-anchor:middle} .bold{font-size:23px;font-weight:bold;text-anchor:middle} .note{font-size:22px;text-anchor:middle}</style>
+<text class="bold" x="500" y="36">SCARD application and AI layer</text>
+<rect x="20" y="64" width="960" height="270" rx="10" fill="#f5f6f1" stroke="#a6b09f"/>
+<text class="bold" x="500" y="94">Browser</text>
+<rect class="box" x="45" y="114" width="410" height="88" rx="7" style="fill:white"/>
+<text class="bold" x="250.0" y="152.0">Private SMS checker</text>
+<text class="label" x="250.0" y="182.0">TF-IDF / logistic regression</text>
+<rect class="box" x="545" y="114" width="410" height="88" rx="7" style="fill:white"/>
+<text class="bold" x="750.0" y="152.0">Public SMS Example Explorer</text>
+<text class="label" x="750.0" y="182.0">Public research topic only</text>
+<rect class="box" x="45" y="240" width="410" height="65" rx="7" style="fill:white"/>
+<text class="bold" x="250.0" y="266.5">IndexedDB and localStorage</text>
+<text class="label" x="250.0" y="296.5">Quarantine, corrections and profile</text>
+<rect class="box" x="545" y="240" width="410" height="65" rx="7" style="fill:white"/>
+<text class="bold" x="750.0" y="266.5">Nginx frontend 8680</text>
+<text class="label" x="750.0" y="296.5">Only host-published service</text>
+<polyline class="edge" points="250,202 250,240"/>
+<polyline class="edge" points="750,202 750,240"/>
+<text class="note" x="250" y="326">Private text has no server path</text>
+<rect x="20" y="352" width="960" height="832" rx="10" fill="#fafbf8" stroke="#a6b09f"/>
+<text class="bold" x="250" y="382">Internal application services</text>
+<rect class="box" x="45" y="410" width="410" height="100" rx="7" style="fill:white"/>
+<text class="bold" x="250.0" y="440.5">Frozen public data</text>
+<text class="label" x="250.0" y="470.5">5,159 public records</text>
+<text class="label" x="250.0" y="497.5">3,095 training messages</text>
+<rect class="box" x="45" y="555" width="410" height="100" rx="7" style="fill:white"/>
+<text class="bold" x="250.0" y="585.5">Offline preparation</text>
+<text class="label" x="250.0" y="615.5">3,178 masked public chunks</text>
+<text class="label" x="250.0" y="642.5">Versioned chunks and manifest</text>
+<rect class="box" x="45" y="700" width="410" height="100" rx="7" style="fill:white"/>
+<text class="bold" x="250.0" y="730.5">Validate and load embeddings</text>
+<text class="label" x="250.0" y="760.5">Nomic document vectors (768)</text>
+<text class="label" x="250.0" y="787.5">Source keys and version hashes</text>
+<rect class="box" x="45" y="850" width="410" height="139" rx="7" style="fill:white"/>
+<text class="bold" x="250.0" y="886.5">PostgreSQL and pgvector</text>
+<text class="label" x="250.0" y="916.5">rag_chunk and rag_embedding</text>
+<text class="label" x="250.0" y="943.5">768 values; fresh-vector checks</text>
+<text class="label" x="250.0" y="970.5">Source view, registry and runs</text>
+<rect class="box" x="545" y="410" width="410" height="80" rx="7" style="fill:white"/>
+<text class="bold" x="750.0" y="444.0">FastAPI backend 8000</text>
+<text class="label" x="750.0" y="474.0">Validate scope and label filter</text>
+<rect class="box" x="545" y="535" width="410" height="80" rx="7" style="fill:white"/>
+<text class="bold" x="750.0" y="569.0">Ollama query embedding</text>
+<text class="label" x="750.0" y="599.0">Nomic text, 768 dimensions</text>
+<rect class="box" x="545" y="660" width="410" height="100" rx="7" style="fill:white"/>
+<text class="bold" x="750.0" y="690.5">Top 3 training messages</text>
+<text class="label" x="750.0" y="720.5">Cosine HNSW; unique messages</text>
+<text class="label" x="750.0" y="747.5">Release, freshness, label filters</text>
+<rect class="box" x="545" y="805" width="410" height="80" rx="7" style="fill:white"/>
+<text class="bold" x="750.0" y="839.0">Prompt augmentation</text>
+<text class="label" x="750.0" y="869.0">Zero-shot or few-shot + sources</text>
+<rect class="box" x="545" y="930" width="410" height="100" rx="7" style="fill:white"/>
+<text class="bold" x="750.0" y="960.5">Ollama generation</text>
+<text class="label" x="750.0" y="990.5">llama3.2:3b by default</text>
+<text class="label" x="750.0" y="1017.5">JSON schema and bounded output</text>
+<rect class="box" x="545" y="1075" width="410" height="80" rx="7" style="fill:white"/>
+<text class="bold" x="750.0" y="1109.0">Validate JSON and citations</text>
+<text class="label" x="750.0" y="1139.0">Source cards and cited summary</text>
+<polyline class="edge" points="250,510 250,555"/>
+<polyline class="edge" points="250,655 250,700"/>
+<polyline class="edge" points="250,800 250,850"/>
+<polyline class="edge" points="750,305 750,410"/>
+<polyline class="edge" points="750,490 750,535"/>
+<polyline class="edge" points="750,615 750,660"/>
+<polyline class="edge" points="750,760 750,805"/>
+<polyline class="edge" points="750,885 750,930"/>
+<polyline class="edge" points="750,1030 750,1075"/>
+<polyline class="edge" points="455,920 505,920 505,710 545,710"/>
+<polyline class="edge" points="955,1115 970,1115 970,158 955,158" stroke-dasharray="7 5"/>
+<text class="note" x="250" y="1030">Offline jobs do not receive private SMS.</text>
+<text class="note" x="250" y="1057">Source IDs retain original-row links.</text>
+<text class="note" x="250" y="1090">Human review checks claim support.</text>
+<text class="note" x="500" y="1220">Local process-pool checks are separate. Spark is optional.</text>
+<text class="note" x="500" y="1247">Spark cluster jobs and Docker stack are unverified here.</text>
+</svg>

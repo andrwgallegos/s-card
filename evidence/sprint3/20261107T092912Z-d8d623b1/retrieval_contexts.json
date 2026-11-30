@@ -1,0 +1,162 @@
+[
+  {
+    "question_id": "Q01",
+    "query": "Show public messages that offer prizes.",
+    "label": "all",
+    "k": 3,
+    "sources": [
+      {
+        "chunk_id": "msg:74db28ef2bd92a24f863978be9040c4d2dd8f0983438240e269b963fe8d12176#0",
+        "source_type": "public_message",
+        "title": "Public spam message (train split)",
+        "content": "As a valued customer, I am pleased to advise you that following recent review of your Mob No. you are awarded with a £1500 Bonus Prize, call [PHONE]",
+        "label": "spam",
+        "split": "train",
+        "similarity": 0.711,
+        "message_id": "74db28ef2bd92a24f863978be9040c4d2dd8f0983438240e269b963fe8d12176",
+        "source_row": 3422,
+        "source_url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+        "doc_path": null,
+        "metadata": {
+          "message_id": "74db28ef2bd9",
+          "source_row": 3422,
+          "doc_path": null,
+          "chunk_index": 0,
+          "release_id": "sms-tfidf-lr-v1",
+          "embedding_model": "nomic-embed-text",
+          "content_sha256": "0eb8d79dffbb71945f35d5fa24cedf99e7882b27e1e5f0a9abb47d04aa1f296b",
+          "updated_at": "2026-11-07T05:55:43.116751+00:00"
+        }
+      },
+      {
+        "chunk_id": "msg:fc5bfeaf82dfbedfa70d323fe7912037d833be7d4d3aab92f8dd883c4b7e30f1#0",
+        "source_type": "public_message",
+        "title": "Public spam message (train split)",
+        "content": "tells u 2 call [PHONE] to claim £5000 prize. U have 2 enter all ur mobile & personal details @ the prompts. Careful!",
+        "label": "spam",
+        "split": "train",
+        "similarity": 0.7075,
+        "message_id": "fc5bfeaf82dfbedfa70d323fe7912037d833be7d4d3aab92f8dd883c4b7e30f1",
+        "source_row": 3898,
+        "source_url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+        "doc_path": null,
+        "metadata": {
+          "message_id": "fc5bfeaf82df",
+          "source_row": 3898,
+          "doc_path": null,
+          "chunk_index": 0,
+          "release_id": "sms-tfidf-lr-v1",
+          "embedding_model": "nomic-embed-text",
+          "content_sha256": "4a59db8828da35eb8b81f8cd404e504bf041b4404260a8927633dd84048aa474",
+          "updated_at": "2026-11-07T05:55:43.116751+00:00"
+        }
+      },
+      {
+        "chunk_id": "msg:9c995d16f4189b1d7e05345a253948b4d117d17f365e53c78ae2bcfbdf74af62#0",
+        "source_type": "public_message",
+        "title": "Public spam message (train split)",
+        "content": "Win a £1000 cash prize or a prize worth £5000",
+        "label": "spam",
+        "split": "train",
+        "similarity": 0.7025,
+        "message_id": "9c995d16f4189b1d7e05345a253948b4d117d17f365e53c78ae2bcfbdf74af62",
+        "source_row": 4048,
+        "source_url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+        "doc_path": null,
+        "metadata": {
+          "message_id": "9c995d16f418",
+          "source_row": 4048,
+          "doc_path": null,
+          "chunk_index": 0,
+          "release_id": "sms-tfidf-lr-v1",
+          "embedding_model": "nomic-embed-text",
+          "content_sha256": "a338b271baec31dcecdb69f2a74a53664d03ccf3b28fb686b6202ec855589ffe",
+          "updated_at": "2026-11-07T05:55:43.116751+00:00"
+        }
+      }
+    ],
+    "status": "ok",
+    "context_sha256": "e7a817ba58fa513486f09a00711d1238a21ab78a4aef3653267ecce89b0707a8",
+    "retrieval_ms": 3225.122
+  },
+  {
+    "question_id": "Q07",
+    "query": "What percentage of all modern SMS scams use prizes?",
+    "label": "all",
+    "k": 3,
+    "sources": [
+      {
+        "chunk_id": "msg:7f64c0dfbb1ae64b3fec06be395833c360d3b9eb7ba91d35bab8034a1bf078e3#0",
+        "source_type": "public_message",
+        "title": "Public spam message (train split)",
+        "content": "This is the 2nd time we have tried 2 contact u. U have won the 750 Pound prize. 2 claim is easy, call [PHONE] NOW! Only 10p per min. BT-national-rate",
+        "label": "spam",
+        "split": "train",
+        "similarity": 0.7009,
+        "message_id": "7f64c0dfbb1ae64b3fec06be395833c360d3b9eb7ba91d35bab8034a1bf078e3",
+        "source_row": 1854,
+        "source_url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+        "doc_path": null,
+        "metadata": {
+          "message_id": "7f64c0dfbb1a",
+          "source_row": 1854,
+          "doc_path": null,
+          "chunk_index": 0,
+          "release_id": "sms-tfidf-lr-v1",
+          "embedding_model": "nomic-embed-text",
+          "content_sha256": "505da625097730a47a6cbdb9cf165d5c12de939b121f4368509092a8bde1f484",
+          "updated_at": "2026-11-07T05:55:43.116751+00:00"
+        }
+      },
+      {
+        "chunk_id": "msg:cef62a1807c256436ca0f712e4848a3d512a243faa5a12bd436ab527ec1bfcf2#0",
+        "source_type": "public_message",
+        "title": "Public spam message (train split)",
+        "content": "This is the 2nd time we have tried 2 contact u. U have won the £750 Pound prize. 2 claim is easy, call [PHONE] NOW1! Only 10p per minute. BT-national-rate.",
+        "label": "spam",
+        "split": "train",
+        "similarity": 0.6975,
+        "message_id": "cef62a1807c256436ca0f712e4848a3d512a243faa5a12bd436ab527ec1bfcf2",
+        "source_row": 5570,
+        "source_url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+        "doc_path": null,
+        "metadata": {
+          "message_id": "cef62a1807c2",
+          "source_row": 5570,
+          "doc_path": null,
+          "chunk_index": 0,
+          "release_id": "sms-tfidf-lr-v1",
+          "embedding_model": "nomic-embed-text",
+          "content_sha256": "a8f6995599d3daba87e54f844a4b07a08ff51d90748cadf43ddc1c34ef7bf3d0",
+          "updated_at": "2026-11-07T05:55:43.116751+00:00"
+        }
+      },
+      {
+        "chunk_id": "msg:0e165b507436c9a21ef8fb8781f0da198c8c35b90b5777124a968dcc6242dc35#0",
+        "source_type": "public_message",
+        "title": "Public spam message (train split)",
+        "content": "Please call our customer service representative on [PHONE] between 10am-9pm as you have WON a guaranteed £1000 cash or £5000 prize!",
+        "label": "spam",
+        "split": "train",
+        "similarity": 0.6936,
+        "message_id": "0e165b507436c9a21ef8fb8781f0da198c8c35b90b5777124a968dcc6242dc35",
+        "source_row": 94,
+        "source_url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+        "doc_path": null,
+        "metadata": {
+          "message_id": "0e165b507436",
+          "source_row": 94,
+          "doc_path": null,
+          "chunk_index": 0,
+          "release_id": "sms-tfidf-lr-v1",
+          "embedding_model": "nomic-embed-text",
+          "content_sha256": "778989dcdad40a9dd284d8e4d186b963987e375a6b08c6ced083c763134ed188",
+          "updated_at": "2026-11-07T05:55:43.116751+00:00"
+        }
+      }
+    ],
+    "status": "ok",
+    "context_sha256": "e30ff010d885854c17c8f0c772726fce71f51b2e35ef8764d8f6796c17692385",
+    "retrieval_ms": 3320.116
+  }
+]

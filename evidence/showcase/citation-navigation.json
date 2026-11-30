@@ -1,0 +1,46 @@
+{
+  "bundled": {
+    "retrieval": "bundled_bm25",
+    "model_status": "not_requested",
+    "returned": [
+      2549,
+      4087,
+      1689
+    ],
+    "selected": [
+      2549,
+      4087,
+      1689
+    ],
+    "latency_ms": {
+      "retrieval": 1,
+      "llm": 0,
+      "total": 1
+    },
+    "focus_to_source_and_back": true,
+    "new_query_clears_old_output": true,
+    "control_abstained": true,
+    "errors": []
+  },
+  "vector": {
+    "retrieval": "pgvector",
+    "model_status": "used",
+    "returned": [
+      3922,
+      4087,
+      402
+    ],
+    "selected": [
+      3922
+    ],
+    "latency_ms": {
+      "retrieval": 1907,
+      "llm": 20137,
+      "total": 22047
+    },
+    "focus_to_source_and_back": true,
+    "new_query_clears_old_output": true,
+    "control_abstained": true,
+    "errors": []
+  }
+}

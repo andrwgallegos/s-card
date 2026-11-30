@@ -1,0 +1,74 @@
+{
+  "execution": "two_local_process_pool_runs_compared",
+  "all_partition_data_byte_identical": true,
+  "counts_identical": true,
+  "canonical_all_sha256": "721f7e3f4a238797f7fd3337b11ff847fa6cdcfdcfd0e5b7c1fc132a08bce598",
+  "canonical_train_sha256": "c0461b4ec3b85d286db70f246f0021fd5272baa5bab39de72029cde5d9eaedd0",
+  "runs": [
+    {
+      "evidence": "local_run.json",
+      "observed_worker_pids": [
+        6,
+        9
+      ]
+    },
+    {
+      "evidence": "local_rerun.json",
+      "observed_worker_pids": [
+        7,
+        10
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "all/part-000.jsonl",
+      "byte_identical": true,
+      "sha256": "c51b9f645f89d56fcfdb44b6a9c412c95fad54ed3fb2123e2bc1114752352923",
+      "bytes": 374143
+    },
+    {
+      "path": "all/part-001.jsonl",
+      "byte_identical": true,
+      "sha256": "47d5840084a08b4627ab31d452c6d8f7cd59a38eb673aa2424ec64cb30a45937",
+      "bytes": 363873
+    },
+    {
+      "path": "all/part-002.jsonl",
+      "byte_identical": true,
+      "sha256": "22311da89c71b9b4d229e01e1be03c3ea8f646130c9a2b75753cdefe1590b7af",
+      "bytes": 356818
+    },
+    {
+      "path": "all/part-003.jsonl",
+      "byte_identical": true,
+      "sha256": "98930fa4aea4320f7ca80d6902d0b34048c5ea345631c41876da53a8e39f4531",
+      "bytes": 368586
+    },
+    {
+      "path": "train/part-000.jsonl",
+      "byte_identical": true,
+      "sha256": "37eb81699b4d47445d763440d1bf8f2bb405651b229ccfdbe290eb6ae2e99203",
+      "bytes": 225472
+    },
+    {
+      "path": "train/part-001.jsonl",
+      "byte_identical": true,
+      "sha256": "d80be27c351d30600d7aeaf31d565b2e78df1afcdef7fe10c6cadfb050ad475b",
+      "bytes": 220285
+    },
+    {
+      "path": "train/part-002.jsonl",
+      "byte_identical": true,
+      "sha256": "169b0045386707059e3fa9c90259f1aa7c52bd5035ddd82e4301ddca37adf7d8",
+      "bytes": 210444
+    },
+    {
+      "path": "train/part-003.jsonl",
+      "byte_identical": true,
+      "sha256": "3fce5f465a4555f5383049f1a148738a64c993659553571044e03850f9b7961a",
+      "bytes": 219834
+    }
+  ],
+  "note": "Run metadata includes real process ids and timings and is expected to differ; data bytes match."
+}

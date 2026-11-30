@@ -1,0 +1,126 @@
+{
+  "request": {
+    "question": "Show public messages that offer prizes.",
+    "k": 3,
+    "source": "public_message",
+    "label": "all",
+    "strategy": "few_shot",
+    "mode": "ask",
+    "use_retrieval": true
+  },
+  "http_status": 200,
+  "response": {
+    "mode": "ask",
+    "strategy": "few_shot",
+    "use_retrieval": true,
+    "k": 3,
+    "llm_model": "llama3.2:3b",
+    "embedding_model": "nomic-embed-text",
+    "response": {
+      "answer": "Two messages offer prizes: a \u00a31500 Bonus Prize and a \u00a35000 prize, as well as a \u00a31000 cash prize or a prize worth \u00a35000.",
+      "cited_sources": [
+        "msg:74db28ef2bd92a24f863978be9040c4d2dd8f0983438240e269b963fe8d12176#0",
+        "msg:fc5bfeaf82dfbedfa70d323fe7912037d833be7d4d3aab92f8dd883c4b7e30f1#0"
+      ],
+      "insufficient_context": false,
+      "confidence": "high"
+    },
+    "json_valid": true,
+    "first_pass_json_valid": true,
+    "first_pass_response_valid": true,
+    "first_pass_unsupported_citations": [],
+    "repair_attempted": false,
+    "final_json_valid": true,
+    "response_valid": true,
+    "generation_status": "ok",
+    "cited_ids": [
+      "msg:74db28ef2bd92a24f863978be9040c4d2dd8f0983438240e269b963fe8d12176#0",
+      "msg:fc5bfeaf82dfbedfa70d323fe7912037d833be7d4d3aab92f8dd883c4b7e30f1#0"
+    ],
+    "grounded": true,
+    "unsupported_citations": [],
+    "labels": null,
+    "sources": [
+      {
+        "chunk_id": "msg:74db28ef2bd92a24f863978be9040c4d2dd8f0983438240e269b963fe8d12176#0",
+        "source_type": "public_message",
+        "title": "Public spam message (train split)",
+        "label": "spam",
+        "split": "train",
+        "similarity": 0.711,
+        "content": "As a valued customer, I am pleased to advise you that following recent review of your Mob No. you are awarded with a \u00a31500 Bonus Prize, call [PHONE]",
+        "metadata": {
+          "message_id": "74db28ef2bd9",
+          "source_row": 3422,
+          "doc_path": null,
+          "chunk_index": 0,
+          "release_id": "sms-tfidf-lr-v1",
+          "embedding_model": "nomic-embed-text",
+          "content_sha256": "0eb8d79dffbb71945f35d5fa24cedf99e7882b27e1e5f0a9abb47d04aa1f296b",
+          "updated_at": "2026-11-07T05:55:43.116751+00:00"
+        },
+        "message_id": "74db28ef2bd92a24f863978be9040c4d2dd8f0983438240e269b963fe8d12176",
+        "source_row": 3422,
+        "source_url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+        "doc_path": null
+      },
+      {
+        "chunk_id": "msg:fc5bfeaf82dfbedfa70d323fe7912037d833be7d4d3aab92f8dd883c4b7e30f1#0",
+        "source_type": "public_message",
+        "title": "Public spam message (train split)",
+        "label": "spam",
+        "split": "train",
+        "similarity": 0.7075,
+        "content": "tells u 2 call [PHONE] to claim \u00a35000 prize. U have 2 enter all ur mobile & personal details @ the prompts. Careful!",
+        "metadata": {
+          "message_id": "fc5bfeaf82df",
+          "source_row": 3898,
+          "doc_path": null,
+          "chunk_index": 0,
+          "release_id": "sms-tfidf-lr-v1",
+          "embedding_model": "nomic-embed-text",
+          "content_sha256": "4a59db8828da35eb8b81f8cd404e504bf041b4404260a8927633dd84048aa474",
+          "updated_at": "2026-11-07T05:55:43.116751+00:00"
+        },
+        "message_id": "fc5bfeaf82dfbedfa70d323fe7912037d833be7d4d3aab92f8dd883c4b7e30f1",
+        "source_row": 3898,
+        "source_url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+        "doc_path": null
+      },
+      {
+        "chunk_id": "msg:9c995d16f4189b1d7e05345a253948b4d117d17f365e53c78ae2bcfbdf74af62#0",
+        "source_type": "public_message",
+        "title": "Public spam message (train split)",
+        "label": "spam",
+        "split": "train",
+        "similarity": 0.7025,
+        "content": "Win a \u00a31000 cash prize or a prize worth \u00a35000",
+        "metadata": {
+          "message_id": "9c995d16f418",
+          "source_row": 4048,
+          "doc_path": null,
+          "chunk_index": 0,
+          "release_id": "sms-tfidf-lr-v1",
+          "embedding_model": "nomic-embed-text",
+          "content_sha256": "a338b271baec31dcecdb69f2a74a53664d03ccf3b28fb686b6202ec855589ffe",
+          "updated_at": "2026-11-07T05:55:43.116751+00:00"
+        },
+        "message_id": "9c995d16f4189b1d7e05345a253948b4d117d17f365e53c78ae2bcfbdf74af62",
+        "source_row": 4048,
+        "source_url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+        "doc_path": null
+      }
+    ],
+    "latency_ms": {
+      "retrieval": 2403,
+      "llm": 63110,
+      "total": 65721
+    },
+    "tokens": {
+      "prompt": 491,
+      "output": 68
+    },
+    "answer_has_text": true
+  },
+  "client_elapsed_ms": 65985
+}

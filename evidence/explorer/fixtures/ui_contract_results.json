@@ -1,0 +1,30 @@
+{
+  "scope": "Real Chromium and bundled frontend/model; Explorer API requests were intercepted with synthetic fixtures.",
+  "live_retrieval_tested": false,
+  "live_model_tested": false,
+  "browser_version": "134.0.6998.35",
+  "playwright_version": "1.51.1",
+  "passed": 17,
+  "checks": [
+    "Existing private classification remains local",
+    "Explorer opens without copying or submitting private editor text",
+    "Example topic fills the public query without automatic submission",
+    "Pending search exposes a busy state and disables duplicate submission",
+    "Three result cards show dataset labels and source references alongside a validated summary",
+    "Keyboard citation activation highlights and focuses the cited card",
+    "Untrusted markup stays inert and direct contact details are masked in result cards",
+    "Label and prompting controls pass the chosen values through both requests",
+    "Public card rendering excludes held-out records and project-document sources",
+    "No-result response displays an empty state and skips generation",
+    "Model HTTP 503 preserves retrieved cards and reports unavailable generation",
+    "Model HTTP 504 preserves cards and identifies a generation timeout",
+    "A structurally valid response marked invalid by the backend is withheld",
+    "Invalid model output and unknown citations are withheld while cards remain usable",
+    "Search HTTP 503 clears stale results and reports controlled failure",
+    "Explorer fits a 390 pixel mobile viewport without horizontal overflow",
+    "No private sentinel leaves the browser and no page JavaScript errors occur"
+  ],
+  "page_errors": [],
+  "private_sentinel_in_network": false,
+  "screenshot_scope": "Visible evidence label identifies mocked API responses. Fixture API latency values are not performance measurements."
+}

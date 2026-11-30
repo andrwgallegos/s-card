@@ -1,0 +1,23 @@
+flowchart TD
+  subgraph browser["Browser"]
+    checker["Private SMS checker"] --> local["IndexedDB and localStorage"]
+    explorer["Public SMS Example Explorer"]
+  end
+  explorer -->|"Public topic through /api"| nginx["Nginx frontend 8680"]
+  nginx --> api["FastAPI backend 8000"]
+  subgraph online["Public retrieval and generation"]
+    api --> query["Nomic query embedding 768"]
+    query --> retriever["Cosine retrieval of 3 distinct training messages"]
+    retriever --> prompt["Zero-shot or few-shot prompt with sources"]
+    prompt --> llm["Ollama Llama 3.2 3B by default"]
+    llm --> validation["JSON and citation checks"]
+  end
+  validation -->|"Source cards and cited summary"| explorer
+  subgraph offline["Offline preparation and storage"]
+    frozen["Frozen CSV and manifest"] --> train["Select 3095 training messages"]
+    train --> chunks["3178 masked chunks and versioned manifest"]
+    chunks --> embed["Nomic document embeddings and validated load"]
+    embed --> pg["PostgreSQL pgvector rag_chunk and rag_embedding"]
+  end
+  pg -->|"Fresh vectors and source metadata"| retriever
+  chunks -.-> optional["Separate offline processing Spark configured and cluster jobs unverified"]

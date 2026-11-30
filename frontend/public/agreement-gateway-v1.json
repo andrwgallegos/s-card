@@ -1,0 +1,23 @@
+{
+  "rule": "agreement-v1",
+  "sample_n": 1024,
+  "source_sha256": "d125c394af792faeb2b71b3f7100cad3b4cece02aff78cb4ec1fb9e7db90f230",
+  "sample_ids_sha256": "eca76cf014ba4687438a5856f0698e1d8ce08503054bc1b5ea93e8fbd631f9bb",
+  "observed_years_utc": [
+    2022,
+    2023
+  ],
+  "scope": "Known phishing messages from public gateways. This sample has no legitimate messages; counts cannot establish precision, false-alarm rate or ordinary inbox prevalence.",
+  "profiles": {
+    "protect": {
+      "spam": 525,
+      "ham": 69,
+      "review": 430
+    },
+    "catch": {
+      "spam": 918,
+      "ham": 48,
+      "review": 58
+    }
+  }
+}

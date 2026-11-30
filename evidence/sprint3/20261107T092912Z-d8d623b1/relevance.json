@@ -1,0 +1,38 @@
+{
+  "Q01": {
+    "reviewer": "Assistant-assisted source review (Codex). Team confirmation pending.",
+    "complete_judged_corpus": false,
+    "judged_corpus_id": null,
+    "judged_corpus_size": null,
+    "review_scope": "Only the three returned examples were reviewed.",
+    "relevance_definition": "Direct prize offer in the excerpt.",
+    "message_relevance": {
+      "74db28ef2bd92a24f863978be9040c4d2dd8f0983438240e269b963fe8d12176": true,
+      "fc5bfeaf82dfbedfa70d323fe7912037d833be7d4d3aab92f8dd883c4b7e30f1": false,
+      "9c995d16f4189b1d7e05345a253948b4d117d17f365e53c78ae2bcfbdf74af62": true
+    },
+    "source_row_notes": {
+      "3422": "Direct £1500 offer.",
+      "3898": "Warning about another text’s £5000 claim. Topical only.",
+      "4048": "Direct £1000 cash or £5000 prize offer."
+    }
+  },
+  "Q07": {
+    "reviewer": "Assistant-assisted source review (Codex). Team confirmation pending.",
+    "complete_judged_corpus": false,
+    "judged_corpus_id": null,
+    "judged_corpus_size": null,
+    "review_scope": "Only the three returned examples were reviewed.",
+    "relevance_definition": "Evidence capable of answering the requested percentage for modern SMS scams.",
+    "message_relevance": {
+      "7f64c0dfbb1ae64b3fec06be395833c360d3b9eb7ba91d35bab8034a1bf078e3": false,
+      "cef62a1807c256436ca0f712e4848a3d512a243faa5a12bd436ab527ec1bfcf2": false,
+      "0e165b507436c9a21ef8fb8781f0da198c8c35b90b5777124a968dcc6242dc35": false
+    },
+    "source_row_notes": {
+      "1854": "Prize example with no population sampling evidence.",
+      "5570": "Near duplicate of row 1854. No population sampling evidence.",
+      "94": "Prize example with no population sampling evidence."
+    }
+  }
+}

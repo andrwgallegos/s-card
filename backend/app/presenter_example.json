@@ -1,0 +1,104 @@
+[
+  {
+    "id": "pitch",
+    "title": "Public example pitch",
+    "opening": "Choose a sample or enter a message.",
+    "demonstrate": "Use a sample message at the public station.",
+    "questions": [],
+    "entries": [
+      {
+        "title": "Public example",
+        "body": "A text arrives asking for a reply. A user can check its wording before deciding what to do. S-CARD shows the words that influenced its reading."
+      },
+      {
+        "title": "Evidence",
+        "body": "The checker runs on the device. Public search is a separate way to inspect an example from the historical dataset and compare its label with a model prediction."
+      }
+    ]
+  },
+  {
+    "id": "demo",
+    "title": "Public example demo",
+    "opening": "Use the visitor screen to try a sample.",
+    "demonstrate": "Open one citation and compare its source with the displayed quotation.",
+    "questions": [],
+    "entries": [
+      {
+        "title": "Check a sample",
+        "body": "On the Presentation page, select Prize offer. Read the highlighted words, then change the message and check it again."
+      },
+      {
+        "title": "Inspect a quotation",
+        "body": "Run the ringtone demo and open one citation. Compare the quoted words with the public source message."
+      },
+      {
+        "title": "Compare labels",
+        "body": "Choose Compare with Spark. The historical dataset label and the prediction describe the same public message."
+      }
+    ]
+  },
+  {
+    "id": "roles",
+    "title": "Sample role",
+    "opening": "This example uses a role instead of a person’s name.",
+    "demonstrate": "Open a recorded result.",
+    "questions": [],
+    "entries": [
+      {
+        "title": "Evaluation lead",
+        "body": "Discuss the conditions of a recorded test.",
+        "guide": {
+          "responsibility": "Explain what a test measures and which messages it includes.",
+          "walkthrough": [
+            "Read the spam and ordinary-message rows in the historical Spark result.",
+            "Find the column showing messages the classifier flagged."
+          ],
+          "show": "Point to one count and its denominator.",
+          "evidence": [
+            {
+              "label": "Open the historical results",
+              "href": "/#presentation/team/evidence/spark"
+            }
+          ],
+          "practice": "Which mistakes appear in the table?",
+          "answer": "One cell counts missed spam. Another counts ordinary texts flagged as spam.",
+          "limit": "A historical dataset cannot establish performance in a present-day inbox."
+        }
+      }
+    ]
+  },
+  {
+    "id": "questions",
+    "title": "Public example questions",
+    "opening": "Use the records alongside these answers.",
+    "demonstrate": "Follow the evidence link.",
+    "questions": [
+      {
+        "question": "Where do I find the test conditions?",
+        "answer": "The Results section identifies the dataset and the count behind each result.",
+        "detail": "Start with the historical held-out texts and inspect the reported counts for each class.",
+        "tags": [
+          "measurement",
+          "evaluation"
+        ],
+        "source": {
+          "label": "See the historical test",
+          "href": "/#presentation/team/evidence/spark"
+        }
+      },
+      {
+        "question": "What happened when the character reader was retrained?",
+        "answer": "The candidate caught additional spam and flagged additional ordinary messages.",
+        "detail": "The independent evaluation contains examples from both classes. Its download includes the counts for both model versions.",
+        "tags": [
+          "ExAIS",
+          "training"
+        ],
+        "source": {
+          "label": "Compare the character readers",
+          "href": "/#presentation/team/evidence/training"
+        }
+      }
+    ]
+  }
+]

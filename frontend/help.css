@@ -1,0 +1,43 @@
+.masthead .header-help {
+  align-self:center;margin-left:auto;min-height:2.75rem;padding:.35rem .8rem;
+  background:transparent;border:1px solid #798f90;border-radius:.35rem;color:#fffefa;
+  font-size:1rem;font-weight:550;
+}
+.masthead .header-help:hover {background:#28444c;border-color:#bbc9bf}
+#help-dialog {
+  width:min(34rem,calc(100% - 2rem));max-width:34rem;max-height:80dvh;overflow:auto;
+  overscroll-behavior:contain;padding:clamp(1rem,3.5vw,1.65rem);
+}
+#help-dialog .help-heading {
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding-bottom:.8rem;margin-bottom:1.15rem;border-bottom:1px solid var(--rule);
+}
+#help-dialog .help-heading form {margin:0}
+#help-dialog .help-search-row {display:flex;align-items:center;gap:.65rem;margin:.3rem 0 1.1rem}
+#help-search {min-width:0;flex:1;min-height:2.8rem;background:#fff}
+#help-topics details {margin:0;padding:0;border-top:1px solid var(--rule)}
+#help-topics details:last-child {border-bottom:1px solid var(--rule)}
+#help-topics summary {width:100%;padding:.8rem .3rem;font-size:1rem;line-height:1.4}
+#help-topics details[open] summary {color:var(--teal)}
+#help-topics details p {padding-inline:.35rem;margin:0 0 .9rem;font-size:1rem}
+#help-dialog kbd {
+  display:inline-block;padding:0 .3rem;border:1px solid var(--rule);border-bottom-width:2px;
+  border-radius:.25rem;font:550 .92em/1.45 var(--sans);background:var(--paper);
+}
+#help-empty {padding:.8rem .9rem;background:var(--paper);border-left:3px solid var(--teal)}
+
+@media (max-width:45rem) {
+  .masthead .header-help {min-height:2.75rem;min-width:2.75rem;padding:.35rem .7rem}
+}
+@media (max-width:36rem) {
+  #help-dialog {
+    width:calc(100% - 1.25rem);max-width:calc(100% - 1.25rem);max-height:calc(100dvh - 1.25rem);
+    padding:1.25rem min(5vw,1.35rem);
+  }
+  #help-dialog .help-heading {gap:.85rem;margin-bottom:1.15rem;flex-wrap:wrap}
+  #help-topics summary {line-height:1.5;padding:1rem .15rem}
+  #help-topics details p {line-height:1.62;padding-inline:.15rem;margin-bottom:1.15rem}
+  #help-dialog .help-search-row {flex-wrap:wrap}
+  #help-search {flex:1 1 12rem}
+  #clear-dialog .actions {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr))}
+}

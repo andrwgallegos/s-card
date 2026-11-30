@@ -1,0 +1,8 @@
+erDiagram
+    DATASET_SOURCE ||--o{ PUBLIC_MESSAGE : supplies
+    DATASET_SOURCE ||--o{ MODEL_RELEASE : trains
+    PUBLIC_MESSAGE ||--|| SPLIT_ASSIGNMENT : assigns
+    MODEL_RELEASE ||--o{ EVALUATION_RUN : evaluates
+    EVALUATION_PROFILE ||--o{ EVALUATION_RUN : configures
+    EVALUATION_RUN ||--o{ PUBLIC_PREDICTION : contains
+    SPLIT_ASSIGNMENT ||--o{ PUBLIC_PREDICTION : constrains

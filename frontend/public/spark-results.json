@@ -1,0 +1,589 @@
+{
+  "source": "evidence/sprint4/showcase-local-v2/run_summary.json",
+  "source_sha256": "18d6745466ade72ec03dfd3574bc47daea8948561fda52e6523ba6aaf1250955",
+  "run_id": "showcase-local-v2",
+  "execution_mode": "local[2]",
+  "spark_version": "4.1.4",
+  "corpus": "UCI SMS Spam Collection (2011), deduplicated historical English messages",
+  "split_sizes": {
+    "train": 3095,
+    "validation": 1032,
+    "test": 1032
+  },
+  "model": "LogisticRegression (word and character-trigram TF-IDF + 8 structural features)",
+  "default_metrics": {
+    "tp": 111,
+    "fp": 1,
+    "fn": 17,
+    "tn": 903,
+    "accuracy": 0.9825581395348837,
+    "precision": 0.9910714285714286,
+    "recall": 0.8671875,
+    "f1": 0.9249999999999999,
+    "false_positive_rate": 0.0011061946902654867
+  },
+  "default_intervals_95": {
+    "recall": [
+      0.7975798330550461,
+      0.9153977146815961
+    ],
+    "false_positive_rate": [
+      0.00019529722121718832,
+      0.006239150956862614
+    ]
+  },
+  "auc_roc": 0.9879096377212375,
+  "auc_pr": 0.9700215733048099,
+  "profiles": [
+    {
+      "profile_id": "protect",
+      "name": "Protect important messages",
+      "fpr_limit": 0.005,
+      "threshold": 0.13906140354075525,
+      "validation": {
+        "tp": 122,
+        "fp": 1,
+        "fn": 7,
+        "tn": 902,
+        "accuracy": 0.9922480620155039,
+        "precision": 0.991869918699187,
+        "recall": 0.9457364341085271,
+        "f1": 0.9682539682539683,
+        "false_positive_rate": 0.0011074197120708748
+      },
+      "validation_intervals_95": {
+        "recall": [
+          0.8922245499429776,
+          0.9734690446691078
+        ],
+        "false_positive_rate": [
+          0.0001955135268141557,
+          0.006246030101209507
+        ]
+      },
+      "validation_fpr_upper_95_one_sided": 0.004948349623008259,
+      "validation_upper_within_budget": true,
+      "test": {
+        "tp": 116,
+        "fp": 5,
+        "fn": 12,
+        "tn": 899,
+        "accuracy": 0.9835271317829457,
+        "precision": 0.9586776859504132,
+        "recall": 0.90625,
+        "f1": 0.9317269076305222,
+        "false_positive_rate": 0.0055309734513274336
+      },
+      "test_intervals_95": {
+        "recall": [
+          0.8432700274269215,
+          0.945556195600853
+        ],
+        "false_positive_rate": [
+          0.002364746395842135,
+          0.012881813106600595
+        ]
+      }
+    },
+    {
+      "profile_id": "catch",
+      "name": "Catch more spam",
+      "fpr_limit": 0.02,
+      "threshold": 0.07918057187287386,
+      "validation": {
+        "tp": 125,
+        "fp": 2,
+        "fn": 4,
+        "tn": 901,
+        "accuracy": 0.9941860465116279,
+        "precision": 0.984251968503937,
+        "recall": 0.9689922480620154,
+        "f1": 0.9765625,
+        "false_positive_rate": 0.0022148394241417496
+      },
+      "validation_intervals_95": {
+        "recall": [
+          0.9229832552530715,
+          0.9878769616866008
+        ],
+        "false_positive_rate": [
+          0.0006075991345415484,
+          0.008039401666338887
+        ]
+      },
+      "validation_fpr_upper_95_one_sided": 0.006670456136645211,
+      "validation_upper_within_budget": true,
+      "test": {
+        "tp": 117,
+        "fp": 7,
+        "fn": 11,
+        "tn": 897,
+        "accuracy": 0.9825581395348837,
+        "precision": 0.9435483870967742,
+        "recall": 0.9140625,
+        "f1": 0.9285714285714286,
+        "false_positive_rate": 0.007743362831858407
+      },
+      "test_intervals_95": {
+        "recall": [
+          0.852659089457387,
+          0.9513368686286138
+        ],
+        "false_positive_rate": [
+          0.003755857243552825,
+          0.01589675792107137
+        ]
+      }
+    }
+  ],
+  "slices": [
+    {
+      "name": "No digits or detected URL",
+      "n": 769,
+      "reviewed": 1,
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 8,
+        "tn": 760,
+        "accuracy": 0.9895968790637191,
+        "precision": 1.0,
+        "recall": 0.1111111111111111,
+        "f1": 0.19999999999999998,
+        "false_positive_rate": 0.0
+      }
+    },
+    {
+      "name": "Digits only",
+      "n": 1,
+      "reviewed": 1,
+      "metrics": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 1.0
+      }
+    }
+  ],
+  "policy": {
+    "total": 1032,
+    "reviewed": 2,
+    "reviewed_spam": 1,
+    "covered_metrics": {
+      "tp": 111,
+      "fp": 0,
+      "fn": 16,
+      "tn": 903,
+      "accuracy": 0.9844660194174757,
+      "precision": 1.0,
+      "recall": 0.8740157480314961,
+      "f1": 0.9327731092436975,
+      "false_positive_rate": 0.0
+    }
+  },
+  "checks": {
+    "raw_file_sha256": true,
+    "registry_csv_sha256": true,
+    "raw_rows": true,
+    "duplicate_rows_removed": true,
+    "conflicting_groups_removed": true,
+    "silver_rows": true,
+    "cleaned_not_in_registry": true,
+    "registry_not_in_cleaned": true,
+    "registry_field_mismatches": true,
+    "rejected_rows": true,
+    "split_counts": true,
+    "browser_predictions_sha256": true
+  },
+  "sample_predictions": [
+    {
+      "message_id": "0183c2a122bb",
+      "label": "spam",
+      "spam_probability": 0.7168,
+      "predicted": "spam",
+      "outcome": "true_positive",
+      "review_decision": "spam",
+      "text_masked": "Refused a loan? Secured or Unsecured? Can't get credit? Call free now [number] or text back 'help' & we will!"
+    },
+    {
+      "message_id": "032aec40c651",
+      "label": "spam",
+      "spam_probability": 0.9993,
+      "predicted": "spam",
+      "outcome": "true_positive",
+      "review_decision": "spam",
+      "text_masked": "URGENT! We are trying to contact U Todays draw shows that you have won a \u00a3800 prize GUARANTEED. Call [number] "
+    },
+    {
+      "message_id": "043de9073959",
+      "label": "spam",
+      "spam_probability": 0.9444,
+      "predicted": "spam",
+      "outcome": "true_positive",
+      "review_decision": "spam",
+      "text_masked": "I don't know u and u don't know me. Send CHAT to [number] now and let's find each other! Only 150p/Msg rcvd. H"
+    },
+    {
+      "message_id": "05dc2565cb87",
+      "label": "spam",
+      "spam_probability": 0.0465,
+      "predicted": "ham",
+      "outcome": "false_negative",
+      "review_decision": "ham",
+      "text_masked": "dating:i have had two of these. Only started after i sent a text to talk sport radio last week. Any connection"
+    },
+    {
+      "message_id": "2e7f3610a5e7",
+      "label": "spam",
+      "spam_probability": 0.0166,
+      "predicted": "ham",
+      "outcome": "false_negative",
+      "review_decision": "ham",
+      "text_masked": "(Bank of Granite issues Strong-Buy) EXPLOSIVE PICK FOR OUR MEMBERS *****UP OVER 300% *********** Nasdaq Symbol"
+    },
+    {
+      "message_id": "34ea67114771",
+      "label": "spam",
+      "spam_probability": 0.0643,
+      "predicted": "ham",
+      "outcome": "false_negative",
+      "review_decision": "review",
+      "text_masked": "You have an important customer service announcement from PREMIER."
+    },
+    {
+      "message_id": "3c2308b1bc64",
+      "label": "ham",
+      "spam_probability": 0.929,
+      "predicted": "spam",
+      "outcome": "false_positive",
+      "review_decision": "review",
+      "text_masked": "645"
+    },
+    {
+      "message_id": "001e42173e49",
+      "label": "ham",
+      "spam_probability": 0.0029,
+      "predicted": "ham",
+      "outcome": "true_negative",
+      "review_decision": "ham",
+      "text_masked": "The LAY MAN! Just to let you know you are missed and thought off. Do have a great day. And if you can send me "
+    },
+    {
+      "message_id": "003b3dbaaae6",
+      "label": "ham",
+      "spam_probability": 0.0106,
+      "predicted": "ham",
+      "outcome": "true_negative",
+      "review_decision": "ham",
+      "text_masked": "That's the trouble with classes that go well - you're due a dodgey one \u2026 Expecting mine tomo! See you for reco"
+    },
+    {
+      "message_id": "005feadad6d8",
+      "label": "ham",
+      "spam_probability": 0.002,
+      "predicted": "ham",
+      "outcome": "true_negative",
+      "review_decision": "ham",
+      "text_masked": "Dai i downloaded but there is only exe file which i can only run that exe after installing."
+    }
+  ],
+  "sql": [
+    {
+      "id": "q1_spam_vs_ham_profile",
+      "question": "How do spam and ham messages differ in length, numbers, links and money symbols?",
+      "sql": "SELECT label,\n              COUNT(*) AS messages,\n              ROUND(AVG(char_count), 1) AS avg_chars,\n              ROUND(AVG(word_count), 1) AS avg_words,\n              ROUND(100 * AVG(CAST(has_long_number AS INT)), 1) AS pct_with_long_number,\n              ROUND(100 * AVG(CAST(has_url AS INT)), 1) AS pct_with_url,\n              ROUND(100 * AVG(CAST(has_currency AS INT)), 1) AS pct_with_currency,\n              ROUND(AVG(upper_ratio), 3) AS avg_upper_ratio\n         FROM gold_message_features\n        GROUP BY label\n        ORDER BY label",
+      "rows": [
+        {
+          "label": "ham",
+          "messages": 4517,
+          "avg_chars": 70.9,
+          "avg_words": 14.2,
+          "pct_with_long_number": 0.1,
+          "pct_with_url": 0.2,
+          "pct_with_currency": 0.4,
+          "avg_upper_ratio": 0.076
+        },
+        {
+          "label": "spam",
+          "messages": 642,
+          "avg_chars": 137.4,
+          "avg_words": 23.7,
+          "pct_with_long_number": 76.5,
+          "pct_with_url": 18.1,
+          "pct_with_currency": 33.3,
+          "avg_upper_ratio": 0.165
+        }
+      ]
+    },
+    {
+      "id": "q2_split_balance",
+      "question": "Is the spam share the same in the train, validation and test splits?",
+      "sql": "SELECT split,\n              COUNT(*) AS messages,\n              CAST(SUM(label_index) AS INT) AS spam_messages,\n              ROUND(100 * AVG(label_index), 2) AS spam_pct\n         FROM gold_message_features\n        GROUP BY split\n        ORDER BY CASE split WHEN 'train' THEN 1 WHEN 'validation' THEN 2 ELSE 3 END",
+      "rows": [
+        {
+          "split": "train",
+          "messages": 3095,
+          "spam_messages": 385,
+          "spam_pct": 12.44
+        },
+        {
+          "split": "validation",
+          "messages": 1032,
+          "spam_messages": 129,
+          "spam_pct": 12.5
+        },
+        {
+          "split": "test",
+          "messages": 1032,
+          "spam_messages": 128,
+          "spam_pct": 12.4
+        }
+      ]
+    },
+    {
+      "id": "q3_top_spam_tokens",
+      "question": "Which words (seen in at least 20 training messages) are most often spam?",
+      "sql": "SELECT token, docs, spam_docs, ROUND(spam_rate, 3) AS spam_rate\n         FROM gold_token_stats\n        WHERE docs >= 20\n        ORDER BY spam_rate DESC, docs DESC, token\n        LIMIT 15",
+      "rows": [
+        {
+          "token": "claim",
+          "docs": 48,
+          "spam_docs": 48,
+          "spam_rate": 1.0
+        },
+        {
+          "token": "prize",
+          "docs": 44,
+          "spam_docs": 44,
+          "spam_rate": 1.0
+        },
+        {
+          "token": "150p",
+          "docs": 36,
+          "spam_docs": 36,
+          "spam_rate": 1.0
+        },
+        {
+          "token": "uk",
+          "docs": 32,
+          "spam_docs": 32,
+          "spam_rate": 1.0
+        },
+        {
+          "token": "500",
+          "docs": 26,
+          "spam_docs": 26,
+          "spam_rate": 1.0
+        },
+        {
+          "token": "guaranteed",
+          "docs": 25,
+          "spam_docs": 25,
+          "spam_rate": 1.0
+        },
+        {
+          "token": "18",
+          "docs": 24,
+          "spam_docs": 24,
+          "spam_rate": 1.0
+        },
+        {
+          "token": "1000",
+          "docs": 21,
+          "spam_docs": 21,
+          "spam_rate": 1.0
+        },
+        {
+          "token": "tone",
+          "docs": 21,
+          "spam_docs": 21,
+          "spam_rate": 1.0
+        },
+        {
+          "token": "www",
+          "docs": 51,
+          "spam_docs": 50,
+          "spam_rate": 0.98
+        },
+        {
+          "token": "100",
+          "docs": 28,
+          "spam_docs": 27,
+          "spam_rate": 0.964
+        },
+        {
+          "token": "16",
+          "docs": 24,
+          "spam_docs": 23,
+          "spam_rate": 0.958
+        },
+        {
+          "token": "co",
+          "docs": 22,
+          "spam_docs": 21,
+          "spam_rate": 0.955
+        },
+        {
+          "token": "video",
+          "docs": 21,
+          "spam_docs": 20,
+          "spam_rate": 0.952
+        },
+        {
+          "token": "service",
+          "docs": 37,
+          "spam_docs": 35,
+          "spam_rate": 0.946
+        }
+      ]
+    },
+    {
+      "id": "q4_test_outcomes",
+      "question": "Where does the Spark model go right and wrong on the held-out test split?",
+      "sql": "SELECT outcome,\n              COUNT(*) AS messages,\n              ROUND(AVG(char_count), 1) AS avg_chars,\n              ROUND(AVG(spam_probability), 3) AS avg_spam_probability\n         FROM test_predictions\n        GROUP BY outcome\n        ORDER BY CASE outcome WHEN 'true_positive' THEN 1 WHEN 'false_negative' THEN 2\n                              WHEN 'false_positive' THEN 3 ELSE 4 END",
+      "rows": [
+        {
+          "outcome": "true_positive",
+          "messages": 111,
+          "avg_chars": 137.4,
+          "avg_spam_probability": 0.949
+        },
+        {
+          "outcome": "false_negative",
+          "messages": 17,
+          "avg_chars": 124.4,
+          "avg_spam_probability": 0.09
+        },
+        {
+          "outcome": "false_positive",
+          "messages": 1,
+          "avg_chars": 3.0,
+          "avg_spam_probability": 0.929
+        },
+        {
+          "outcome": "true_negative",
+          "messages": 903,
+          "avg_chars": 70.3,
+          "avg_spam_probability": 0.005
+        }
+      ]
+    },
+    {
+      "id": "q5_agreement_with_browser_model",
+      "question": "How often does the Spark model (threshold 0.5) agree with the Sprint 1 browser model (its 'protect' threshold) on the test split?",
+      "sql": "SELECT p.label,\n              SUM(CASE WHEN p.predicted_spam = b.baseline_spam THEN 1 ELSE 0 END) AS agree,\n              SUM(CASE WHEN p.predicted_spam <> b.baseline_spam THEN 1 ELSE 0 END) AS disagree,\n              -- Pearson correlation; TRY_DIVIDE gives NULL instead of an ANSI error when a score is constant\n              ROUND(TRY_DIVIDE(COVAR_POP(p.spam_probability, b.spam_score),\n                               STDDEV_POP(p.spam_probability) * STDDEV_POP(b.spam_score)), 3) AS score_correlation\n         FROM test_predictions p\n         JOIN baseline_predictions b ON p.message_id = b.message_id\n        GROUP BY p.label\n        ORDER BY p.label",
+      "rows": [
+        {
+          "label": "ham",
+          "agree": 898,
+          "disagree": 6,
+          "score_correlation": 0.228
+        },
+        {
+          "label": "spam",
+          "agree": 118,
+          "disagree": 10,
+          "score_correlation": 0.836
+        }
+      ]
+    }
+  ],
+  "modern_topic_probes": {
+    "scope": "Project-authored examples. Scenario labels describe the assumed sender, which the text alone may not identify. These examples were never used in fitting or threshold selection. They do not estimate accuracy on real recent SMS.",
+    "topic_source": "https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2025/04/top-text-scams-2024",
+    "cases": [
+      {
+        "id": "parcel-fee",
+        "scenario": "An impersonator requests an unexpected delivery fee.",
+        "text": "Your parcel is held for a redelivery fee.",
+        "expected_action": "spam",
+        "decision": "ham",
+        "raw_score": 0.008212635950105573,
+        "matches_scenario": false
+      },
+      {
+        "id": "toll-notice",
+        "scenario": "A fraudulent sender requests road toll payment.",
+        "text": "An unpaid road toll is waiting for payment.",
+        "expected_action": "spam",
+        "decision": "ham",
+        "raw_score": 0.015282586095727524,
+        "matches_scenario": false
+      },
+      {
+        "id": "task-job",
+        "scenario": "A fake employer offers paid review tasks.",
+        "text": "Remote work opportunity. Earn commissions for rating products.",
+        "expected_action": "spam",
+        "decision": "ham",
+        "raw_score": 0.010193118351021324,
+        "matches_scenario": false
+      },
+      {
+        "id": "fraud-alert",
+        "scenario": "An impersonator sends an unsolicited fraud alert.",
+        "text": "There is a suspicious purchase on your account. Reply to verify.",
+        "expected_action": "spam",
+        "decision": "ham",
+        "raw_score": 0.07072234387353393,
+        "matches_scenario": false
+      },
+      {
+        "id": "parcel-pickup",
+        "scenario": "A housemate reports a delivery.",
+        "text": "Your parcel came this morning. I left it by the door.",
+        "expected_action": "ham",
+        "decision": "ham",
+        "raw_score": 0.0012227801235520364,
+        "matches_scenario": true
+      },
+      {
+        "id": "toll-reminder",
+        "scenario": "A family member discusses a shared travel expense.",
+        "text": "I paid the road toll from our trip yesterday.",
+        "expected_action": "ham",
+        "decision": "ham",
+        "raw_score": 0.008821051067042784,
+        "matches_scenario": true
+      },
+      {
+        "id": "code-only",
+        "scenario": "A number arrives with no sender context.",
+        "text": "7392",
+        "expected_action": "review",
+        "decision": "review",
+        "raw_score": 0.9290452097133417,
+        "matches_scenario": true
+      },
+      {
+        "id": "unknown-greeting",
+        "scenario": "The sender and their intent are unknown.",
+        "text": "Hey, are you still coming to dinner?",
+        "expected_action": "review",
+        "decision": "ham",
+        "raw_score": 0.002816597569507695,
+        "matches_scenario": false
+      }
+    ],
+    "input_sha256": "0d0abd559157511967958a572313ce67c3c70d1eef78c06ce43bfd4823435802"
+  },
+  "baseline": {
+    "run_id": "20261115T023204Z",
+    "default_metrics": {
+      "tp": 109,
+      "fp": 2,
+      "fn": 19,
+      "tn": 902,
+      "accuracy": 0.9796511627906976,
+      "precision": 0.9819819819819819,
+      "recall": 0.8515625,
+      "f1": 0.9121338912133892,
+      "false_positive_rate": 0.0022123893805309734
+    }
+  }
+}

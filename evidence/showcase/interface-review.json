@@ -1,0 +1,85 @@
+{
+  "branch": "sprint4",
+  "observed_on": "2026-11-18",
+  "before_commit": "66f555ff98768c970ab8df3835001a5ddf6fe820",
+  "after_version": "The revision containing this file.",
+  "scope": "Expert inspection and automated browser checks of the initial task screens. No participant study or task-completion-time measurement was conducted.",
+  "measurement": {
+    "browser": "Headless Chromium 153.0.8010.0",
+    "viewport_css_pixels": {
+      "width": 1280,
+      "height": 900
+    },
+    "device_scale_factor": 1,
+    "procedure": [
+      "Open each listed route in a fresh browser context with JavaScript and bundled data. Use 100% zoom.",
+      "Wait for the checker to finish loading. Leave the editor and set-aside list empty. Leave optional details closed on each screen.",
+      "On Spark wait until the later-sample result containing 1,024 has loaded.",
+      "In the browser console, assign panel = document.querySelector(selector), using the task_panel selector below. Evaluate the two expressions. Repeat in the before commit and the revision containing this file."
+    ],
+    "expressions": {
+      "panel_text_words": "panel.innerText.trim().split(/\\s+/u).length",
+      "visible_tables": "Array.from(panel.querySelectorAll('table')).filter(table => table.checkVisibility()).length"
+    },
+    "interpretation": "The word count includes text Chromium exposes through innerText, including labels inside native select controls. It excludes global navigation and does not measure a user's experience."
+  },
+  "task_screens": [
+    {
+      "route": "/#check",
+      "task_panel": "#check-panel",
+      "before": {
+        "panel_text_words": 126,
+        "visible_tables": 0
+      },
+      "after": {
+        "panel_text_words": 61,
+        "visible_tables": 0
+      }
+    },
+    {
+      "route": "/#explorer",
+      "task_panel": "#explorer-panel",
+      "before": {
+        "panel_text_words": 77,
+        "visible_tables": 0
+      },
+      "after": {
+        "panel_text_words": 63,
+        "visible_tables": 0
+      }
+    },
+    {
+      "route": "/#spark",
+      "task_panel": "#spark-panel",
+      "before": {
+        "panel_text_words": 282,
+        "visible_tables": 3
+      },
+      "after": {
+        "panel_text_words": 92,
+        "visible_tables": 0
+      }
+    }
+  ],
+  "interaction_checks": {
+    "scripts": [
+      "node tests/browser.mjs",
+      "node tests/frontend_update.mjs",
+      "node tests/ux.mjs",
+      "node tests/explorer_ui.mjs"
+    ],
+    "cases_passed": [
+      12,
+      14,
+      8,
+      8
+    ],
+    "coverage": [
+      "Opening and closing Help by keyboard, searching for a citation, recovering from no matches, and expanding a topic at 320 CSS pixels.",
+      "Recovering draft text and a deleted set-aside message, including its position in the list.",
+      "Canceling and retrying a fixture-backed public search, following a quotation to its source, and returning focus to the quotation.",
+      "Showing the profile comparison before its optional database rows.",
+      "Reading a review decision before expanding its raw Spark prediction."
+    ]
+  }
+}

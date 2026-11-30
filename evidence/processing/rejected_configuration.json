@@ -1,0 +1,7 @@
+{
+  "error_category": "use_2_to_64_partitions_with_at_least_2_workers",
+  "exception_type": "ValueError",
+  "execution": "failed",
+  "output_published": false,
+  "recorded_at_utc": "2026-11-07T00:18:38.583547+00:00"
+}

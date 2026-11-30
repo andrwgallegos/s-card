@@ -1,0 +1,11 @@
+PASS: asset / (text/html)
+PASS: asset /styles.css (text/css)
+PASS: asset /app.mjs (application/javascript)
+PASS: asset /scorer.mjs (application/javascript)
+PASS: asset /store.mjs (application/javascript)
+PASS: asset /public/model.json (application/json)
+PASS: SQL distribution (6 rows)
+PASS: SQL metrics (2 rows)
+PASS: SQL false_positives (5 rows)
+PASS: SQL model_registry (1 rows)
+PASS: frontend, proxy, backend, all public SQL, and model provenance match the release
