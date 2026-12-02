@@ -1,0 +1,52 @@
+{
+  "browser": "Chromium 153.0.8010.0",
+  "emulation": "Playwright Pixel 7",
+  "nativeMessagingAppExercised": false,
+  "participantObserved": false,
+  "runs": [
+    {
+      "standardFontPx": 16,
+      "width": 412,
+      "contentWidth": 412,
+      "editorFontPx": 17.28,
+      "rootFontPx": 16,
+      "clipped": [],
+      "profile": "protect",
+      "evidence": [
+        "“Call now”",
+        "“claim your reward”",
+        "“won a FREE cash prize”"
+      ],
+      "exactRepeatRemembers": true,
+      "punctuationVariantUsesModel": true,
+      "removalRestoresModel": true,
+      "coldRequests": 15,
+      "actionRequests": 0,
+      "allRequestsIncludingReload": 30,
+      "matchingRequests": 0,
+      "webSockets": 0
+    },
+    {
+      "standardFontPx": 32,
+      "width": 412,
+      "contentWidth": 412,
+      "editorFontPx": 34.56,
+      "rootFontPx": 32,
+      "clipped": [],
+      "profile": "protect",
+      "evidence": [
+        "“Call now”",
+        "“claim your reward”",
+        "“won a FREE cash prize”"
+      ],
+      "exactRepeatRemembers": true,
+      "punctuationVariantUsesModel": true,
+      "removalRestoresModel": true,
+      "coldRequests": 15,
+      "actionRequests": 0,
+      "allRequestsIncludingReload": 30,
+      "matchingRequests": 0,
+      "webSockets": 0
+    }
+  ]
+}
