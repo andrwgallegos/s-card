@@ -32,6 +32,7 @@ jobs:
       - run: node tests/parity.mjs
       - run: node tests/character_inference.mjs
       - run: node tests/transfer_release.mjs
+      - run: node tests/feedback_replay.mjs
       - run: node evaluation/agreement.mjs --verify
 
       - name: Check both browser models on the later phishing sample
