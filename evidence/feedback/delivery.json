@@ -1,0 +1,40 @@
+{
+  "earlierReportDate": "2020-10-01",
+  "cases": [
+    {
+      "kind": "usps-pickup",
+      "date": null,
+      "reference": "ham",
+      "baseline": "spam",
+      "candidate": "spam"
+    },
+    {
+      "kind": "usps-expected",
+      "date": null,
+      "reference": "ham",
+      "baseline": "spam",
+      "candidate": "spam"
+    },
+    {
+      "kind": "usps-update",
+      "date": null,
+      "reference": "ham",
+      "baseline": "ham",
+      "candidate": "ham"
+    },
+    {
+      "kind": "usps-exception",
+      "date": null,
+      "reference": "ham",
+      "baseline": "ham",
+      "candidate": "ham"
+    },
+    {
+      "kind": "imc-usps-later",
+      "date": "2022-04-14",
+      "reference": "spam",
+      "baseline": "ham",
+      "candidate": "ham"
+    }
+  ]
+}
