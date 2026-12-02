@@ -1,0 +1,927 @@
+{
+  "baseline": "24d6070e58ed1e73b6fbabaf7911c91720d5947a",
+  "profile": "protect",
+  "threshold": 0.41679885768952957,
+  "warmupFraction": 0.7,
+  "maximumCorrectionsPerRecipient": 3,
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 20261202,
+    "confidence": 0.95,
+    "units": "candidate minus baseline, percentage points"
+  },
+  "cohorts": {
+    "exais": {
+      "rows": 4184,
+      "recipients": 20,
+      "timeCutoff": "2014-07-29T11:57",
+      "warmRows": 2928,
+      "laterRows": 1256,
+      "correctionsPerArm": 48,
+      "recipientsWithACorrection": 16,
+      "mechanism": {
+        "earlierCorrectionsWithEligibleSignatures": 47,
+        "laterRowsUsingAnExactCorrection": 5,
+        "laterMatchesWithNoExactOverride": {
+          "rows": 0,
+          "recipients": 0,
+          "previouslyCalledLegitimate": 0
+        },
+        "distinctLaterMatches": {
+          "rows": 0,
+          "recipients": 0,
+          "previouslyCalledLegitimate": 0
+        }
+      },
+      "allLater": {
+        "denominators": {
+          "all": 1256,
+          "positive": 645,
+          "negative": 611
+        },
+        "recipients": 20,
+        "baseline": {
+          "missed": 394,
+          "falseAlarm": 118,
+          "review": 18,
+          "benignReview": 16,
+          "positiveReview": 2,
+          "positiveFlagged": 249,
+          "negativeAllowed": 477
+        },
+        "candidate": {
+          "missed": 394,
+          "falseAlarm": 118,
+          "review": 18,
+          "benignReview": 16,
+          "positiveReview": 2,
+          "positiveFlagged": 249,
+          "negativeAllowed": 477
+        },
+        "deltaPP": {
+          "missed": 0,
+          "falseAlarm": 0,
+          "review": 0,
+          "benignReview": 0
+        },
+        "transitions": {
+          "wrongToCorrect": 0,
+          "correctToWrong": 0,
+          "wrongToReview": 0,
+          "correctToReview": 0,
+          "reviewToCorrect": 0,
+          "reviewToWrong": 0
+        },
+        "familyBootstrap": {
+          "clusters": 897,
+          "intervalPP": {
+            "missed": [
+              0,
+              0
+            ],
+            "falseAlarm": [
+              0,
+              0
+            ],
+            "review": [
+              0,
+              0
+            ],
+            "benignReview": [
+              0,
+              0
+            ]
+          }
+        },
+        "recipientBootstrap": {
+          "clusters": 20,
+          "intervalPP": {
+            "missed": [
+              0,
+              0
+            ],
+            "falseAlarm": [
+              0,
+              0
+            ],
+            "review": [
+              0,
+              0
+            ],
+            "benignReview": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "distinctLater": {
+        "denominators": {
+          "all": 1040,
+          "positive": 514,
+          "negative": 526
+        },
+        "recipients": 20,
+        "baseline": {
+          "missed": 305,
+          "falseAlarm": 82,
+          "review": 18,
+          "benignReview": 16,
+          "positiveReview": 2,
+          "positiveFlagged": 207,
+          "negativeAllowed": 428
+        },
+        "candidate": {
+          "missed": 305,
+          "falseAlarm": 82,
+          "review": 18,
+          "benignReview": 16,
+          "positiveReview": 2,
+          "positiveFlagged": 207,
+          "negativeAllowed": 428
+        },
+        "deltaPP": {
+          "missed": 0,
+          "falseAlarm": 0,
+          "review": 0,
+          "benignReview": 0
+        },
+        "transitions": {
+          "wrongToCorrect": 0,
+          "correctToWrong": 0,
+          "wrongToReview": 0,
+          "correctToReview": 0,
+          "reviewToCorrect": 0,
+          "reviewToWrong": 0
+        },
+        "familyBootstrap": {
+          "clusters": 863,
+          "intervalPP": {
+            "missed": [
+              0,
+              0
+            ],
+            "falseAlarm": [
+              0,
+              0
+            ],
+            "review": [
+              0,
+              0
+            ],
+            "benignReview": [
+              0,
+              0
+            ]
+          }
+        },
+        "recipientBootstrap": {
+          "clusters": 20,
+          "intervalPP": {
+            "missed": [
+              0,
+              0
+            ],
+            "falseAlarm": [
+              0,
+              0
+            ],
+            "review": [
+              0,
+              0
+            ],
+            "benignReview": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "exactRepeats": {
+        "denominators": {
+          "all": 216,
+          "positive": 131,
+          "negative": 85
+        },
+        "recipients": 18,
+        "baseline": {
+          "missed": 89,
+          "falseAlarm": 36,
+          "review": 0,
+          "benignReview": 0,
+          "positiveReview": 0,
+          "positiveFlagged": 42,
+          "negativeAllowed": 49
+        },
+        "candidate": {
+          "missed": 89,
+          "falseAlarm": 36,
+          "review": 0,
+          "benignReview": 0,
+          "positiveReview": 0,
+          "positiveFlagged": 42,
+          "negativeAllowed": 49
+        },
+        "deltaPP": {
+          "missed": 0,
+          "falseAlarm": 0,
+          "review": 0,
+          "benignReview": 0
+        },
+        "transitions": {
+          "wrongToCorrect": 0,
+          "correctToWrong": 0,
+          "wrongToReview": 0,
+          "correctToReview": 0,
+          "reviewToCorrect": 0,
+          "reviewToWrong": 0
+        },
+        "familyBootstrap": {
+          "clusters": 123,
+          "intervalPP": {
+            "missed": [
+              0,
+              0
+            ],
+            "falseAlarm": [
+              0,
+              0
+            ],
+            "review": [
+              0,
+              0
+            ],
+            "benignReview": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "variantsFromFamiliarFamilies": {
+        "denominators": {
+          "all": 118,
+          "positive": 46,
+          "negative": 72
+        },
+        "recipients": 16,
+        "baseline": {
+          "missed": 31,
+          "falseAlarm": 29,
+          "review": 1,
+          "benignReview": 1,
+          "positiveReview": 0,
+          "positiveFlagged": 15,
+          "negativeAllowed": 42
+        },
+        "candidate": {
+          "missed": 31,
+          "falseAlarm": 29,
+          "review": 1,
+          "benignReview": 1,
+          "positiveReview": 0,
+          "positiveFlagged": 15,
+          "negativeAllowed": 42
+        },
+        "deltaPP": {
+          "missed": 0,
+          "falseAlarm": 0,
+          "review": 0,
+          "benignReview": 0
+        },
+        "transitions": {
+          "wrongToCorrect": 0,
+          "correctToWrong": 0,
+          "wrongToReview": 0,
+          "correctToReview": 0,
+          "reviewToCorrect": 0,
+          "reviewToWrong": 0
+        },
+        "familyBootstrap": {
+          "clusters": 65,
+          "intervalPP": {
+            "missed": [
+              0,
+              0
+            ],
+            "falseAlarm": [
+              0,
+              0
+            ],
+            "review": [
+              0,
+              0
+            ],
+            "benignReview": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "firstInFamilyForRecipient": {
+        "denominators": {
+          "all": 922,
+          "positive": 468,
+          "negative": 454
+        },
+        "recipients": 20,
+        "baseline": {
+          "missed": 274,
+          "falseAlarm": 53,
+          "review": 17,
+          "benignReview": 15,
+          "positiveReview": 2,
+          "positiveFlagged": 192,
+          "negativeAllowed": 386
+        },
+        "candidate": {
+          "missed": 274,
+          "falseAlarm": 53,
+          "review": 17,
+          "benignReview": 15,
+          "positiveReview": 2,
+          "positiveFlagged": 192,
+          "negativeAllowed": 386
+        },
+        "deltaPP": {
+          "missed": 0,
+          "falseAlarm": 0,
+          "review": 0,
+          "benignReview": 0
+        },
+        "transitions": {
+          "wrongToCorrect": 0,
+          "correctToWrong": 0,
+          "wrongToReview": 0,
+          "correctToReview": 0,
+          "reviewToCorrect": 0,
+          "reviewToWrong": 0
+        },
+        "familyBootstrap": {
+          "clusters": 844,
+          "intervalPP": {
+            "missed": [
+              0,
+              0
+            ],
+            "falseAlarm": [
+              0,
+              0
+            ],
+            "review": [
+              0,
+              0
+            ],
+            "benignReview": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "familiesAbsentFromAllWarmup": {
+        "denominators": {
+          "all": 1012,
+          "positive": 542,
+          "negative": 470
+        },
+        "recipients": 20,
+        "baseline": {
+          "missed": 332,
+          "falseAlarm": 56,
+          "review": 15,
+          "benignReview": 13,
+          "positiveReview": 2,
+          "positiveFlagged": 208,
+          "negativeAllowed": 401
+        },
+        "candidate": {
+          "missed": 332,
+          "falseAlarm": 56,
+          "review": 15,
+          "benignReview": 13,
+          "positiveReview": 2,
+          "positiveFlagged": 208,
+          "negativeAllowed": 401
+        },
+        "deltaPP": {
+          "missed": 0,
+          "falseAlarm": 0,
+          "review": 0,
+          "benignReview": 0
+        },
+        "transitions": {
+          "wrongToCorrect": 0,
+          "correctToWrong": 0,
+          "wrongToReview": 0,
+          "correctToReview": 0,
+          "reviewToCorrect": 0,
+          "reviewToWrong": 0
+        },
+        "familyBootstrap": {
+          "clusters": 791,
+          "intervalPP": {
+            "missed": [
+              0,
+              0
+            ],
+            "falseAlarm": [
+              0,
+              0
+            ],
+            "review": [
+              0,
+              0
+            ],
+            "benignReview": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "coldStartRecipientRows": {
+        "denominators": {
+          "all": 500,
+          "positive": 276,
+          "negative": 224
+        },
+        "recipients": 3,
+        "baseline": {
+          "missed": 180,
+          "falseAlarm": 22,
+          "review": 11,
+          "benignReview": 11,
+          "positiveReview": 0,
+          "positiveFlagged": 96,
+          "negativeAllowed": 191
+        },
+        "candidate": {
+          "missed": 180,
+          "falseAlarm": 22,
+          "review": 11,
+          "benignReview": 11,
+          "positiveReview": 0,
+          "positiveFlagged": 96,
+          "negativeAllowed": 191
+        },
+        "deltaPP": {
+          "missed": 0,
+          "falseAlarm": 0,
+          "review": 0,
+          "benignReview": 0
+        },
+        "transitions": {
+          "wrongToCorrect": 0,
+          "correctToWrong": 0,
+          "wrongToReview": 0,
+          "correctToReview": 0,
+          "reviewToCorrect": 0,
+          "reviewToWrong": 0
+        },
+        "familyBootstrap": {
+          "clusters": 399,
+          "intervalPP": {
+            "missed": [
+              0,
+              0
+            ],
+            "falseAlarm": [
+              0,
+              0
+            ],
+            "review": [
+              0,
+              0
+            ],
+            "benignReview": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "imc": {
+      "rows": 1308,
+      "recipients": 1,
+      "timeCutoff": "2022-03-19",
+      "warmRows": 913,
+      "laterRows": 395,
+      "correctionsPerArm": 3,
+      "recipientsWithACorrection": 1,
+      "mechanism": {
+        "earlierCorrectionsWithEligibleSignatures": 3,
+        "laterRowsUsingAnExactCorrection": 0,
+        "laterMatchesWithNoExactOverride": {
+          "rows": 0,
+          "recipients": 0,
+          "previouslyCalledLegitimate": 0
+        },
+        "distinctLaterMatches": {
+          "rows": 0,
+          "recipients": 0,
+          "previouslyCalledLegitimate": 0
+        }
+      },
+      "allLater": {
+        "denominators": {
+          "all": 395,
+          "positive": 395,
+          "negative": 0
+        },
+        "recipients": 1,
+        "baseline": {
+          "missed": 340,
+          "falseAlarm": 0,
+          "review": 27,
+          "benignReview": 0,
+          "positiveReview": 27,
+          "positiveFlagged": 28,
+          "negativeAllowed": 0
+        },
+        "candidate": {
+          "missed": 340,
+          "falseAlarm": 0,
+          "review": 27,
+          "benignReview": 0,
+          "positiveReview": 27,
+          "positiveFlagged": 28,
+          "negativeAllowed": 0
+        },
+        "deltaPP": {
+          "missed": 0,
+          "falseAlarm": null,
+          "review": 0,
+          "benignReview": null
+        },
+        "transitions": {
+          "wrongToCorrect": 0,
+          "correctToWrong": 0,
+          "wrongToReview": 0,
+          "correctToReview": 0,
+          "reviewToCorrect": 0,
+          "reviewToWrong": 0
+        },
+        "familyBootstrap": {
+          "clusters": 315,
+          "intervalPP": {
+            "missed": [
+              0,
+              0
+            ],
+            "falseAlarm": null,
+            "review": [
+              0,
+              0
+            ],
+            "benignReview": null
+          }
+        },
+        "recipientBootstrap": {
+          "clusters": 1,
+          "intervalPP": {
+            "missed": null,
+            "falseAlarm": null,
+            "review": null,
+            "benignReview": null
+          }
+        }
+      },
+      "distinctLater": {
+        "denominators": {
+          "all": 381,
+          "positive": 381,
+          "negative": 0
+        },
+        "recipients": 1,
+        "baseline": {
+          "missed": 327,
+          "falseAlarm": 0,
+          "review": 27,
+          "benignReview": 0,
+          "positiveReview": 27,
+          "positiveFlagged": 27,
+          "negativeAllowed": 0
+        },
+        "candidate": {
+          "missed": 327,
+          "falseAlarm": 0,
+          "review": 27,
+          "benignReview": 0,
+          "positiveReview": 27,
+          "positiveFlagged": 27,
+          "negativeAllowed": 0
+        },
+        "deltaPP": {
+          "missed": 0,
+          "falseAlarm": null,
+          "review": 0,
+          "benignReview": null
+        },
+        "transitions": {
+          "wrongToCorrect": 0,
+          "correctToWrong": 0,
+          "wrongToReview": 0,
+          "correctToReview": 0,
+          "reviewToCorrect": 0,
+          "reviewToWrong": 0
+        },
+        "familyBootstrap": {
+          "clusters": 312,
+          "intervalPP": {
+            "missed": [
+              0,
+              0
+            ],
+            "falseAlarm": null,
+            "review": [
+              0,
+              0
+            ],
+            "benignReview": null
+          }
+        },
+        "recipientBootstrap": {
+          "clusters": 1,
+          "intervalPP": {
+            "missed": null,
+            "falseAlarm": null,
+            "review": null,
+            "benignReview": null
+          }
+        }
+      },
+      "exactRepeats": {
+        "denominators": {
+          "all": 14,
+          "positive": 14,
+          "negative": 0
+        },
+        "recipients": 1,
+        "baseline": {
+          "missed": 13,
+          "falseAlarm": 0,
+          "review": 0,
+          "benignReview": 0,
+          "positiveReview": 0,
+          "positiveFlagged": 1,
+          "negativeAllowed": 0
+        },
+        "candidate": {
+          "missed": 13,
+          "falseAlarm": 0,
+          "review": 0,
+          "benignReview": 0,
+          "positiveReview": 0,
+          "positiveFlagged": 1,
+          "negativeAllowed": 0
+        },
+        "deltaPP": {
+          "missed": 0,
+          "falseAlarm": null,
+          "review": 0,
+          "benignReview": null
+        },
+        "transitions": {
+          "wrongToCorrect": 0,
+          "correctToWrong": 0,
+          "wrongToReview": 0,
+          "correctToReview": 0,
+          "reviewToCorrect": 0,
+          "reviewToWrong": 0
+        },
+        "familyBootstrap": {
+          "clusters": 11,
+          "intervalPP": {
+            "missed": [
+              0,
+              0
+            ],
+            "falseAlarm": null,
+            "review": [
+              0,
+              0
+            ],
+            "benignReview": null
+          }
+        }
+      },
+      "variantsFromFamiliarFamilies": {
+        "denominators": {
+          "all": 38,
+          "positive": 38,
+          "negative": 0
+        },
+        "recipients": 1,
+        "baseline": {
+          "missed": 32,
+          "falseAlarm": 0,
+          "review": 5,
+          "benignReview": 0,
+          "positiveReview": 5,
+          "positiveFlagged": 1,
+          "negativeAllowed": 0
+        },
+        "candidate": {
+          "missed": 32,
+          "falseAlarm": 0,
+          "review": 5,
+          "benignReview": 0,
+          "positiveReview": 5,
+          "positiveFlagged": 1,
+          "negativeAllowed": 0
+        },
+        "deltaPP": {
+          "missed": 0,
+          "falseAlarm": null,
+          "review": 0,
+          "benignReview": null
+        },
+        "transitions": {
+          "wrongToCorrect": 0,
+          "correctToWrong": 0,
+          "wrongToReview": 0,
+          "correctToReview": 0,
+          "reviewToCorrect": 0,
+          "reviewToWrong": 0
+        },
+        "familyBootstrap": {
+          "clusters": 26,
+          "intervalPP": {
+            "missed": [
+              0,
+              0
+            ],
+            "falseAlarm": null,
+            "review": [
+              0,
+              0
+            ],
+            "benignReview": null
+          }
+        }
+      },
+      "firstInFamilyForRecipient": {
+        "denominators": {
+          "all": 343,
+          "positive": 343,
+          "negative": 0
+        },
+        "recipients": 1,
+        "baseline": {
+          "missed": 295,
+          "falseAlarm": 0,
+          "review": 22,
+          "benignReview": 0,
+          "positiveReview": 22,
+          "positiveFlagged": 26,
+          "negativeAllowed": 0
+        },
+        "candidate": {
+          "missed": 295,
+          "falseAlarm": 0,
+          "review": 22,
+          "benignReview": 0,
+          "positiveReview": 22,
+          "positiveFlagged": 26,
+          "negativeAllowed": 0
+        },
+        "deltaPP": {
+          "missed": 0,
+          "falseAlarm": null,
+          "review": 0,
+          "benignReview": null
+        },
+        "transitions": {
+          "wrongToCorrect": 0,
+          "correctToWrong": 0,
+          "wrongToReview": 0,
+          "correctToReview": 0,
+          "reviewToCorrect": 0,
+          "reviewToWrong": 0
+        },
+        "familyBootstrap": {
+          "clusters": 302,
+          "intervalPP": {
+            "missed": [
+              0,
+              0
+            ],
+            "falseAlarm": null,
+            "review": [
+              0,
+              0
+            ],
+            "benignReview": null
+          }
+        }
+      },
+      "familiesAbsentFromAllWarmup": {
+        "denominators": {
+          "all": 380,
+          "positive": 380,
+          "negative": 0
+        },
+        "recipients": 1,
+        "baseline": {
+          "missed": 327,
+          "falseAlarm": 0,
+          "review": 26,
+          "benignReview": 0,
+          "positiveReview": 26,
+          "positiveFlagged": 27,
+          "negativeAllowed": 0
+        },
+        "candidate": {
+          "missed": 327,
+          "falseAlarm": 0,
+          "review": 26,
+          "benignReview": 0,
+          "positiveReview": 26,
+          "positiveFlagged": 27,
+          "negativeAllowed": 0
+        },
+        "deltaPP": {
+          "missed": 0,
+          "falseAlarm": null,
+          "review": 0,
+          "benignReview": null
+        },
+        "transitions": {
+          "wrongToCorrect": 0,
+          "correctToWrong": 0,
+          "wrongToReview": 0,
+          "correctToReview": 0,
+          "reviewToCorrect": 0,
+          "reviewToWrong": 0
+        },
+        "familyBootstrap": {
+          "clusters": 302,
+          "intervalPP": {
+            "missed": [
+              0,
+              0
+            ],
+            "falseAlarm": null,
+            "review": [
+              0,
+              0
+            ],
+            "benignReview": null
+          }
+        }
+      },
+      "coldStartRecipientRows": {
+        "denominators": {
+          "all": 0,
+          "positive": 0,
+          "negative": 0
+        },
+        "recipients": 0,
+        "baseline": {
+          "missed": 0,
+          "falseAlarm": 0,
+          "review": 0,
+          "benignReview": 0,
+          "positiveReview": 0,
+          "positiveFlagged": 0,
+          "negativeAllowed": 0
+        },
+        "candidate": {
+          "missed": 0,
+          "falseAlarm": 0,
+          "review": 0,
+          "benignReview": 0,
+          "positiveReview": 0,
+          "positiveFlagged": 0,
+          "negativeAllowed": 0
+        },
+        "deltaPP": {
+          "missed": null,
+          "falseAlarm": null,
+          "review": null,
+          "benignReview": null
+        },
+        "transitions": {
+          "wrongToCorrect": 0,
+          "correctToWrong": 0,
+          "wrongToReview": 0,
+          "correctToReview": 0,
+          "reviewToCorrect": 0,
+          "reviewToWrong": 0
+        },
+        "familyBootstrap": {
+          "clusters": 0,
+          "intervalPP": {
+            "missed": null,
+            "falseAlarm": null,
+            "review": null,
+            "benignReview": null
+          }
+        }
+      }
+    }
+  }
+}

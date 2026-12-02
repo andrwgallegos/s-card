@@ -4,6 +4,8 @@ S-CARD helps someone decide what to do with a suspicious text. Paste an English 
 
 Built by **Andrew Gallegos Garcia, Connor Kelly, Rithvik Gottumukkala, Smriti Bhemireddy, and Dash Doubleday** for UNC Charlotte’s Databases and Cloud for AI course, Group 7.
 
+**Does a correction help with the next text?** A proposed local reminder changed no verdicts in 1,651 later messages. S-CARD still applies a correction to the exact text you marked. [Read the study, release decision and reproduction command](docs/feedback/replay.md)
+
 ## Try the demo
 
 From the project folder, start the two web services with Docker Compose. The first build downloads Docker images and Python packages. All models and public data used by the default demo are included.
